@@ -33,7 +33,7 @@ src/
 │   ├── site.ts        data perusahaan, kontak, menu
 │   ├── services.ts    layanan → halaman /layanan/<slug>/ (harga, fitur, FAQ)
 │   ├── service-details.ts  isi tambahan halaman layanan (hero, cocok untuk, struktur, dll.)
-│   ├── areas.ts       kota → halaman /jasa-pembuatan-website-<kota>/
+│   ├── areas.ts       15 kota → /jasa-pembuatan-website-<kota>/ + /area-layanan/
 │   ├── portfolio.ts   daftar portofolio
 │   ├── content.ts     alasan, proses kerja, after sales, prinsip kerja, FAQ
 │   └── legal.ts       isi Kebijakan Privasi dan Syarat & Ketentuan
@@ -58,12 +58,15 @@ title, meta description, schema Service dan FAQPage, serta masuk sitemap. Layana
 otomatis tampil di tabel harga. Isi juga entri dengan slug yang sama di `src/data/service-details.ts`
 (teks hero, "cocok untuk", struktur halaman, kategori portofolio yang ditampilkan).
 
-### Menambah halaman kota (SEO lokal)
-Di `src/data/areas.ts`, ubah kota menjadi `published: true` lalu isi `seoTitle`, `seoDescription`,
-`intro`, `highlights`, dan `faqs`. Contoh lengkapnya ada di data Sragen.
+### Halaman kota (SEO lokal)
+Ada 15 halaman kota (`/jasa-pembuatan-website-<kota>/`) dan halaman daftar `/area-layanan/`.
+Semua isinya diatur di `src/data/areas.ts`: `lead` (hero), `sectors`, `intro`, `focus` (3 layanan
+unggulan beserta alasannya), `highlights`, `faqs`, dan `nearby` (kota sekitar). Untuk menambah kota,
+salin satu entri lalu tulis ulang semua isinya.
 
 > **Jangan** menerbitkan halaman kota yang isinya sama dan hanya beda nama kota. Google menganggapnya
-> *doorway page*. Tulis konten khas kota tersebut: klien lokal, industri setempat, cara bertemu.
+> *doorway page*. Tulis konten khas kota tersebut: industri setempat, layanan yang relevan, cara bertemu.
+> Jangan menulis "klien kami di <kota>" kecuali memang ada.
 
 ### Menambah portofolio dan screenshot
 1. Simpan screenshot di `src/assets/portfolio/`, misalnya `solo-inter-sinergi.jpg` (lebar ±1280px).
@@ -146,4 +149,5 @@ Setelah ini, setiap push ke cabang `main` otomatis di-deploy ulang.
 - [ ] Testimoni klien (belum ada bagiannya; tambahkan setelah datanya tersedia)
 - [ ] Tinjau draf Kebijakan Privasi dan Syarat & Ketentuan (`src/data/legal.ts`), sebaiknya bersama penasihat hukum
 - [ ] Nomor legalitas (NIB / AHU / NPWP) bila ingin ditampilkan di Tentang Kami
+- [ ] Tinjau gambaran usaha tiap kota di `src/data/areas.ts` (sektor dan contoh usaha ditulis umum)
 - [ ] Foto dan nama tim untuk bagian "Tim Kami" (belum dibuat)

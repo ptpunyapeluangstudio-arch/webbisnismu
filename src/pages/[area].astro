@@ -1,22 +1,23 @@
 ---
 /**
  * Halaman area layanan: /jasa-pembuatan-website-<kota>/
- * Hanya kota dengan `published: true` di src/data/areas.ts yang dibuat.
+ * Susunan mengikuti beranda versi ringkas. Isi khas tiap kota diambil
+ * dari src/data/areas.ts (sektor, layanan unggulan, alasan, FAQ).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHero from '@/components/PageHero.astro';
-import StatsRow from '@/components/StatsRow.astro';
-import SplitSection from '@/components/SplitSection.astro';
-import FeatureGrid from '@/components/FeatureGrid.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import ServiceCard from '@/components/ServiceCard.astro';
+import PortfolioCard from '@/components/PortfolioCard.astro';
 import FaqList from '@/components/FaqList.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
-import { publishedAreas, type Area } from '@/data/areas';
-import { services } from '@/data/services';
+import { publishedAreas, getArea, type Area } from '@/data/areas';
+import { services, formatRupiah } from '@/data/services';
+import { projects, featuredProjects } from '@/data/portfolio';
 import { whatsappUrl } from '@/data/site';
+import { getPosts } from '@/lib/blog';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 
 export function getStaticPaths() {
@@ -27,76 +28,273 @@ interface Props {
   area: Area;
 }
 const { area } = Astro.props;
+const { city } = area;
+const cityFull = area.officialName ? `${city} (${area.officialName})` : city;
 const path = `/${area.slug}/`;
-const title = `Jasa Pembuatan Website ${area.city}`;
-const description = area.seoDescription ?? `Jasa pembuatan website ${area.city} untuk perusahaan dan bisnis.`;
+const title = `Jasa Pembuatan Website ${city}`;
 const crumbs = [
   { name: 'Beranda', href: '/' },
-  { name: title, href: path },
+  { name: 'Area Layanan', href: '/area-layanan/' },
+  { name: city, href: path },
 ];
-const faqs = area.faqs ?? [];
+const waText = `Halo WebBisnismu, saya dari ${city} ingin konsultasi pembuatan website.`;
+
+// Layanan unggulan kota ini, lalu sisanya sebagai tautan singkat
+const focus = area.focus.map((f) => ({ ...f, service: services.find((s) => s.slug === f.slug)! }));
+const otherServices = services.filter((s) => !area.focus.some((f) => f.slug === s.slug));
+
+// Portofolio: utamakan kategori yang sesuai layanan unggulan
+const categoryOf: Record<string, string> = {
+  'jasa-website-company-profile': 'Company Profile',
+  'jasa-website-landing-page': 'Landing Page',
+  'jasa-website-tour-travel': 'Tour & Travel',
+  'jasa-website-custom': 'Website Custom',
+  'jasa-website-aplikasi': 'Website Aplikasi',
+};
+const wanted = area.focus.map((f) => categoryOf[f.slug]).filter(Boolean);
+const picked = [...new Set([
+  ...wanted.flatMap((c) => projects.filter((p) => p.category === c).slice(0, 2)),
+  ...featuredProjects,
+])].slice(0, 4);
+
+const clients = featuredProjects.slice(0, 6).map((p) => p.name);
+
+const faqs = [
+  ...area.faqs,
+  { q: 'Apakah harga sudah termasuk domain dan hosting?', a: 'Ya. Paket landing page, company profile, website custom, dan aplikasi sudah termasuk domain dan hosting tahun pertama.' },
+];
+
+const nearby = area.nearby.map(getArea).filter((a): a is Area => !!a?.published);
+const keys = [city, area.officialName].filter(Boolean).map((k) => k!.toLowerCase());
+const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k) || p.data.title.toLowerCase().includes(k))).slice(0, 3);
 ---
 
 <BaseLayout
-  title={area.seoTitle ?? `${title} | WebBisnismu`}
-  description={description}
+  title={area.seoTitle}
+  description={area.seoDescription}
   schema={[
     breadcrumbSchema(crumbs),
-    serviceSchema({ name: title, description, path, priceFrom: 500_000, areaServed: area.city }),
-    ...(faqs.length ? [faqSchema(faqs)] : []),
+    serviceSchema({ name: title, description: area.seoDescription, path, priceFrom: 500_000, areaServed: area.officialName ?? city }),
+    faqSchema(faqs),
   ]}
 >
-  <PageHero
-    breadcrumbs={crumbs}
-    eyebrow={`Jasa website ${area.city}`}
-    title="Jasa Pembuatan Website"
-    highlight={`${area.city}.`}
-    intro={area.intro?.[0]}
-    primary={{ label: 'Konsultasi Gratis', href: whatsappUrl(`Halo WebBisnismu, saya dari ${area.city} ingin konsultasi pembuatan website.`), external: true }}
-    secondary={{ label: 'Lokasi Kantor', href: '/kontak/#lokasi' }}
-  >
-    <StatsRow
-      text={`Melayani perusahaan, instansi, dan pelaku bisnis di ${area.city} dengan konsultasi langsung maupun online.`}
-      stats={[
-        { value: 'Rp500rb', label: 'Harga mulai' },
-        { value: String(services.length), label: 'Layanan website' },
-        { value: 'Gratis', label: 'Domain & hosting' },
-      ]}
-    />
-  </PageHero>
-
-  {area.intro && area.intro.length > 1 && (
-    <SplitSection id="tentang-title" eyebrow={`Website ${area.city}`} title={`Partner website untuk bisnis di ${area.city}.`}>
-      {area.intro.slice(1).map((p) => <p>{p}</p>)}
-    </SplitSection>
-  )}
-
-  {area.highlights && (
-    <section class="section section--soft" aria-labelledby="alasan-title">
-      <div class="container">
-        <SectionHeading id="alasan-title" eyebrow={`Website ${area.city}`} title={`Kenapa Memilih WebBisnismu di ${area.city}?`} />
-        <FeatureGrid items={area.highlights.map((h, i) => ({ icon: (['pin', 'chat', 'sparkle', 'support', 'chart', 'shield'] as const)[i % 6], title: h.title, text: h.text }))} min={280} />
+  <!-- HERO -->
+  <section class="ahero">
+    <div class="container ahero__inner">
+      <div class="ahero__text">
+        <Breadcrumbs items={crumbs} />
+        <p class="badge"><Icon name="pin" size={15} />Melayani {cityFull} &amp; sekitarnya</p>
+        <h1 class="h1">Jasa Pembuatan Website <span class="text-primary">{city}</span> untuk Bisnis &amp; Perusahaan.</h1>
+        <p class="lead">{area.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={whatsappUrl(waText)} target="_blank" rel="noopener">
+            Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
+          </a>
+          <a class="btn btn--ghost" href="#layanan">Layanan untuk {city} <Icon name="arrow" size={18} /></a>
+        </div>
+        <ul class="ahero__points">
+          <li><Icon name="check-circle" size={18} />Mulai Rp500rb</li>
+          <li><Icon name="check-circle" size={18} />Preview di awal</li>
+          <li><Icon name="check-circle" size={18} />Free domain &amp; hosting</li>
+        </ul>
       </div>
-    </section>
-  )}
 
-  <section class="section" aria-labelledby="layanan-title">
-    <div class="container">
-      <SectionHeading id="layanan-title" eyebrow="Layanan" title={`Layanan Jasa Website di ${area.city}`} />
-      <div class="grid" style="--min: 250px">
-        {services.map((s) => <ServiceCard service={s} />)}
+      <div class="ahero__visual" aria-hidden="true">
+        <div class="acard">
+          <p class="acard__kicker">Website untuk bisnis di</p>
+          <p class="acard__city">{city}</p>
+          <ul class="acard__sectors">
+            {area.sectors.map((s) => <li>{s}</li>)}
+          </ul>
+          <div class="acard__svc">
+            {focus.map((f) => (
+              <span><Icon name={f.service.icon} size={18} />{f.service.name.replace('Jasa Website ', '')}</span>
+            ))}
+          </div>
+        </div>
+        <div class="ahero__float"><span><Icon name="chat" size={18} /></span><div><strong>Konsultasi gratis</strong><small>WhatsApp, telepon, Zoom</small></div></div>
       </div>
     </div>
   </section>
 
-  <PricingSection />
+  <!-- KLIEN -->
+  <section class="clients-strip" aria-label="Sebagian klien kami">
+    <div class="container clients-strip__inner">
+      <p>Dipercaya oleh</p>
+      <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section class="section" aria-labelledby="tentang-title">
+    <div class="container about">
+      <div class="about__text">
+        <SectionHeading id="tentang-title" eyebrow={`Website ${city}`} title={`Website yang Bekerja untuk Bisnis di ${city}.`} align="left" />
+        {area.intro.map((p) => <p class="muted">{p}</p>)}
+        <a class="link-arrow" href="/tentang-kami/">Kenali WebBisnismu <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="about__list">
+        {area.highlights.map((h) => (
+          <li>
+            <span><Icon name={h.icon} size={20} /></span>
+            <div><h3>{h.title}</h3><p class="muted">{h.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- LAYANAN UNGGULAN -->
+  <section class="section section--soft" id="layanan" aria-labelledby="layanan-title">
+    <div class="container">
+      <SectionHeading
+        id="layanan-title"
+        eyebrow={`Layanan untuk ${city}`}
+        title={`Layanan Website yang Paling Dibutuhkan Bisnis di ${city}.`}
+        intro="Tiga layanan yang paling sesuai dengan karakter usaha di kota ini. Semua layanan lain tetap tersedia."
+      />
+      <div class="focus">
+        {focus.map((f, i) => (
+          <article class:list={['card fsvc', { 'fsvc--main': i === 0 }]}>
+            <span class="fsvc__icon"><Icon name={f.service.icon} size={22} /></span>
+            <h3>{f.service.name} {city}</h3>
+            <p class="muted">{f.text}</p>
+            <p class="fsvc__price">{f.service.priceFrom ? <>Mulai <strong>{formatRupiah(f.service.priceFrom)}</strong></> : <strong>Konsultasikan harga</strong>}</p>
+            <a class="link-arrow" href={`/layanan/${f.service.slug}/`}>
+              Lihat detail<span class="sr-only"> {f.service.name}</span> <Icon name="arrow" size={16} />
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="others">
+        <p>Layanan lainnya:</p>
+        <ul>
+          {otherServices.map((s) => <li><a href={`/layanan/${s.slug}/`}><Icon name={s.icon} size={16} />{s.name.replace('Jasa ', '')}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTOFOLIO -->
+  <section class="section" aria-labelledby="portofolio-title">
+    <div class="container">
+      <SectionHeading
+        id="portofolio-title"
+        eyebrow="Portofolio"
+        title="Contoh Website yang Sudah Kami Kerjakan."
+        intro={`Gambaran hasil kerja kami untuk jenis website yang relevan bagi bisnis di ${city}.`}
+      />
+      <div class="grid" style="--min: 250px">
+        {picked.map((p) => <PortfolioCard project={p} />)}
+      </div>
+      <p class="center-cta"><a class="btn btn--ghost" href="/portofolio/">Lihat semua portofolio <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  <PricingSection title={`Harga Jasa Website ${city} yang Transparan.`} />
   <ProcessSection />
 
-  {faqs.length > 0 && (
-    <SplitSection id="faq-title" eyebrow="Pertanyaan umum" title={`FAQ ${title}`} intro="Informasi singkat sebelum memulai konsultasi.">
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title={`FAQ ${title}`} />
       <FaqList faqs={faqs} />
-    </SplitSection>
-  )}
+    </div>
+  </section>
 
-  <CtaBanner />
+  <!-- AREA SEKITAR & ARTIKEL -->
+  <section class="section section--soft" aria-labelledby="sekitar-title">
+    <div class="container links">
+      <div>
+        <h2 id="sekitar-title" class="links__title">Area di sekitar {city}</h2>
+        <ul class="links__chips">
+          {nearby.map((a) => <li><a href={`/${a.slug}/`}><Icon name="pin" size={15} />Jasa Website {a.city}</a></li>)}
+          <li><a href="/area-layanan/">Semua area layanan <Icon name="arrow" size={15} /></a></li>
+        </ul>
+      </div>
+      {posts.length > 0 && (
+        <div>
+          <h2 class="links__title">Artikel tentang website {city}</h2>
+          <ul class="links__posts">
+            {posts.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CtaBanner
+    eyebrow={`Bisnis di ${city}`}
+    title={`Siap Membangun Website untuk Bisnis Anda di ${city}?`}
+    text="Ceritakan usaha dan tujuan Anda. Konsultasi gratis, tanpa kewajiban memesan."
+    primary={{ label: 'Konsultasi Gratis', href: whatsappUrl(waText), external: true }}
+    secondary={{ label: 'Lihat Harga', href: '/harga/' }}
+  />
 </BaseLayout>
+
+<style>
+  .ahero { padding: clamp(28px, 4vw, 48px) 0 clamp(56px, 7vw, 88px); }
+  .ahero__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+  .ahero__text { flex: 1 1 480px; min-width: 0; display: grid; gap: 22px; }
+  .ahero__text :global(.bc ol) { margin-bottom: 0; }
+  .ahero__visual { flex: 1 1 380px; min-width: 0; position: relative; padding-bottom: 28px; }
+
+  .badge { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #d3e6ee; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+  .badge :global(svg) { color: var(--c-primary); }
+  .ahero__points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .9rem; font-weight: 600; color: var(--c-ink-2); }
+  .ahero__points li { display: flex; align-items: center; gap: 8px; }
+  .ahero__points :global(svg) { color: var(--c-primary); }
+
+  .acard { border-radius: 22px; padding: 32px 32px 60px; background: var(--grad-dark); color: #fff; display: grid; gap: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .acard::after { content: ''; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .15); }
+  .acard__kicker { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5fe3ec; }
+  .acard__city { margin: -10px 0 0; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .acard__sectors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .acard__sectors li { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); font-size: .8rem; font-weight: 600; }
+  .acard__svc { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .acard__svc span { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #fff; color: var(--c-ink); font-weight: 700; font-size: .9rem; }
+  .acard__svc span :global(svg) { color: var(--c-primary); }
+  .ahero__float { position: absolute; left: -12px; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 16px 32px -18px rgba(6, 44, 67, .4); }
+  .ahero__float > span { width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .ahero__float strong { display: block; font-size: .9rem; }
+  .ahero__float small { font-size: .78rem; color: var(--c-muted); }
+  @media (max-width: 560px) { .ahero__float { left: 8px; } .acard { padding: 26px 22px 60px; } }
+
+  .clients-strip { border-block: 1px solid var(--c-line); background: var(--c-bg-soft); padding: 22px 0; }
+  .clients-strip__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .clients-strip p { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+  .clients-strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  .clients-strip li { font-weight: 700; color: var(--c-ink-2); font-size: .95rem; }
+
+  .about { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .about__text { flex: 1 1 460px; min-width: 0; display: grid; gap: 16px; }
+  .about__text :global(.sh) { margin-bottom: 4px; }
+  .about__list { flex: 1 1 380px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .about__list li { display: flex; gap: 16px; padding: 20px; border-radius: 16px; border: 1px solid var(--c-line); background: #fff; }
+  .about__list li > span { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .about__list h3 { font-size: 1.02rem; margin: 2px 0 4px; letter-spacing: 0; }
+  .about__list p { margin: 0; font-size: .92rem; }
+
+  .focus { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .fsvc { display: flex; flex-direction: column; gap: 12px; }
+  .fsvc h3 { font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 4px; }
+  .fsvc .muted { font-size: .94rem; flex: 1; }
+  .fsvc__icon { width: 46px; height: 46px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .fsvc__price { margin: 0; font-size: .9rem; color: var(--c-muted); }
+  .fsvc__price strong { color: var(--c-ink); font-size: 1.05rem; }
+  .fsvc--main { border-color: #9fd3e3; box-shadow: 0 0 0 1px #9fd3e3; }
+  .others { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .others p { margin: 0; font-weight: 700; color: var(--c-ink-2); font-size: .92rem; }
+  .others ul, .links__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .others a, .links__chips a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--c-line); font-size: .88rem; font-weight: 600; color: var(--c-ink-2); }
+  .others a:hover, .links__chips a:hover { border-color: var(--c-primary); color: var(--c-primary); }
+  .others a :global(svg), .links__chips a :global(svg) { color: var(--c-primary); }
+
+  .center-cta { margin-top: 32px; text-align: center; }
+
+  .links { display: grid; gap: 36px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .links__title { font-size: 1.2rem; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .links__posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .links__posts a { display: block; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--c-line); font-weight: 600; color: var(--c-ink-2); }
+  .links__posts a:hover { border-color: var(--c-primary); color: var(--c-primary); }
+</style>

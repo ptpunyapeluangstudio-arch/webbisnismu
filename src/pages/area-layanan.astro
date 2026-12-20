@@ -1,0 +1,95 @@
+---
+/** Daftar semua area layanan, dikelompokkan per kawasan. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import StatsRow from '@/components/StatsRow.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import { publishedAreas, areaRegions } from '@/data/areas';
+import { services } from '@/data/services';
+import { whatsappUrl } from '@/data/site';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Area Layanan', href: '/area-layanan/' },
+];
+const groups = areaRegions
+  .map((region) => ({ region, areas: publishedAreas.filter((a) => a.region === region) }))
+  .filter((g) => g.areas.length);
+const regionText: Record<string, string> = {
+  'Solo Raya': 'Satu kawasan dengan kantor kami di Sragen. Konsultasi bisa online maupun tatap muka dengan janji temu.',
+  'Jogja & Jawa Tengah': 'Seluruh proses berjalan online lewat WhatsApp, telepon, atau Zoom, dari konsultasi hingga website online.',
+};
+const shortName = (name: string) => name.replace('Jasa Website ', '');
+---
+
+<BaseLayout
+  title="Area Layanan Jasa Pembuatan Website | WebBisnismu"
+  description="Area layanan WebBisnismu: Sragen, Solo, Klaten, Karanganyar, Sukoharjo, Wonogiri, Boyolali, Jogja, Semarang, dan kota lain di Jawa Tengah."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    breadcrumbs={crumbs}
+    eyebrow="Area layanan"
+    title="Jasa Website di"
+    highlight="Solo Raya, Jogja & Jawa Tengah."
+    intro="Berkantor di Sragen, kami membantu perusahaan dan pelaku usaha di berbagai kota. Pilih kota Anda untuk melihat layanan yang paling relevan dengan bisnis di sana."
+    primary={{ label: 'Konsultasi Gratis', href: whatsappUrl(), external: true }}
+    secondary={{ label: 'Lokasi Kantor', href: '/kontak/#lokasi' }}
+  >
+    <StatsRow
+      text="Di luar kota-kota ini, kami tetap melayani seluruh Indonesia secara online."
+      stats={[
+        { value: String(publishedAreas.length), label: 'Kota layanan' },
+        { value: String(services.length), label: 'Layanan website' },
+        { value: 'Sragen', label: 'Kantor' },
+      ]}
+    />
+  </PageHero>
+
+  {groups.map((g, i) => (
+    <section class:list={['section', { 'section--soft': i % 2 === 0 }]} aria-labelledby={`r${i}`}>
+      <div class="container">
+        <SectionHeading id={`r${i}`} eyebrow={`${g.areas.length} kota`} title={g.region} intro={regionText[g.region]} align="left" />
+        <div class="areas">
+          {g.areas.map((a) => {
+            const focus = a.focus.map((f) => services.find((s) => s.slug === f.slug)!).slice(0, 2);
+            return (
+              <article class="card acity">
+                <p class="acity__top"><Icon name="pin" size={16} />{a.officialName ?? a.city}</p>
+                <h3>
+                  <a href={`/${a.slug}/`}>Jasa Pembuatan Website {a.city}</a>
+                </h3>
+                <p class="muted">{a.sectors.slice(0, 3).join(' · ')}</p>
+                <ul>{focus.map((s) => <li><Icon name={s.icon} size={15} />{shortName(s.name)}</li>)}</ul>
+                <span class="link-arrow" aria-hidden="true">Lihat halaman <Icon name="arrow" size={16} /></span>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBanner
+    eyebrow="Kota Anda belum ada?"
+    title="Kami Tetap Melayani Seluruh Indonesia."
+    text="Seluruh proses pembuatan website bisa berjalan online. Ceritakan kebutuhan Anda lewat WhatsApp."
+  />
+</BaseLayout>
+
+<style>
+  .areas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .acity { position: relative; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s; }
+  .acity:hover { border-color: var(--c-primary); }
+  .acity__top { margin: 0; display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
+  .acity h3 { font-size: 1.1rem; letter-spacing: -0.01em; }
+  .acity h3 a { color: var(--c-ink); }
+  .acity h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .acity .muted { font-size: .88rem; margin: 0; flex: 1; }
+  .acity ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .acity li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--c-primary-soft); color: var(--c-ink-2); font-size: .78rem; font-weight: 600; }
+  .acity li :global(svg) { color: var(--c-primary); }
+</style>

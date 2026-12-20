@@ -7,8 +7,9 @@ interface Props {
   headingAs?: 'h1' | 'h2';
   /** Latar section: 'soft' (biru muda) atau 'plain' (putih). */
   tone?: 'soft' | 'plain';
+  title?: string;
 }
-const { headingAs = 'h2', tone = 'soft' } = Astro.props;
+const { headingAs = 'h2', tone = 'soft', title = 'Harga Jasa Pembuatan Website yang Transparan.' } = Astro.props;
 const priced = services.filter((s) => s.priceFrom !== null).sort((a, b) => a.priceFrom! - b.priceFrom!);
 ---
 
@@ -17,7 +18,7 @@ const priced = services.filter((s) => s.priceFrom !== null).sort((a, b) => a.pri
     <SectionHeading id="harga-title"
       as={headingAs}
       eyebrow="Harga layanan"
-      title="Harga Jasa Pembuatan Website yang Transparan."
+      title={title}
       intro="Paket website sudah termasuk domain, hosting, akses login admin, dan setting SEO."
     />
     <div class="pricing__grid">
