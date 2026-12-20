@@ -1,35 +1,98 @@
 ---
 import Icon from './Icon.astro';
 import { formatRupiah, type Service } from '@/data/services';
+import { whatsappUrl } from '@/data/site';
 
 interface Props {
   service: Service;
   maxFeatures?: number;
 }
-const { service, maxFeatures = 6 } = Astro.props;
+const { service, maxFeatures = 10 } = Astro.props;
 const features = service.features.slice(0, maxFeatures);
+const plan = service.plan;
+const shortName = service.name.replace('Jasa ', '');
+/** Judul kartu dibuat singkat, mis. "Company Profile". */
+const title = shortName.replace(/^Website /, '');
+const price = service.priceFrom ? formatRupiah(service.priceFrom) : 'Konsultasikan';
+const waText = `Halo WebBisnismu, saya tertarik paket ${shortName}${service.priceFrom ? ` (mulai ${price})` : ''}. Boleh minta info lebih lanjut?`;
 ---
 
-<article class="card price">
-  <h3 class="price__name">{service.name.replace('Jasa ', '')}</h3>
-  <div>
-    <p class="price__from">Mulai dari</p>
-    <p class="price__value">{service.priceFrom ? formatRupiah(service.priceFrom) : 'Konsultasikan'}</p>
-    {service.renewal && <p class="price__renew">{service.renewal}</p>}
+<article class:list={['plan', { 'plan--hot': plan?.highlight }]}>
+  <div class="plan__top">
+    {plan?.badge && <p class="plan__badge">{plan.highlight && <Icon name="star" size={13} />}{plan.badge}</p>}
   </div>
-  <ul class="check-list price__list">
+  <h3 class="plan__name"><span class="plan__kind">Website</span> {title}</h3>
+  <p class="plan__tagline">{plan?.tagline ?? service.summary}</p>
+
+  <div class="plan__price">
+    <span class="plan__from">Mulai</span>
+    <span class="plan__value">{price}</span>
+  </div>
+
+  <a class:list={['btn', plan?.highlight ? 'btn--cta-hot' : 'btn--ghost', 'plan__cta']} href={whatsappUrl(waText)} target="_blank" rel="noopener">
+    Pilih paket<span class="sr-only"> {shortName} via WhatsApp</span>
+  </a>
+  <p class="plan__note">{plan?.note ?? service.renewal ?? ''}</p>
+
+  <ul class="plan__list">
     {features.map((f) => <li><Icon name="check" size={16} />{f}</li>)}
   </ul>
-  <a class="btn btn--primary" href={`/layanan/${service.slug}/`}>
-    Lihat detail<span class="sr-only"> {service.name}</span>
+
+  <a class="plan__more" href={`/layanan/${service.slug}/`}>
+    Lihat detail paket<span class="sr-only"> {shortName}</span> <Icon name="arrow" size={15} />
   </a>
 </article>
 
 <style>
-  .price { display: flex; flex-direction: column; gap: 16px; }
-  .price__name { font-size: 1.125rem; letter-spacing: -0.01em; }
-  .price__from { font-size: .8rem; font-weight: 600; color: var(--c-muted); }
-  .price__value { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; color: var(--c-primary); line-height: 1.2; }
-  .price__renew { font-size: .8rem; color: var(--c-muted); }
-  .price__list { padding-top: 16px; border-top: 1px solid var(--c-line); font-size: .9rem; color: var(--c-ink-2); flex: 1; }
+  /* 8 baris (subgrid) agar judul, harga, tombol, dan fitur sejajar antar kartu. */
+  .plan {
+    position: relative; overflow: hidden; display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0;
+    padding: 28px 24px; border-radius: 22px; background: #fff;
+    border: 1px solid var(--c-line); box-shadow: 0 20px 40px -32px rgba(6, 44, 67, .35);
+  }
+  .plan__top { display: flex; justify-content: flex-end; min-height: 26px; margin: -8px -6px 6px 0; }
+  .plan__badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700;
+    background: var(--c-primary-soft); color: var(--c-primary);
+  }
+  .plan__name { font-size: 1.3rem; letter-spacing: -0.015em; }
+  .plan__kind { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-primary); margin-bottom: 2px; }
+  .plan--hot .plan__kind { color: #5fe3ec; }
+  .plan__tagline { margin-top: 8px; font-size: .9rem; line-height: 1.55; color: var(--c-muted); }
+  .plan__price { margin-top: 20px; display: grid; }
+  .plan__from { font-size: .8rem; font-weight: 600; color: var(--c-muted); }
+  .plan__value { font-size: clamp(1.75rem, 2.3vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--c-ink); }
+  .plan__cta { margin-top: 20px; width: 100%; justify-content: center; }
+  .plan__note { margin-top: 12px; font-size: .78rem; line-height: 1.5; color: var(--c-muted); }
+  .plan__list {
+    list-style: none; margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid var(--c-line);
+    display: grid; gap: 11px; font-size: .9rem; color: var(--c-ink-2); align-content: start;
+  }
+  .plan__list li { display: flex; gap: 10px; align-items: flex-start; }
+  .plan__list :global(svg) { flex: none; margin-top: 3px; color: var(--c-primary); }
+  .plan__more { margin-top: 22px; justify-self: start; align-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 700; min-height: 44px; }
+
+  /* Paket unggulan */
+  .plan--hot {
+    background: linear-gradient(160deg, #062c43 0%, #0b3b57 55%, #02649c 100%);
+    border-color: transparent; color: #fff; box-shadow: 0 30px 60px -28px rgba(2, 100, 156, .6);
+  }
+  .plan--hot::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 5px;
+    background: linear-gradient(90deg, #02649c, #0290b7 55%, #00e5e7);
+  }
+  .plan--hot .plan__badge { background: #00e5e7; color: #062c43; }
+  .plan--hot .plan__tagline, .plan--hot .plan__from, .plan--hot .plan__note { color: #c3dbe6; }
+  .plan--hot .plan__value { color: #fff; }
+  .plan--hot .plan__list { border-color: rgba(255, 255, 255, .16); color: #fff; }
+  .plan--hot .plan__list :global(svg) { color: #5fe3ec; }
+  .plan--hot .plan__more { color: #5fe3ec; }
+  .plan--hot .plan__more:hover { color: #fff; }
+</style>
+<style is:global>
+  .plan .btn--ghost { border-color: var(--c-primary); color: var(--c-primary); }
+  .plan .btn--ghost:hover { background: var(--c-primary); color: #fff; }
+  .btn--cta-hot { background: linear-gradient(90deg, #0290b7, #01bbd1); color: #062c43; }
+  .btn--cta-hot:hover { background: #00e5e7; color: #062c43; }
 </style>

@@ -18,6 +18,17 @@ export interface Service {
   icon: 'page' | 'building' | 'cart' | 'plane' | 'news' | 'layers' | 'app';
   priceFrom: number | null;
   renewal?: string;
+  /** Tampilan kartu harga (hanya untuk layanan yang punya harga). */
+  plan?: {
+    /** Label kecil di pojok kartu, mis. "Best Seller". */
+    badge: string;
+    /** Satu kalimat: paket ini cocok untuk siapa. */
+    tagline: string;
+    /** Catatan kecil di bawah tombol. */
+    note: string;
+    /** true = kartu disorot (warna gelap). Pakai di satu paket saja. */
+    highlight?: boolean;
+  };
   features: string[];
   suitableFor: string[];
   faqs: { q: string; a: string }[];
@@ -40,6 +51,12 @@ export const services: Service[] = [
     icon: 'building',
     priceFrom: 1_000_000,
     renewal: 'Perpanjangan Rp600.000/tahun',
+    plan: {
+      badge: 'Best Seller',
+      tagline: 'Pilihan utama perusahaan untuk tampil kredibel dan profesional di internet.',
+      note: 'Sudah termasuk domain & hosting tahun pertama. Perpanjangan Rp600.000/tahun.',
+      highlight: true,
+    },
     features: [
       '6 halaman',
       'Domain .com / .id',
@@ -79,6 +96,11 @@ export const services: Service[] = [
     icon: 'page',
     priceFrom: 500_000,
     renewal: 'Perpanjangan Rp350.000/tahun',
+    plan: {
+      badge: 'Paling hemat',
+      tagline: 'Satu halaman yang fokus untuk promosi produk, layanan, atau kampanye.',
+      note: 'Sudah termasuk domain & hosting tahun pertama. Perpanjangan Rp350.000/tahun.',
+    },
     features: [
       '1 halaman',
       'Domain .my.id / .biz.id',
@@ -205,6 +227,11 @@ export const services: Service[] = [
     icon: 'layers',
     priceFrom: 2_500_000,
     renewal: 'Perpanjangan Rp1.000.000/tahun',
+    plan: {
+      badge: 'Fleksibel',
+      tagline: 'Desain dan fitur disesuaikan dengan alur dan kebutuhan bisnis Anda.',
+      note: 'Sudah termasuk domain & hosting tahun pertama. Perpanjangan Rp1.000.000/tahun.',
+    },
     features: [
       '7–10 halaman',
       'Domain custom',
@@ -240,6 +267,11 @@ export const services: Service[] = [
     icon: 'app',
     priceFrom: 5_000_000,
     renewal: 'Biaya mengikuti lingkup pengembangan',
+    plan: {
+      badge: 'Untuk sistem',
+      tagline: 'Aplikasi web custom untuk operasional internal perusahaan.',
+      note: 'Harga awal. Biaya akhir mengikuti lingkup fitur yang dikembangkan.',
+    },
     features: [
       'Aplikasi absensi karyawan',
       'Aplikasi POS kasir',
