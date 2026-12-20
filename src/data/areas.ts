@@ -373,7 +373,7 @@ export const areas: Area[] = [
     city: 'Semarang',
     region: 'Jogja & Jawa Tengah',
     published: true,
-    seoTitle: 'Jasa Pembuatan Website Semarang untuk Perusahaan | WebBisnismu',
+    seoTitle: 'Jasa Pembuatan Website Semarang Perusahaan | WebBisnismu',
     seoDescription:
       'Jasa website Semarang untuk perusahaan, industri, distributor, dan logistik. Company profile, website custom, dan aplikasi web. Konsultasi gratis.',
     lead: 'Sebagai ibu kota Jawa Tengah, Semarang menjadi pusat industri, perdagangan, dan logistik. Kami membantu perusahaan di Semarang membangun website yang mendukung kerja sama B2B dan operasional.',
@@ -404,7 +404,7 @@ export const areas: Area[] = [
     city: 'Pekalongan',
     region: 'Jogja & Jawa Tengah',
     published: true,
-    seoTitle: 'Jasa Pembuatan Website Pekalongan untuk Usaha Batik | WebBisnismu',
+    seoTitle: 'Jasa Pembuatan Website Pekalongan | WebBisnismu',
     seoDescription:
       'Jasa website Pekalongan untuk produsen batik, konveksi, dan perdagangan. Toko online dengan katalog motif, company profile, dan landing page.',
     lead: 'Pekalongan dikenal sebagai Kota Batik. Kami membantu produsen batik, konveksi, dan pedagang di Pekalongan menampilkan koleksi secara profesional dan menerima pesanan langsung.',
@@ -435,7 +435,7 @@ export const areas: Area[] = [
     city: 'Tegal',
     region: 'Jogja & Jawa Tengah',
     published: true,
-    seoTitle: 'Jasa Pembuatan Website Tegal untuk Industri & Usaha | WebBisnismu',
+    seoTitle: 'Jasa Pembuatan Website Tegal untuk Industri | WebBisnismu',
     seoDescription:
       'Jasa website Tegal untuk industri logam, bengkel, distributor, dan kuliner. Company profile dengan katalog produk, toko online, dan landing page.',
     lead: 'Tegal dikenal dengan industri logam dan bengkel, perdagangan di jalur Pantura, serta kulinernya. Website membantu usaha di Tegal menjangkau pembeli dan mitra dari kota lain.',
@@ -466,7 +466,7 @@ export const areas: Area[] = [
     city: 'Cilacap',
     region: 'Jogja & Jawa Tengah',
     published: true,
-    seoTitle: 'Jasa Pembuatan Website Cilacap untuk Perusahaan | WebBisnismu',
+    seoTitle: 'Jasa Pembuatan Website Cilacap | WebBisnismu',
     seoDescription:
       'Jasa website Cilacap untuk kontraktor, vendor industri, perikanan, dan usaha lokal. Company profile, website custom, dan aplikasi web. Konsultasi gratis.',
     lead: 'Cilacap memiliki kawasan industri besar, pelabuhan, dan sektor perikanan. Kami membantu kontraktor, vendor, dan usaha di Cilacap tampil profesional di mata klien korporat.',

@@ -1,5 +1,6 @@
 ---
 title: "Jasa Website Klaten dan Solo untuk UMKM dan Bisnis Lokal"
+seoTitle: "Jasa Website Klaten & Solo untuk Bisnis | WebBisnismu"
 description: "Cari jasa website Klaten dan Solo untuk bisnis, UMKM, toko, dan perusahaan? Bangun website profesional, responsif, dan siap mendukung SEO bisnis lokal."
 category: "Memilih Jasa Website"
 published: 2026-08-20

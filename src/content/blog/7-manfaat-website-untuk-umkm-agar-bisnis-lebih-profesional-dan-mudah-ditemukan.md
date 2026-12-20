@@ -1,5 +1,6 @@
 ---
 title: "7 Manfaat Website untuk UMKM agar Bisnis Lebih Profesional dan Mudah Ditemukan"
+seoTitle: "7 Manfaat Website untuk UMKM dan Bisnis | WebBisnismu"
 description: "Ketahui 7 manfaat website bisnis untuk UMKM, mulai dari meningkatkan profesionalitas, kepercayaan pelanggan, branding, hingga peluang mendapatkan pelanggan dari..."
 category: "Strategi Bisnis"
 published: 2026-09-10

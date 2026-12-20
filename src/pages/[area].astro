@@ -184,7 +184,7 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
         title="Contoh Website yang Sudah Kami Kerjakan."
         intro={`Gambaran hasil kerja kami untuk jenis website yang relevan bagi bisnis di ${city}.`}
       />
-      <div class="grid" style="--min: 250px">
+      <div class="pgrid">
         {picked.map((p) => <PortfolioCard project={p} />)}
       </div>
       <p class="center-cta"><a class="btn btn--ghost" href="/portofolio/">Lihat semua portofolio <Icon name="arrow" size={18} /></a></p>
@@ -290,6 +290,9 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
   .others a:hover, .links__chips a:hover { border-color: var(--c-primary); color: var(--c-primary); }
   .others a :global(svg), .links__chips a :global(svg) { color: var(--c-primary); }
 
+  .pgrid { display: grid; gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pgrid { grid-template-columns: 1fr; } }
   .center-cta { margin-top: 32px; text-align: center; }
 
   .links { display: grid; gap: 36px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }

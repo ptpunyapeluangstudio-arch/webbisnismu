@@ -1,5 +1,6 @@
 ---
 title: "Berapa Harga Jasa Pembuatan Website di Klaten? Ini Panduan dan Perkiraan Biayanya"
+seoTitle: "Harga Jasa Pembuatan Website Klaten: Perkiraan Biaya"
 description: "Berapa harga jasa website Klaten? Simak panduan biaya pembuatan website, faktor yang memengaruhi harga, jenis website, fitur, hingga tips memilih jasa website."
 category: "Harga & Biaya"
 published: 2026-09-07

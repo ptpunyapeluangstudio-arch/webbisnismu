@@ -10,6 +10,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    /** Title tag bila judul artikel terlalu panjang (maks. 60 karakter). */
+    seoTitle: z.string().max(60).optional(),
     description: z.string().max(170),
     /** Topik artikel, mis. "Harga & Biaya". */
     category: z.string().default('Panduan Website'),

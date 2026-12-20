@@ -86,6 +86,7 @@ Buat file baru `src/content/blog/judul-artikel.md`:
 ```md
 ---
 title: "Berapa Biaya Jasa Pembuatan Website Perusahaan?"
+seoTitle: "Biaya Website Perusahaan | WebBisnismu"   # opsional, maks. 60 karakter
 description: "Rincian biaya pembuatan website perusahaan, dari company profile hingga aplikasi web."
 category: "Harga & Biaya"
 published: 2027-01-15

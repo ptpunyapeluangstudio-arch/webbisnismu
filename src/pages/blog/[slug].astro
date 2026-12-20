@@ -33,7 +33,7 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
 ---
 
 <BaseLayout
-  title={`${post.data.title} | WebBisnismu`}
+  title={post.data.seoTitle ?? `${post.data.title} | WebBisnismu`}
   description={post.data.description}
   type="article"
   schema={[

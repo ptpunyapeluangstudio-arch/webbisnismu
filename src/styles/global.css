@@ -1,3 +1,14 @@
+/* Font cadangan dengan ukuran disamakan dengan Plus Jakarta Sans,
+   supaya tata letak tidak bergeser saat font web selesai dimuat. */
+@font-face {
+  font-family: 'Jakarta Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica'), local('Roboto');
+  size-adjust: 102%;
+  ascent-override: 101.8%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+}
+
 /*
  * Gaya global WebBisnismu.
  * Warna, ukuran, dan radius diatur lewat variabel di :root —
@@ -19,7 +30,7 @@
   --c-navy: #062c43;
   --c-navy-2: #0b3b57;
 
-  --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Plus Jakarta Sans Variable', 'Jakarta Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 18px;
   --radius-sm: 12px;
   --container: 1200px;
@@ -29,7 +40,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
