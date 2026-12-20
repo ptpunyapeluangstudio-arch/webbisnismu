@@ -13,10 +13,8 @@ import adindraOffice from '@/assets/portfolio/adindra-office.png';
 import akiLancarJaya from '@/assets/portfolio/aki-lancar-jaya.png';
 import coatingHeadlamp from '@/assets/portfolio/coating-headlamp.png';
 import edugamaAcademy from '@/assets/portfolio/edugama-academy.png';
-import gtsLogistics from '@/assets/portfolio/gts-logistics.png';
 import happyMassage from '@/assets/portfolio/happy-massage-24-hour.png';
 import langgengBerkahJaya from '@/assets/portfolio/langgeng-berkah-jaya.png';
-import mixonom from '@/assets/portfolio/mixonom-indonesia.png';
 import soloInterSinergi from '@/assets/portfolio/pt-solo-inter-sinergi.png';
 import sinarWorldTrip from '@/assets/portfolio/sinar-world-trip.png';
 import ssmja from '@/assets/portfolio/ssmja.png';
@@ -42,11 +40,9 @@ export const projects: Project[] = [
   { name: 'Coating Headlamp', category: 'Landing Page', industry: 'Otomotif', url: 'https://coatingheadlamp.id/', image: coatingHeadlamp, featured: true },
   { name: 'Aki Lancar Jaya', category: 'Landing Page', industry: 'Otomotif', url: 'https://jualaki.my.id/', image: akiLancarJaya, featured: true },
   { name: 'Happy Massage 24 Hour', category: 'Company Profile', industry: 'Spa & Wellness', url: 'https://massage24hourbali.com/', image: happyMassage, featured: true },
-  { name: 'GTS Logistics', category: 'Company Profile', industry: 'Logistik', url: 'https://www.gts-indonesialogistics.com/', image: gtsLogistics },
   { name: 'Langgeng Berkah Jaya', category: 'Company Profile', industry: 'Aluminium & Konstruksi', url: 'https://www.langgengberkahjaya.com/', image: langgengBerkahJaya },
   { name: 'YACI Foundation', category: 'Company Profile', industry: 'Yayasan', url: 'https://adindracintaindonesiafoundation.or.id/id/', image: yaci },
   { name: 'Sinar World Trip', category: 'Tour & Travel', industry: 'Travel', url: 'https://sinarworldtrip.com/', image: sinarWorldTrip },
-  { name: 'Mixonom Indonesia', category: 'Company Profile', industry: 'F&B', url: 'https://houseofmixonom.com/', image: mixonom },
   { name: 'Sulbar Satu Property', category: 'Website Properti', industry: 'Properti', url: 'https://jualrumahsulbar.com/', image: sulbarSatuProperty },
 ];
 
