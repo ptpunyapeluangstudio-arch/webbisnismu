@@ -9,7 +9,7 @@ import { z } from 'astro/zod';
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
-    title: z.string().max(70),
+    title: z.string(),
     description: z.string().max(170),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),

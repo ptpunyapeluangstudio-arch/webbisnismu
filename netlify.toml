@@ -25,3 +25,113 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000"
+
+# ---------------------------------------------------------------
+# Redirect 301 dari URL WordPress lama, agar peringkat Google tetap
+# ---------------------------------------------------------------
+
+# Artikel blog: dulu di root, sekarang di /blog/<slug>/
+[[redirects]]
+  from = "/jasa-website-murah/"
+  to = "/blog/jasa-website-murah/"
+  status = 301
+[[redirects]]
+  from = "/7-manfaat-website-untuk-umkm-agar-bisnis-lebih-profesional-dan-mudah-ditemukan/"
+  to = "/blog/7-manfaat-website-untuk-umkm-agar-bisnis-lebih-profesional-dan-mudah-ditemukan/"
+  status = 301
+[[redirects]]
+  from = "/harga-jasa-website-klaten/"
+  to = "/blog/harga-jasa-website-klaten/"
+  status = 301
+[[redirects]]
+  from = "/website-vs-marketplace/"
+  to = "/blog/website-vs-marketplace/"
+  status = 301
+[[redirects]]
+  from = "/jasa-website-klaten/"
+  to = "/blog/jasa-website-klaten/"
+  status = 301
+[[redirects]]
+  from = "/jasa-website-jogja-panduan-memilih-website-yang-tepat-untuk-bisnis/"
+  to = "/blog/jasa-website-jogja-panduan-memilih-website-yang-tepat-untuk-bisnis/"
+  status = 301
+[[redirects]]
+  from = "/jasa-website-klaten-dan-solo-untuk-umkm-dan-bisnis-lokal/"
+  to = "/blog/jasa-website-klaten-dan-solo-untuk-umkm-dan-bisnis-lokal/"
+  status = 301
+[[redirects]]
+  from = "/jasa-pembuatan-website-profesional/"
+  to = "/blog/jasa-pembuatan-website-profesional/"
+  status = 301
+[[redirects]]
+  from = "/mengapa-bisnis-umkm-wajib-memiliki-website-profesional/"
+  to = "/blog/mengapa-bisnis-umkm-wajib-memiliki-website-profesional/"
+  status = 301
+
+# Artikel yang digabung: duplikat topik dan artikel tipis
+[[redirects]]
+  from = "/website-vs-marketplace-untuk-bisnis/"
+  to = "/blog/website-vs-marketplace/"
+  status = 301
+[[redirects]]
+  from = "/harga-jasa-pembuatan-website-di-klaten-tahun-2026-berapa-biayanya/"
+  to = "/harga/"
+  status = 301
+
+# Portofolio lama (custom post type tema Onum)
+[[redirects]]
+  from = "/portfolio/*"
+  to = "/portofolio/"
+  status = 301
+[[redirects]]
+  from = "/portfolio-category/*"
+  to = "/portofolio/"
+  status = 301
+
+# Arsip WordPress: kategori, tag, penulis, feed
+[[redirects]]
+  from = "/category/*"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/tag/*"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/author/*"
+  to = "/tentang-kami/"
+  status = 301
+[[redirects]]
+  from = "/feed/*"
+  to = "/blog/"
+  status = 301
+[[redirects]]
+  from = "/comments/feed/*"
+  to = "/blog/"
+  status = 301
+
+# Sisa tema & WordPress
+[[redirects]]
+  from = "/ot_header_builders/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/ot_footer_builders/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/wp-login.php"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301

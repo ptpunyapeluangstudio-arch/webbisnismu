@@ -87,8 +87,7 @@ Isi artikel ditulis dengan Markdown. Gunakan ## untuk subjudul.
 ```
 
 Nama file menjadi URL (`/blog/judul-artikel/`). Tambahkan `draft: true` untuk menyembunyikan artikel.
-Selama belum ada artikel, halaman `/blog/` diberi `noindex` dan tidak masuk sitemap. Peringatan
-"collection blog is empty" saat build juga normal.
+Sembilan artikel lama dari WordPress sudah dipindahkan ke folder ini.
 
 ### Mengganti warna atau font
 Ubah variabel di bagian `:root` dalam `src/styles/global.css`.
@@ -102,21 +101,39 @@ Ubah variabel di bagian `:root` dalam `src/styles/global.css`.
 - URL konsisten dengan garis miring di akhir (`/layanan/`)
 
 ## Deploy (Netlify)
-`netlify.toml` sudah berisi perintah build, redirect `www` ke non-www (301), cache aset, dan header keamanan.
-Hubungkan repositori ke Netlify, lalu arahkan domain webbisnismu.id ke Netlify.
 
-**Sebelum pindah dari WordPress:** buat redirect 301 dari URL lama ke URL baru di `netlify.toml`,
-supaya peringkat Google tidak hilang. Contoh:
+`netlify.toml` sudah berisi perintah build, redirect `www` ke non-www, cache aset, header keamanan,
+dan **redirect 301 dari semua URL WordPress lama** (artikel, portofolio, kategori, tag) agar
+peringkat Google tidak hilang.
 
-```toml
-[[redirects]]
-  from = "/jasa-website-landing-page/"
-  to = "/layanan/jasa-website-landing-page/"
-  status = 301
-```
+### 1. Hubungkan repositori (sekali saja)
+1. Masuk ke https://app.netlify.com → **Add new project → Import an existing project → GitHub**.
+2. Pilih repositori `ptpunyapeluangstudio-arch/webbisnismu`.
+3. Pengaturan build terisi otomatis dari `netlify.toml` (build `npm run build`, folder `dist`). Klik **Deploy**.
+4. Tunggu sekitar 1 menit, lalu cek hasilnya di alamat sementara `https://<nama-acak>.netlify.app`.
+
+Setelah ini, setiap push ke cabang `main` otomatis di-deploy ulang.
+
+### 2. Cek di alamat sementara sebelum pindah domain
+- Semua halaman tampil dan tombol WhatsApp berfungsi.
+- Coba redirect, misalnya `https://<nama-acak>.netlify.app/jasa-website-klaten/` harus pindah ke `/blog/jasa-website-klaten/`.
+
+### 3. Pindahkan domain webbisnismu.id
+1. Di Netlify: **Domain management → Add a domain** → `webbisnismu.id` (tambahkan juga `www.webbisnismu.id`).
+2. Di pengelola domain (tempat membeli domain), ubah DNS sesuai petunjuk Netlify. Ada dua pilihan:
+   - pakai **nameserver Netlify** (paling mudah), atau
+   - tetap di DNS lama: record **A** `@` → `75.2.60.5`, dan **CNAME** `www` → `<nama-acak>.netlify.app`.
+3. Tunggu propagasi DNS (beberapa menit sampai 24 jam). Netlify memasang SSL (HTTPS) otomatis.
+4. **Email `hello@webbisnismu.id` jangan sampai mati:** kalau memakai nameserver Netlify, salin
+   dulu semua record **MX** (dan TXT/SPF) dari DNS lama ke DNS Netlify.
+
+### 4. Setelah domain aktif
+- Google Search Console: kirim ulang `https://webbisnismu.id/sitemap-index.xml`.
+- Biarkan hosting WordPress lama aktif beberapa hari sebagai cadangan, lalu matikan.
 
 ## Yang masih perlu dilengkapi
-- [ ] Screenshot dan URL setiap portofolio (`src/data/portfolio.ts`)
+- [ ] Screenshot dan URL untuk Istana Bahan, RTour Bali, Fokus Inews, BacaPasal.ID, Matahari Craft (`src/data/portfolio.ts`)
+- [ ] Tinjau 9 artikel lama: sebagian masih menyasar "UMKM", "murah", dan "Klaten" (`src/content/blog/`)
 - [ ] Logo asli (`src/components/Logo.astro`, `public/favicon.svg`)
 - [ ] Masa garansi maintenance (`src/data/content.ts`)
 - [ ] Koordinat kantor dan tautan Google Business Profile / media sosial (`src/data/site.ts`: `geo`, `sameAs`)
