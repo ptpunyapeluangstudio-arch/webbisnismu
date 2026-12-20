@@ -132,7 +132,7 @@ Setelah ini, setiap push ke cabang `main` otomatis di-deploy ulang.
 - Biarkan hosting WordPress lama aktif beberapa hari sebagai cadangan, lalu matikan.
 
 ## Yang masih perlu dilengkapi
-- [ ] Screenshot dan URL untuk Istana Bahan, RTour Bali, Fokus Inews, BacaPasal.ID, Matahari Craft (`src/data/portfolio.ts`)
+- [x] Portofolio lengkap dengan screenshot (tambah proyek baru di `src/data/portfolio.ts`)
 - [ ] Tinjau 9 artikel lama: sebagian masih menyasar "UMKM", "murah", dan "Klaten" (`src/content/blog/`)
 - [x] Logo asli (`src/assets/brand/logo-webbisnismu.png`; favicon & `public/logo.png` dibuat dari file ini)
 - [ ] Masa garansi maintenance (`src/data/content.ts`)
