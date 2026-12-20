@@ -1,0 +1,25 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import PricingCard from '../PricingCard.astro';
+import { services } from '@/data/services';
+
+interface Props {
+  headingAs?: 'h1' | 'h2';
+}
+const { headingAs = 'h2' } = Astro.props;
+const priced = services.filter((s) => s.priceFrom !== null).sort((a, b) => a.priceFrom! - b.priceFrom!);
+---
+
+<section class="section" id="harga" aria-labelledby="harga-title">
+  <div class="container">
+    <SectionHeading id="harga-title"
+      as={headingAs}
+      eyebrow="Harga layanan"
+      title="Harga Jasa Pembuatan Website yang Transparan."
+      intro="Paket website sudah termasuk domain, hosting, akses login admin, dan setting SEO."
+    />
+    <div class="grid" style="--min: 250px">
+      {priced.map((s) => <PricingCard service={s} />)}
+    </div>
+  </div>
+</section>

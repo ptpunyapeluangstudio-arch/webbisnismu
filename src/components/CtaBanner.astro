@@ -1,0 +1,32 @@
+---
+import { whatsappUrl } from '@/data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Mari Bicarakan Website yang Tepat untuk Bisnis Anda.',
+  text = 'Ceritakan bisnis dan tujuan Anda. Kami bantu merencanakan website yang sesuai, gratis tanpa biaya konsultasi.',
+} = Astro.props;
+---
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta">
+      <h2 id="cta-title" class="h2">{title}</h2>
+      <p>{text}</p>
+      <div class="btn-row">
+        <a class="btn btn--white" href={whatsappUrl()} target="_blank" rel="noopener">Mulai Konsultasi Gratis</a>
+        <a class="btn btn--outline-light" href="/layanan/">Lihat Layanan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { border-radius: 28px; background: var(--c-primary); color: #fff; padding: clamp(40px, 6vw, 64px) 28px; display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .cta h2 { max-width: 720px; }
+  .cta p { color: #ffffff; max-width: 600px; font-size: 1.05rem; }
+  .cta .btn-row { justify-content: center; margin-top: 8px; }
+</style>

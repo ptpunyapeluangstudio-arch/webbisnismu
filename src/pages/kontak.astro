@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Icon from '@/components/Icon.astro';
+import { site, whatsappUrl, fullAddress } from '@/data/site';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Kontak', href: '/kontak/' },
+];
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;
+---
+
+<BaseLayout
+  title="Kontak WebBisnismu | Jasa Website Sragen"
+  description="Hubungi WebBisnismu untuk konsultasi gratis pembuatan website. WhatsApp (+62) 858-7711-6382, kantor di Karangmalang, Sragen, Jawa Tengah."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHeader
+    title="Hubungi WebBisnismu"
+    intro="Ceritakan kebutuhan website Anda. Konsultasi gratis lewat WhatsApp, email, atau datang langsung ke kantor kami di Sragen."
+    breadcrumbs={crumbs}
+  />
+  <section class="section">
+    <div class="container grid" style="--min: 280px">
+      <a class="card contact" href={whatsappUrl()} target="_blank" rel="noopener">
+        <span class="contact__icon"><Icon name="chat" size={22} /></span>
+        <h2>WhatsApp</h2>
+        <p>{site.phoneDisplay}</p>
+      </a>
+      <div class="card contact">
+        <span class="contact__icon"><Icon name="mail" size={22} /></span>
+        <h2>Email</h2>
+        {site.emails.map((e) => <p><a href={`mailto:${e}`}>{e}</a></p>)}
+      </div>
+      <a class="card contact" href={mapsUrl} target="_blank" rel="noopener">
+        <span class="contact__icon"><Icon name="pin" size={22} /></span>
+        <h2>Kantor</h2>
+        <address>{fullAddress()}</address>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: 8px; align-content: start; color: var(--c-ink); }
+  a.contact:hover { border-color: var(--c-primary); color: var(--c-ink); }
+  .contact__icon { width: 48px; height: 48px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; margin-bottom: 6px; }
+  .contact h2 { font-size: 1.15rem; letter-spacing: 0; }
+  .contact p, .contact address { font-style: normal; color: var(--c-muted); }
+</style>

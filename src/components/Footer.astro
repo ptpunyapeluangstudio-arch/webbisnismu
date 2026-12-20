@@ -1,0 +1,83 @@
+---
+import Logo from './Logo.astro';
+import { site, whatsappUrl, fullAddress } from '@/data/site';
+import { services } from '@/data/services';
+import { areas } from '@/data/areas';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <Logo />
+        <p class="muted">
+          Jasa pembuatan website perusahaan dan bisnis di bawah {site.legalName}, berbasis di Sragen, Jawa Tengah.
+        </p>
+        <p class="footer__legal">{site.legalName.toUpperCase()}</p>
+      </div>
+
+      <nav aria-labelledby="f-layanan">
+        <h2 id="f-layanan" class="footer__title">Layanan</h2>
+        <ul>
+          {services.map((s) => <li><a href={`/layanan/${s.slug}/`}>{s.name}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="f-perusahaan">
+        <h2 id="f-perusahaan" class="footer__title">Perusahaan</h2>
+        <ul>
+          <li><a href="/tentang-kami/">Tentang Kami</a></li>
+          <li><a href="/portofolio/">Portofolio</a></li>
+          <li><a href="/harga/">Harga</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/kontak/">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer__title">Kantor &amp; Kontak</h2>
+        <address class="footer__contact">
+          <a href={whatsappUrl()} target="_blank" rel="noopener">{site.phoneDisplay}</a>
+          {site.emails.map((e) => <a href={`mailto:${e}`}>{e}</a>)}
+          <span>{fullAddress()}</span>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer__areas">
+      <h2 class="footer__title">Area Layanan</h2>
+      <ul>
+        {areas.map((a) => (
+          <li>{a.published ? <a href={`/${a.slug}/`}>Jasa Pembuatan Website {a.city}</a> : <span>Jasa Pembuatan Website {a.city}</span>}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {year} {site.legalName}. Seluruh hak cipta dilindungi.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--c-line); padding: 64px 0 28px; font-size: .9rem; }
+  .footer__grid { display: grid; gap: 36px; grid-template-columns: 1.3fr 1fr 0.8fr 1.2fr; }
+  .footer__brand { display: grid; gap: 14px; align-content: start; }
+  .footer__legal { font-size: .75rem; font-weight: 800; letter-spacing: .12em; color: var(--c-muted); }
+  .footer__title { font-size: .95rem; font-weight: 800; margin-bottom: 14px; letter-spacing: 0; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer nav a { color: var(--c-muted); }
+  .footer nav a:hover { color: var(--c-primary); }
+  .footer__contact { font-style: normal; display: grid; gap: 10px; color: var(--c-ink-2); line-height: 1.6; }
+  .footer__contact a { font-weight: 700; }
+  .footer__areas { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--c-line); }
+  .footer__areas ul { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .footer__areas li > * { display: inline-block; font-size: .8rem; padding: 6px 12px; border-radius: 999px; background: var(--c-bg-soft); color: var(--c-muted); }
+  .footer__areas a { color: var(--c-primary); font-weight: 600; }
+  .footer__bottom { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--c-line); color: var(--c-muted); font-size: .8rem; }
+
+  @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
+</style>

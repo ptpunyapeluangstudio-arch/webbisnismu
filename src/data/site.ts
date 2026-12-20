@@ -1,0 +1,47 @@
+/**
+ * Data utama perusahaan. Ubah di sini, otomatis berlaku di header,
+ * footer, halaman kontak, dan schema SEO (JSON-LD).
+ */
+export const site = {
+  name: 'WebBisnismu',
+  legalName: 'PT Punya Peluang Studio',
+  url: 'https://webbisnismu.id',
+  tagline: 'Jasa Pembuatan Website Profesional untuk Perusahaan',
+  description:
+    'Jasa pembuatan website perusahaan: company profile, toko online, dan aplikasi web. Badan usaha PT, kantor di Sragen. Konsultasi gratis.',
+  foundingYear: 2025,
+  phoneDisplay: '(+62) 858-7711-6382',
+  phoneE164: '+6285877116382',
+  whatsapp: '6285877116382',
+  whatsappText: 'Halo WebBisnismu, saya ingin konsultasi pembuatan website.',
+  emails: ['hello@webbisnismu.id', 'tripras0707@gmail.com'],
+  address: {
+    street: 'Perum. Marison Regency, Kedung Miri, Plosokerep',
+    district: 'Kec. Karangmalang',
+    city: 'Kabupaten Sragen',
+    region: 'Jawa Tengah',
+    postalCode: '57222',
+    country: 'ID',
+  },
+  // Isi koordinat kantor (dari Google Maps) untuk memperkuat SEO lokal.
+  geo: null as null | { lat: number; lng: number },
+  // Isi tautan profil Google Business, Instagram, dll. bila sudah ada.
+  sameAs: [] as string[],
+  ogImage: '/og-default.png',
+} as const;
+
+export const whatsappUrl = (text: string = site.whatsappText) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export const fullAddress = () =>
+  `${site.address.street}, ${site.address.district}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
+
+export const mainNav = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Tentang Kami', href: '/tentang-kami/' },
+  { label: 'Layanan', href: '/layanan/' },
+  { label: 'Portofolio', href: '/portofolio/' },
+  { label: 'Harga', href: '/harga/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Kontak', href: '/kontak/' },
+];

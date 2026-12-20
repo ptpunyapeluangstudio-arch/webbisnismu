@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { formatRupiah, type Service } from '@/data/services';
+
+interface Props {
+  service: Service;
+  maxFeatures?: number;
+}
+const { service, maxFeatures = 6 } = Astro.props;
+const features = service.features.slice(0, maxFeatures);
+---
+
+<article class="card price">
+  <h3 class="price__name">{service.name.replace('Jasa ', '')}</h3>
+  <div>
+    <p class="price__from">Mulai dari</p>
+    <p class="price__value">{service.priceFrom ? formatRupiah(service.priceFrom) : 'Konsultasikan'}</p>
+    {service.renewal && <p class="price__renew">{service.renewal}</p>}
+  </div>
+  <ul class="check-list price__list">
+    {features.map((f) => <li><Icon name="check" size={16} />{f}</li>)}
+  </ul>
+  <a class="btn btn--primary" href={`/layanan/${service.slug}/`}>
+    Lihat detail<span class="sr-only"> {service.name}</span>
+  </a>
+</article>
+
+<style>
+  .price { display: flex; flex-direction: column; gap: 16px; }
+  .price__name { font-size: 1.125rem; letter-spacing: -0.01em; }
+  .price__from { font-size: .8rem; font-weight: 600; color: var(--c-muted); }
+  .price__value { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; color: var(--c-primary); line-height: 1.2; }
+  .price__renew { font-size: .8rem; color: var(--c-muted); }
+  .price__list { padding-top: 16px; border-top: 1px solid var(--c-line); font-size: .9rem; color: var(--c-ink-2); flex: 1; }
+</style>

@@ -1,0 +1,102 @@
+---
+/**
+ * Halaman area layanan: /jasa-pembuatan-website-<kota>/
+ * Hanya kota dengan `published: true` di src/data/areas.ts yang dibuat.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import PricingSection from '@/components/sections/PricingSection.astro';
+import { publishedAreas, type Area } from '@/data/areas';
+import { services } from '@/data/services';
+import { whatsappUrl } from '@/data/site';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return publishedAreas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+
+interface Props {
+  area: Area;
+}
+const { area } = Astro.props;
+const path = `/${area.slug}/`;
+const title = `Jasa Pembuatan Website ${area.city}`;
+const description = area.seoDescription ?? `Jasa pembuatan website ${area.city} untuk perusahaan dan bisnis.`;
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: title, href: path },
+];
+const faqs = area.faqs ?? [];
+---
+
+<BaseLayout
+  title={area.seoTitle ?? `${title} | WebBisnismu`}
+  description={description}
+  schema={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: title, description, path, priceFrom: 500_000, areaServed: area.city }),
+    ...(faqs.length ? [faqSchema(faqs)] : []),
+  ]}
+>
+  <PageHeader title={title} intro={area.intro?.[0]} breadcrumbs={crumbs}>
+    <div class="btn-row" style="margin-top: 28px">
+      <a class="btn btn--primary" href={whatsappUrl(`Halo WebBisnismu, saya dari ${area.city} ingin konsultasi pembuatan website.`)} target="_blank" rel="noopener">
+        Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
+      </a>
+      <a class="btn btn--ghost" href="/kontak/">Lokasi Kantor</a>
+    </div>
+  </PageHeader>
+
+  {area.intro && area.intro.length > 1 && (
+    <section class="section" style="padding-bottom: 0">
+      <div class="container prose">
+        {area.intro.slice(1).map((p) => <p class="lead">{p}</p>)}
+      </div>
+    </section>
+  )}
+
+  {area.highlights && (
+    <section class="section" aria-labelledby="alasan-title">
+      <div class="container">
+        <SectionHeading id="alasan-title" eyebrow={`Website ${area.city}`} title={`Kenapa Memilih WebBisnismu di ${area.city}?`} />
+        <div class="grid" style="--min: 280px">
+          {area.highlights.map((h) => (
+            <div class="card">
+              <h3 style="font-size: 1.05rem; letter-spacing: 0; margin-bottom: 8px">{h.title}</h3>
+              <p class="muted" style="font-size: .93rem">{h.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--soft" aria-labelledby="layanan-title">
+    <div class="container">
+      <SectionHeading id="layanan-title" eyebrow="Layanan" title={`Layanan Jasa Website di ${area.city}`} />
+      <div class="grid" style="--min: 250px">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <PricingSection />
+  <ProcessSection />
+
+  {faqs.length > 0 && (
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title={`FAQ ${title}`} />
+        <FaqList faqs={faqs} />
+      </div>
+    </section>
+  )}
+
+  <CtaBanner />
+</BaseLayout>

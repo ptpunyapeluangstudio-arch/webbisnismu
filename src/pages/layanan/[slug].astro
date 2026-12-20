@@ -1,0 +1,120 @@
+---
+/**
+ * Template halaman detail layanan. Satu halaman per item di
+ * src/data/services.ts, dibuat otomatis saat build.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import { services, formatRupiah, type Service } from '@/data/services';
+import { whatsappUrl } from '@/data/site';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const path = `/layanan/${service.slug}/`;
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Layanan', href: '/layanan/' },
+  { name: service.name, href: path },
+];
+const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+const waText = `Halo WebBisnismu, saya ingin konsultasi ${service.name.toLowerCase()}.`;
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  schema={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: service.name, description: service.seoDescription, path, priceFrom: service.priceFrom }),
+    faqSchema(service.faqs),
+  ]}
+>
+  <PageHeader title={service.h1} intro={service.summary} breadcrumbs={crumbs}>
+    <div class="btn-row" style="margin-top: 28px">
+      <a class="btn btn--primary" href={whatsappUrl(waText)} target="_blank" rel="noopener">
+        Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
+      </a>
+      <a class="btn btn--ghost" href="/portofolio/">Lihat Portofolio</a>
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container detail">
+      <div class="detail__main">
+        <h2 class="h2">Tentang {service.name}</h2>
+        {service.intro.map((p) => <p class="muted">{p}</p>)}
+
+        <h2 class="h2">Cocok untuk</h2>
+        <ul class="tags">
+          {service.suitableFor.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+
+      <aside class="card detail__aside" aria-labelledby="paket-title">
+        <h2 id="paket-title" class="detail__aside-title">Yang Anda dapatkan</h2>
+        <p class="detail__price">
+          <small>Mulai dari</small>
+          <strong>{service.priceFrom ? formatRupiah(service.priceFrom) : 'Konsultasikan'}</strong>
+          {service.renewal && <small>{service.renewal}</small>}
+        </p>
+        <ul class="check-list">
+          {service.features.map((f) => <li><Icon name="check" size={16} />{f}</li>)}
+        </ul>
+        <a class="btn btn--primary" href={whatsappUrl(waText)} target="_blank" rel="noopener">Konsultasi Gratis</a>
+      </aside>
+    </div>
+  </section>
+
+  <ProcessSection />
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title={`FAQ ${service.name}`} />
+      <FaqList faqs={service.faqs} />
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="lainnya-title">
+    <div class="container">
+      <SectionHeading id="lainnya-title" eyebrow="Layanan lainnya" title="Layanan Jasa Website Lainnya" />
+      <div class="grid" style="--min: 260px">
+        {others.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .detail { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .detail__main { display: grid; gap: 18px; }
+  .detail__main .h2 { font-size: 1.6rem; }
+  .detail__main .h2 + .muted { margin-top: -4px; }
+  .detail__main .h2:not(:first-child) { margin-top: 18px; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags li { padding: 8px 14px; border-radius: 999px; background: var(--c-primary-soft); color: var(--c-primary-dark); font-weight: 600; font-size: .9rem; }
+  .detail__aside { position: sticky; top: 96px; display: grid; gap: 18px; }
+  .detail__aside-title { font-size: 1.15rem; letter-spacing: 0; }
+  .detail__price { display: grid; gap: 2px; padding-bottom: 16px; border-bottom: 1px solid var(--c-line); }
+  .detail__price small { color: var(--c-muted); font-size: .82rem; }
+  .detail__price strong { font-size: 1.9rem; color: var(--c-primary); letter-spacing: -0.02em; }
+  .detail__aside .check-list { font-size: .93rem; color: var(--c-ink-2); }
+  @media (max-width: 860px) {
+    .detail { grid-template-columns: 1fr; }
+    .detail__aside { position: static; }
+  }
+</style>

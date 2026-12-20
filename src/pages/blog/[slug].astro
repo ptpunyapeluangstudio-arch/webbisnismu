@@ -1,0 +1,47 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { articleSchema, breadcrumbSchema } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/blog/${post.id}/`;
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: post.data.title, href: path },
+];
+const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title={`${post.data.title} | WebBisnismu`}
+  description={post.data.description}
+  type="article"
+  schema={[
+    breadcrumbSchema(crumbs),
+    articleSchema({ title: post.data.title, description: post.data.description, path, published: post.data.published, updated: post.data.updated }),
+  ]}
+>
+  <PageHeader title={post.data.title} intro={post.data.description} breadcrumbs={crumbs}>
+    <p class="muted" style="margin-top: 14px; font-size: .9rem">
+      Diterbitkan <time datetime={post.data.published.toISOString()}>{fmt(post.data.published)}</time>
+    </p>
+  </PageHeader>
+  <article class="section">
+    <div class="container prose">
+      <Content />
+    </div>
+  </article>
+  <CtaBanner />
+</BaseLayout>

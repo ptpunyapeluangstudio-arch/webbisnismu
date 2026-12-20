@@ -1,0 +1,66 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { mainNav, whatsappUrl } from '@/data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <Logo />
+
+    <!-- Menu mobile tanpa JavaScript: memakai elemen <details> bawaan browser -->
+    <details class="nav-mobile">
+      <summary aria-label="Buka menu"><Icon name="menu" size={24} /></summary>
+      <nav aria-label="Menu utama (mobile)">
+        <ul>
+          {mainNav.map((item) => (
+            <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+
+    <nav class="nav" aria-label="Menu utama">
+      <ul>
+        {mainNav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary header__cta" href={whatsappUrl()} target="_blank" rel="noopener">
+      Konsultasi Gratis <Icon name="arrow-up-right" size={16} />
+    </a>
+  </div>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--c-line); backdrop-filter: saturate(1.4) blur(8px); }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .header__cta { min-height: 44px; padding: 0 18px; font-size: .95rem; }
+
+  .nav ul, .nav-mobile ul { list-style: none; margin: 0; padding: 0; }
+  .nav ul { display: flex; gap: 26px; }
+  .nav a, .nav-mobile a { color: var(--c-ink-2); font-weight: 600; font-size: .95rem; }
+  .nav a:hover, .nav a[aria-current='page'],
+  .nav-mobile a[aria-current='page'] { color: var(--c-primary); }
+
+  .nav-mobile { display: none; }
+  .nav-mobile summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--c-line); color: var(--c-ink); }
+  .nav-mobile summary::-webkit-details-marker { display: none; }
+  .nav-mobile nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--c-line); box-shadow: 0 20px 30px -20px rgba(10, 31, 68, .3); }
+  .nav-mobile ul { padding: 8px 24px 16px; }
+  .nav-mobile a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--c-line); }
+
+  @media (max-width: 980px) {
+    .nav { display: none; }
+    .nav-mobile { display: block; order: 3; }
+    .header__cta { margin-left: auto; }
+  }
+  @media (max-width: 480px) {
+    .header__cta { display: none; }
+  }
+</style>

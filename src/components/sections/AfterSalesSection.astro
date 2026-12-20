@@ -1,0 +1,18 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { afterSales } from '@/data/content';
+---
+
+<section class="section section--soft" aria-labelledby="aftersales-title">
+  <div class="container">
+    <SectionHeading id="aftersales-title" eyebrow="Setelah website online" title="Website Aktif, Dukungan Kami Tetap Hadir." />
+    <div class="grid" style="--min: 240px">
+      {afterSales.map((a) => (
+        <div class="card">
+          <h3 style="font-size: 1.05rem; letter-spacing: 0; margin-bottom: 8px">{a.title}</h3>
+          <p class="muted" style="font-size: .93rem">{a.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

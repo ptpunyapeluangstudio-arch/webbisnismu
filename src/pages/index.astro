@@ -1,0 +1,231 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import PortfolioCard from '@/components/PortfolioCard.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import PricingSection from '@/components/sections/PricingSection.astro';
+import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
+import { site, whatsappUrl } from '@/data/site';
+import { services } from '@/data/services';
+import { featuredProjects } from '@/data/portfolio';
+import { reasons, homeFaqs } from '@/data/content';
+import { websiteSchema, faqSchema } from '@/lib/schema';
+
+const clients = featuredProjects.slice(0, 6).map((p) => p.name);
+---
+
+<BaseLayout
+  title="Jasa Pembuatan Website Perusahaan Profesional | WebBisnismu"
+  description={site.description}
+  schema={[websiteSchema(), faqSchema(homeFaqs)]}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="badge"><span class="badge__dot"></span>WebBisnismu · {site.legalName}</p>
+        <h1 class="h1">Jasa Pembuatan Website Profesional untuk <span class="text-primary">Perusahaan</span>.</h1>
+        <p class="lead">
+          Website company profile, toko online, dan aplikasi web yang dirancang untuk membangun kredibilitas
+          perusahaan, mendukung tim penjualan serta mudah dikelola.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={whatsappUrl()} target="_blank" rel="noopener">
+            Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
+          </a>
+          <a class="btn btn--ghost" href="/portofolio/">Lihat Portofolio <Icon name="arrow" size={18} /></a>
+        </div>
+        <ul class="hero__points">
+          <li><Icon name="check-circle" size={18} />Mulai Rp500rb</li>
+          <li><Icon name="check-circle" size={18} />Preview di awal</li>
+          <li><Icon name="check-circle" size={18} />Free domain &amp; hosting</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="browser">
+          <div class="browser__bar"><i></i><i></i><i></i><span>webbisnismu.id</span></div>
+          <div class="browser__body">
+            <div class="mock">
+              <div class="mock__nav"><b></b><span></span><span></span><span></span><em></em></div>
+              <div class="mock__hero">
+                <div><b></b><b></b><span></span><em></em></div>
+                <div class="mock__img"></div>
+              </div>
+              <div class="mock__cards"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__float"><span><Icon name="check" size={18} /></span><div><strong>Website siap online</strong><small>Desktop &amp; mobile</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KLIEN -->
+  <section class="section section--soft" aria-labelledby="klien-title">
+    <div class="container">
+      <SectionHeading
+        id="klien-title"
+        eyebrow="Dipercaya klien"
+        title="Bagian dari perjalanan digital berbagai bisnis."
+        intro="Dari perusahaan, properti, travel, hingga yayasan. Setiap proyek dikerjakan dengan perhatian yang sama terhadap kualitas."
+      />
+      <ul class="clients">
+        {clients.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section class="section" aria-labelledby="tentang-title">
+    <div class="container about">
+      <div class="about__visual" aria-hidden="true">
+        <div class="about__card">
+          <small>WEBBISNISMU</small>
+          <strong>Website profesional untuk bisnis yang siap berkembang.</strong>
+          <span></span>
+        </div>
+        <p class="about__tag"><Icon name="pin" size={16} />Berbasis di Sragen, Jawa Tengah</p>
+      </div>
+      <div class="about__text">
+        <SectionHeading id="tentang-title" eyebrow="Tentang WebBisnismu" title="Your Business Deserves a Better Digital Presence." align="left" />
+        <p class="muted">
+          WebBisnismu merupakan layanan pengembangan website profesional di bawah naungan {site.legalName}, yang
+          berbasis di Sragen, Jawa Tengah. Kami percaya bahwa setiap bisnis punya potensi untuk berkembang lebih jauh
+          melalui kehadiran digital yang tepat. Karena itu, kami hadir untuk membantu perusahaan, startup, instansi,
+          hingga pelaku bisnis membangun website yang bukan hanya menarik secara visual, tetapi juga mampu meningkatkan
+          kredibilitas dan mendukung pertumbuhan bisnis.
+        </p>
+        <p class="muted">
+          Mulai dari website company profile, toko online, hingga aplikasi web custom, setiap solusi kami rancang sesuai
+          kebutuhan dan karakter bisnis Anda.
+        </p>
+        <a class="link-arrow" href="/tentang-kami/">Kenali WebBisnismu <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section class="section" id="layanan" aria-labelledby="layanan-title" style="padding-top: 0">
+    <div class="container">
+      <SectionHeading
+        id="layanan-title"
+        eyebrow="Layanan kami"
+        title="Layanan Jasa Website untuk Kebutuhan Bisnis yang Berbeda."
+        intro="Pilih layanan yang paling sesuai untuk membangun kehadiran digital perusahaan Anda."
+      />
+      <div class="grid" style="--min: 250px">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTOFOLIO -->
+  <section class="section section--soft" aria-labelledby="portofolio-title">
+    <div class="container">
+      <SectionHeading
+        id="portofolio-title"
+        eyebrow="Portofolio pilihan"
+        title="Lihat Bagaimana Kebutuhan Klien Menjadi Website."
+        intro="Setiap proyek memiliki karakter dan kebutuhan yang berbeda sesuai bisnis yang diwakilinya."
+      />
+      <div class="grid" style="--min: 250px">
+        {featuredProjects.map((p) => <PortfolioCard project={p} />)}
+      </div>
+      <p class="center-cta"><a class="btn btn--ghost" href="/portofolio/">Jelajahi semua portofolio <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  <!-- KENAPA -->
+  <section class="section" aria-labelledby="kenapa-title">
+    <div class="container">
+      <SectionHeading id="kenapa-title" eyebrow="Kenapa WebBisnismu" title="Website yang Dirancang untuk Bekerja bagi Bisnis Anda." />
+      <div class="grid" style="--min: 300px">
+        {reasons.map((r) => (
+          <div class="card reason">
+            <span class="reason__icon"><Icon name="check" size={20} /></span>
+            <h3>{r.title}</h3>
+            <p class="muted">{r.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSection />
+  <PricingSection />
+  <AfterSalesSection />
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Jasa Pembuatan Website Perusahaan" />
+      <FaqList faqs={homeFaqs} />
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .hero { padding: clamp(48px, 7vw, 88px) 0 clamp(64px, 8vw, 96px); }
+  .hero__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+  .hero__text { flex: 1 1 460px; min-width: 0; display: grid; gap: 24px; }
+  .hero__visual { flex: 1 1 420px; min-width: 0; position: relative; padding-bottom: 28px; }
+
+  .badge { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #d5e1f2; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+  .badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); }
+  .hero__points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .9rem; font-weight: 600; color: var(--c-ink-2); }
+  .hero__points li { display: flex; align-items: center; gap: 8px; }
+  .hero__points svg { color: var(--c-primary); }
+
+  .browser { border-radius: 18px; border: 1px solid #dce5f2; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+  .browser__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f6f9fd; border-bottom: 1px solid var(--c-line); }
+  .browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9d6ea; }
+  .browser__bar span { margin-left: 10px; flex: 1; padding: 4px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--c-line); font-size: .75rem; color: var(--c-muted); text-align: center; }
+  .browser__body { padding: 20px; background: linear-gradient(#fff, #f6f9fd); }
+  .mock { display: grid; gap: 18px; }
+  .mock__nav { display: flex; align-items: center; gap: 10px; }
+  .mock__nav b { width: 70px; height: 12px; border-radius: 6px; background: var(--c-ink); }
+  .mock__nav span { width: 38px; height: 8px; border-radius: 4px; background: #d5e1f2; }
+  .mock__nav em { margin-left: auto; width: 64px; height: 22px; border-radius: 6px; background: var(--c-primary); }
+  .mock__hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; }
+  .mock__hero > div:first-child { display: grid; gap: 9px; }
+  .mock__hero b { height: 16px; border-radius: 6px; background: var(--c-ink); }
+  .mock__hero b + b { width: 75%; background: var(--c-primary); }
+  .mock__hero span { height: 8px; width: 90%; border-radius: 4px; background: #d5e1f2; }
+  .mock__hero em { width: 90px; height: 26px; border-radius: 7px; background: var(--c-primary); }
+  .mock__img { aspect-ratio: 4 / 3; border-radius: 12px; background: linear-gradient(135deg, #cfe0fb, #8db8ff); }
+  .mock__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mock__cards span { height: 64px; border-radius: 10px; background: #fff; border: 1px solid var(--c-line); }
+  .hero__float { position: absolute; left: -12px; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #dce5f2; box-shadow: 0 16px 32px -18px rgba(10, 31, 68, .4); }
+  .hero__float > span { width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .hero__float strong { display: block; font-size: .9rem; }
+  .hero__float small { font-size: .78rem; color: var(--c-muted); }
+  @media (max-width: 560px) { .hero__float { left: 8px; } }
+
+  .clients { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .clients li { padding: 22px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--c-line); text-align: center; font-weight: 700; color: var(--c-ink-2); font-size: .93rem; }
+
+  .about { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; }
+  .about__visual { flex: 1 1 360px; min-width: 0; position: relative; border-radius: 22px; background: var(--c-primary-soft); padding: 44px 32px 64px; }
+  .about__card { border-radius: 16px; background: #fff; border: 1px solid #dce5f2; padding: 28px; box-shadow: var(--shadow); transform: rotate(-3deg); display: grid; gap: 12px; }
+  .about__card small { font-size: .7rem; font-weight: 800; letter-spacing: .14em; color: var(--c-primary); }
+  .about__card strong { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
+  .about__card span { width: 120px; height: 36px; border-radius: 10px; background: var(--c-primary); }
+  .about__tag { position: absolute; right: 24px; bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #dce5f2; font-size: .82rem; font-weight: 700; }
+  .about__tag svg { color: var(--c-primary); }
+  .about__text { flex: 1 1 480px; min-width: 0; display: grid; gap: 18px; }
+  .about__text :global(.sh) { margin-bottom: 4px; }
+
+  .reason { display: grid; gap: 10px; align-content: start; }
+  .reason__icon { width: 40px; height: 40px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .reason h3 { font-size: 1.05rem; letter-spacing: 0; margin-top: 4px; }
+  .reason p { font-size: .93rem; }
+
+  .center-cta { margin-top: 32px; text-align: center; }
+</style>

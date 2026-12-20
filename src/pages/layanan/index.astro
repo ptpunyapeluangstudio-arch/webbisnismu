@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import { services } from '@/data/services';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Layanan', href: '/layanan/' },
+];
+---
+
+<BaseLayout
+  title="Layanan Jasa Website Perusahaan & Bisnis | WebBisnismu"
+  description="Layanan jasa website: company profile, landing page, toko online, tour & travel, portal berita, website custom, dan website aplikasi untuk perusahaan."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHeader
+    title="Layanan Jasa Website untuk Perusahaan dan Bisnis"
+    intro="Dari website company profile hingga aplikasi web custom, pilih layanan yang sesuai dengan tujuan bisnis Anda."
+    breadcrumbs={crumbs}
+  />
+  <section class="section">
+    <div class="container grid" style="--min: 260px">
+      {services.map((s) => <ServiceCard service={s} headingLevel="h2" />)}
+    </div>
+  </section>
+  <ProcessSection />
+  <CtaBanner />
+</BaseLayout>

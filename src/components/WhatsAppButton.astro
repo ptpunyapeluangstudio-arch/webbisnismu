@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { whatsappUrl } from '@/data/site';
+---
+
+<a class="wa" href={whatsappUrl()} target="_blank" rel="noopener">
+  <Icon name="chat" size={20} /><span class="wa__label">Chat WhatsApp</span>
+</a>
+
+<style>
+  .wa {
+    position: fixed; right: 20px; bottom: 20px; z-index: 40;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px;
+    border-radius: 999px; background: var(--c-navy); color: #fff; font-size: .9rem; font-weight: 700;
+    box-shadow: 0 12px 28px -10px rgba(10, 31, 68, .6);
+  }
+  .wa:hover { color: #fff; background: var(--c-primary-dark); }
+  @media (max-width: 640px) {
+    .wa { width: 52px; height: 52px; padding: 0; justify-content: center; right: 16px; bottom: 16px; }
+    .wa__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  }
+</style>

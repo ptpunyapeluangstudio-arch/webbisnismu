@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '@/data/services';
+
+interface Props {
+  service: Service;
+  headingLevel?: 'h2' | 'h3';
+}
+const { service, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<article class="card svc">
+  <span class="svc__icon"><Icon name={service.icon} size={22} /></span>
+  <H class="svc__title">{service.name}</H>
+  <p class="muted">{service.summary}</p>
+  <a class="link-arrow" href={`/layanan/${service.slug}/`}>
+    Lihat detail<span class="sr-only"> {service.name}</span> <Icon name="arrow" size={16} />
+  </a>
+</article>
+
+<style>
+  .svc { display: flex; flex-direction: column; gap: 12px; transition: border-color .15s, transform .15s; }
+  .svc:hover { border-color: #bcd0ef; }
+  .svc__icon { width: 44px; height: 44px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .svc__title { font-size: 1.125rem; letter-spacing: -0.01em; margin-top: 4px; }
+  .svc .muted { font-size: .93rem; flex: 1; }
+</style>

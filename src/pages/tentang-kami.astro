@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import { site, fullAddress } from '@/data/site';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Tentang Kami', href: '/tentang-kami/' },
+];
+---
+
+<BaseLayout
+  title="Tentang WebBisnismu | PT Punya Peluang Studio, Sragen"
+  description="WebBisnismu adalah jasa pembuatan website perusahaan dan bisnis di bawah PT Punya Peluang Studio, berbasis di Sragen, Jawa Tengah."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHeader title="Your Business Deserves a Better Digital Presence." breadcrumbs={crumbs} />
+
+  <section class="section">
+    <div class="container prose">
+      <p class="lead">
+        WebBisnismu merupakan layanan pengembangan website profesional di bawah naungan {site.legalName}, yang berbasis
+        di Sragen, Jawa Tengah. Kami percaya bahwa setiap bisnis punya potensi untuk berkembang lebih jauh melalui
+        kehadiran digital yang tepat. Karena itu, kami hadir untuk membantu perusahaan, startup, instansi, hingga pelaku
+        bisnis membangun website yang bukan hanya menarik secara visual, tetapi juga mampu meningkatkan kredibilitas dan
+        mendukung pertumbuhan bisnis.
+      </p>
+      <p class="muted">
+        Mulai dari website company profile, toko online, hingga aplikasi web custom, setiap solusi kami rancang sesuai
+        kebutuhan dan karakter bisnis Anda. Dengan proses kerja yang terstruktur dari konsultasi, perancangan desain,
+        pengembangan, revisi, hingga website siap diluncurkan, kami memastikan setiap proyek memiliki arah dan tujuan
+        yang jelas.
+      </p>
+      <p class="muted">
+        Kami mengutamakan desain modern, performa cepat, tampilan responsif, SEO friendly, serta kemudahan pengelolaan
+        agar website Anda siap menjadi bagian penting dari perkembangan bisnis. Saatnya bisnis Anda tampil lebih
+        profesional, lebih relevan, dan siap berkembang di era digital bersama WebBisnismu.
+      </p>
+      <h2>Data Perusahaan</h2>
+      <dl class="company">
+        <dt>Nama badan usaha</dt><dd>{site.legalName}</dd>
+        <dt>Merek</dt><dd>{site.name}</dd>
+        <dt>Alamat kantor</dt><dd>{fullAddress()}</dd>
+        <dt>Telepon / WhatsApp</dt><dd>{site.phoneDisplay}</dd>
+        <dt>Email</dt><dd>{site.emails.join(' / ')}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <ProcessSection />
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .company { display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; margin: 0; padding: 24px; border: 1px solid var(--c-line); border-radius: var(--radius); }
+  .company dt { font-weight: 700; }
+  .company dd { margin: 0; color: var(--c-muted); }
+  @media (max-width: 560px) { .company { grid-template-columns: 1fr; gap: 4px; } .company dd { margin-bottom: 10px; } }
+</style>

@@ -1,0 +1,32 @@
+---
+/** Judul bagian: label kecil (eyebrow), H2, dan paragraf pengantar. */
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  align?: 'center' | 'left';
+  light?: boolean;
+  /** Tingkat heading; default h2 */
+  as?: 'h1' | 'h2';
+  /** id heading, dipakai aria-labelledby pada <section> */
+  id?: string;
+}
+const { eyebrow, title, intro, align = 'center', light = false, as: Tag = 'h2', id } = Astro.props;
+---
+
+<div class:list={['sh', `sh--${align}`, { 'sh--light': light }]}>
+  <p class="sh__eyebrow">{eyebrow}</p>
+  <Tag id={id} class:list={[Tag === 'h1' ? 'h1' : 'h2']}>{title}</Tag>
+  {intro && <p class="sh__intro">{intro}</p>}
+</div>
+
+<style>
+  .sh { display: grid; gap: 14px; margin-bottom: 40px; }
+  .sh--center { text-align: center; justify-items: center; }
+  .sh--center :is(h1, h2, .sh__intro) { max-width: 760px; }
+  .sh__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+  .sh__eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+  .sh__intro { color: var(--c-muted); font-size: 1.05rem; }
+  .sh--light .sh__eyebrow { color: #8db8ff; }
+  .sh--light .sh__intro { color: #c5d4ec; }
+</style>

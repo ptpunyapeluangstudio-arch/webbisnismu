@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import PricingSection from '@/components/sections/PricingSection.astro';
+import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
+import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Harga', href: '/harga/' },
+];
+
+const faqs = [
+  {
+    q: 'Berapa biaya jasa bikin website untuk perusahaan?',
+    a: 'Mulai Rp500.000 untuk landing page, Rp1.000.000 untuk company profile, Rp2.500.000 untuk website custom, dan Rp5.000.000 untuk aplikasi web custom.',
+  },
+  {
+    q: 'Apa yang perlu disiapkan sebelum jasa buat website dimulai?',
+    a: 'Siapkan logo, profil singkat bisnis, daftar layanan atau produk, foto pendukung, dan kontak. Kebutuhan lain kami bantu susun saat konsultasi.',
+  },
+  {
+    q: 'Bagaimana sistem pembayarannya?',
+    a: 'Setelah konsep dan detail website disepakati, pembayaran DP 50% dilakukan sebelum pengembangan dimulai. Pelunasan dilakukan sebelum website diluncurkan.',
+  },
+  {
+    q: 'Apakah ada biaya perpanjangan setiap tahun?',
+    a: 'Ya, untuk domain dan hosting. Besarnya tercantum pada setiap paket, misalnya Rp350.000/tahun untuk landing page.',
+  },
+];
+---
+
+<BaseLayout
+  title="Harga Jasa Buat Website Perusahaan | WebBisnismu"
+  description="Harga jasa buat website: landing page mulai Rp500 ribu, company profile Rp1 juta, website custom Rp2,5 juta, aplikasi web Rp5 juta. Termasuk domain & hosting."
+  schema={[breadcrumbSchema(crumbs), faqSchema(faqs)]}
+>
+  <PageHeader
+    title="Harga Jasa Pembuatan Website"
+    intro="Harga transparan untuk setiap kebutuhan, dari landing page hingga aplikasi web custom. Semua paket website sudah termasuk domain dan hosting."
+    breadcrumbs={crumbs}
+  />
+  <PricingSection />
+  <AfterSalesSection />
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Harga Jasa Bikin Website" />
+      <FaqList faqs={faqs} />
+    </div>
+  </section>
+  <CtaBanner />
+</BaseLayout>

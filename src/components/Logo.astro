@@ -1,0 +1,19 @@
+---
+/** Logo sementara (teks + ikon). Ganti dengan file logo asli bila sudah siap. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<a href="/" class:list={['logo', className]} aria-label="WebBisnismu, ke beranda">
+  <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true">
+    <path d="M2 12 L8 4 L14 18 L20 4 L26 18 L32 8" stroke="#1667E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  <span>Web<span class="text-primary">Bisnismu</span></span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--c-ink); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; min-height: 44px; }
+  .logo:hover { color: var(--c-ink); }
+</style>

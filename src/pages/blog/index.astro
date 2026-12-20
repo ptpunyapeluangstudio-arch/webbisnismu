@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+];
+const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Blog Website & Digital Bisnis | WebBisnismu"
+  description="Artikel dan panduan seputar pembuatan website perusahaan, SEO, dan digital bisnis dari WebBisnismu."
+  schema={[breadcrumbSchema(crumbs)]}
+  noindex={posts.length === 0}
+>
+  <PageHeader title="Blog WebBisnismu" intro="Panduan seputar website perusahaan, SEO, dan digital bisnis." breadcrumbs={crumbs} />
+  <section class="section">
+    <div class="container">
+      {posts.length === 0 ? (
+        <p class="lead">Artikel segera hadir.</p>
+      ) : (
+        <div class="grid" style="--min: 300px">
+          {posts.map((post) => (
+            <article class="card post">
+              <time datetime={post.data.published.toISOString()}>{fmt(post.data.published)}</time>
+              <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+              <p class="muted">{post.data.description}</p>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .post { display: grid; gap: 10px; align-content: start; }
+  .post time { font-size: .82rem; color: var(--c-muted); }
+  .post h2 { font-size: 1.2rem; letter-spacing: -0.01em; }
+  .post h2 a { color: var(--c-ink); }
+  .post h2 a:hover { color: var(--c-primary); }
+</style>

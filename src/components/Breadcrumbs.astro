@@ -1,0 +1,24 @@
+---
+/** Breadcrumb terlihat. Schema BreadcrumbList dipasang terpisah di halaman. */
+interface Props {
+  items: { name: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="bc">
+  <ol>
+    {items.map((item, i) => (
+      <li>
+        {i < items.length - 1 ? <a href={item.href}>{item.name}</a> : <span aria-current="page">{item.name}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .bc ol { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: .85rem; color: var(--c-muted); }
+  .bc li + li::before { content: '/'; margin-right: 6px; color: #9aabc6; }
+  .bc a { color: var(--c-muted); }
+  .bc a:hover { color: var(--c-primary); }
+</style>
