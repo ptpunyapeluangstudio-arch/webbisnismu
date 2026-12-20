@@ -25,6 +25,10 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000"
+    # Netlify hanya dipakai sebagai situs pratinjau selama revisi.
+    # Domain utama nanti di hosting sendiri; hapus baris ini jika
+    # Netlify dipakai untuk webbisnismu.id.
+    X-Robots-Tag = "noindex"
 
 # ---------------------------------------------------------------
 # Redirect 301 dari URL WordPress lama, agar peringkat Google tetap
