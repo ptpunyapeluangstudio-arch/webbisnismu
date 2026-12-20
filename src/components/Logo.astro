@@ -1,19 +1,31 @@
 ---
-/** Logo sementara (teks + ikon). Ganti dengan file logo asli bila sudah siap. */
+/** Logo resmi WebBisnismu (src/assets/brand/logo-webbisnismu.png). */
+import { Image } from 'astro:assets';
+import logo from '@/assets/brand/logo-webbisnismu.png';
+
 interface Props {
   class?: string;
+  /** true untuk logo di header (dimuat lebih dulu). */
+  priority?: boolean;
 }
-const { class: className } = Astro.props;
+const { class: className, priority = false } = Astro.props;
 ---
 
 <a href="/" class:list={['logo', className]} aria-label="WebBisnismu, ke beranda">
-  <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true">
-    <path d="M2 12 L8 4 L14 18 L20 4 L26 18 L32 8" stroke="#1667E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
-  </svg>
-  <span>Web<span class="text-primary">Bisnismu</span></span>
+  <Image
+    src={logo}
+    alt="WebBisnismu"
+    height={40}
+    densities={[1, 2]}
+    format="webp"
+    quality={90}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+  />
 </a>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--c-ink); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; min-height: 44px; }
-  .logo:hover { color: var(--c-ink); }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo img { height: 40px; width: auto; }
+  @media (max-width: 480px) { .logo img { height: 32px; } }
 </style>

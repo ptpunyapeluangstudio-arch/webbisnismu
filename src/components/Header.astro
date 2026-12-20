@@ -9,7 +9,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <header class="header">
   <div class="container header__inner">
-    <Logo />
+    <Logo priority />
 
     <!-- Menu mobile tanpa JavaScript: memakai elemen <details> bawaan browser -->
     <details class="nav-mobile">
@@ -51,7 +51,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .nav-mobile { display: none; }
   .nav-mobile summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--c-line); color: var(--c-ink); }
   .nav-mobile summary::-webkit-details-marker { display: none; }
-  .nav-mobile nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--c-line); box-shadow: 0 20px 30px -20px rgba(10, 31, 68, .3); }
+  .nav-mobile nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--c-line); box-shadow: 0 20px 30px -20px rgba(6, 44, 67, .3); }
   .nav-mobile ul { padding: 8px 24px 16px; }
   .nav-mobile a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--c-line); }
 

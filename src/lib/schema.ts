@@ -13,7 +13,7 @@ export const organizationSchema = () => ({
   name: site.name,
   legalName: site.legalName,
   url: site.url,
-  logo: abs('/favicon.svg'),
+  logo: abs('/logo.png'),
   image: abs(site.ogImage),
   description: site.description,
   telephone: site.phoneE164,

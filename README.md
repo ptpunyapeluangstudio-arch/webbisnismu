@@ -134,7 +134,7 @@ Setelah ini, setiap push ke cabang `main` otomatis di-deploy ulang.
 ## Yang masih perlu dilengkapi
 - [ ] Screenshot dan URL untuk Istana Bahan, RTour Bali, Fokus Inews, BacaPasal.ID, Matahari Craft (`src/data/portfolio.ts`)
 - [ ] Tinjau 9 artikel lama: sebagian masih menyasar "UMKM", "murah", dan "Klaten" (`src/content/blog/`)
-- [ ] Logo asli (`src/components/Logo.astro`, `public/favicon.svg`)
+- [x] Logo asli (`src/assets/brand/logo-webbisnismu.png`; favicon & `public/logo.png` dibuat dari file ini)
 - [ ] Masa garansi maintenance (`src/data/content.ts`)
 - [ ] Koordinat kantor dan tautan Google Business Profile / media sosial (`src/data/site.ts`: `geo`, `sameAs`)
 - [ ] Harga Toko Online, Tour & Travel, Portal Berita (saat ini "Konsultasikan")

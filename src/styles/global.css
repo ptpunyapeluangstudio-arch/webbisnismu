@@ -4,24 +4,27 @@
  * ubah di sini untuk mengganti tampilan seluruh website.
  */
 :root {
-  --c-primary: #1667e0;
-  --c-primary-dark: #0b4fb8;
-  --c-primary-soft: #e6effd;
-  --c-ink: #0a1f44;
-  --c-ink-2: #33425e;
-  --c-muted: #4a5a75;
-  --c-line: #e1e9f5;
+  --c-primary: #02649c;
+  --c-primary-dark: #014e7a;
+  --c-primary-soft: #e3f4f9;
+  --c-accent: #01bbd1;
+  --grad-brand: linear-gradient(135deg, #02649c 0%, #0290b7 55%, #00e5e7 100%);
+  --grad-dark: linear-gradient(135deg, #014e7a 0%, #02649c 55%, #0275a6 100%);
+  --c-ink: #062c43;
+  --c-ink-2: #2f4656;
+  --c-muted: #4a5d6b;
+  --c-line: #dcebf1;
   --c-bg: #ffffff;
-  --c-bg-soft: #f2f6fc;
-  --c-navy: #0a1f44;
-  --c-navy-2: #13305f;
+  --c-bg-soft: #f1f8fb;
+  --c-navy: #062c43;
+  --c-navy-2: #0b3b57;
 
   --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 18px;
   --radius-sm: 12px;
   --container: 1200px;
   --section-y: clamp(64px, 9vw, 104px);
-  --shadow: 0 30px 60px -30px rgba(10, 31, 68, 0.35);
+  --shadow: 0 30px 60px -30px rgba(6, 44, 67, 0.35);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -76,11 +79,11 @@ a:hover { color: var(--c-primary-dark); }
 }
 .btn--primary { background: var(--c-primary); color: #fff; }
 .btn--primary:hover { background: var(--c-primary-dark); color: #fff; }
-.btn--ghost { background: #fff; color: var(--c-ink); border-color: #c9d6ea; }
+.btn--ghost { background: #fff; color: var(--c-ink); border-color: #c3dbe6; }
 .btn--ghost:hover { border-color: var(--c-primary); color: var(--c-primary); }
 .btn--white { background: #fff; color: var(--c-primary-dark); }
 .btn--white:hover { background: var(--c-primary-soft); }
-.btn--outline-light { color: #fff; border-color: #8db8ff; }
+.btn--outline-light { color: #fff; border-color: #5fe3ec; }
 .btn--outline-light:hover { color: #fff; background: rgba(255, 255, 255, .1); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 

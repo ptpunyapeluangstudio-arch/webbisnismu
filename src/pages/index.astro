@@ -177,32 +177,32 @@ const clients = featuredProjects.slice(0, 6).map((p) => p.name);
   .hero__text { flex: 1 1 460px; min-width: 0; display: grid; gap: 24px; }
   .hero__visual { flex: 1 1 420px; min-width: 0; position: relative; padding-bottom: 28px; }
 
-  .badge { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #d5e1f2; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+  .badge { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #d3e6ee; border-radius: 999px; font-size: .82rem; font-weight: 700; }
   .badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); }
   .hero__points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .9rem; font-weight: 600; color: var(--c-ink-2); }
   .hero__points li { display: flex; align-items: center; gap: 8px; }
   .hero__points svg { color: var(--c-primary); }
 
-  .browser { border-radius: 18px; border: 1px solid #dce5f2; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
-  .browser__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f6f9fd; border-bottom: 1px solid var(--c-line); }
-  .browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9d6ea; }
+  .browser { border-radius: 18px; border: 1px solid #d6e7ee; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+  .browser__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f5fafc; border-bottom: 1px solid var(--c-line); }
+  .browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c3dbe6; }
   .browser__bar span { margin-left: 10px; flex: 1; padding: 4px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--c-line); font-size: .75rem; color: var(--c-muted); text-align: center; }
-  .browser__body { padding: 20px; background: linear-gradient(#fff, #f6f9fd); }
+  .browser__body { padding: 20px; background: linear-gradient(#fff, #f5fafc); }
   .mock { display: grid; gap: 18px; }
   .mock__nav { display: flex; align-items: center; gap: 10px; }
   .mock__nav b { width: 70px; height: 12px; border-radius: 6px; background: var(--c-ink); }
-  .mock__nav span { width: 38px; height: 8px; border-radius: 4px; background: #d5e1f2; }
+  .mock__nav span { width: 38px; height: 8px; border-radius: 4px; background: #d3e6ee; }
   .mock__nav em { margin-left: auto; width: 64px; height: 22px; border-radius: 6px; background: var(--c-primary); }
   .mock__hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; }
   .mock__hero > div:first-child { display: grid; gap: 9px; }
   .mock__hero b { height: 16px; border-radius: 6px; background: var(--c-ink); }
   .mock__hero b + b { width: 75%; background: var(--c-primary); }
-  .mock__hero span { height: 8px; width: 90%; border-radius: 4px; background: #d5e1f2; }
+  .mock__hero span { height: 8px; width: 90%; border-radius: 4px; background: #d3e6ee; }
   .mock__hero em { width: 90px; height: 26px; border-radius: 7px; background: var(--c-primary); }
-  .mock__img { aspect-ratio: 4 / 3; border-radius: 12px; background: linear-gradient(135deg, #cfe0fb, #8db8ff); }
+  .mock__img { aspect-ratio: 4 / 3; border-radius: 12px; background: var(--grad-brand); }
   .mock__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .mock__cards span { height: 64px; border-radius: 10px; background: #fff; border: 1px solid var(--c-line); }
-  .hero__float { position: absolute; left: -12px; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #dce5f2; box-shadow: 0 16px 32px -18px rgba(10, 31, 68, .4); }
+  .hero__float { position: absolute; left: -12px; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 16px 32px -18px rgba(6, 44, 67, .4); }
   .hero__float > span { width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
   .hero__float strong { display: block; font-size: .9rem; }
   .hero__float small { font-size: .78rem; color: var(--c-muted); }
@@ -213,11 +213,11 @@ const clients = featuredProjects.slice(0, 6).map((p) => p.name);
 
   .about { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; }
   .about__visual { flex: 1 1 360px; min-width: 0; position: relative; border-radius: 22px; background: var(--c-primary-soft); padding: 44px 32px 64px; }
-  .about__card { border-radius: 16px; background: #fff; border: 1px solid #dce5f2; padding: 28px; box-shadow: var(--shadow); transform: rotate(-3deg); display: grid; gap: 12px; }
+  .about__card { border-radius: 16px; background: #fff; border: 1px solid #d6e7ee; padding: 28px; box-shadow: var(--shadow); transform: rotate(-3deg); display: grid; gap: 12px; }
   .about__card small { font-size: .7rem; font-weight: 800; letter-spacing: .14em; color: var(--c-primary); }
   .about__card strong { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
   .about__card span { width: 120px; height: 36px; border-radius: 10px; background: var(--c-primary); }
-  .about__tag { position: absolute; right: 24px; bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #dce5f2; font-size: .82rem; font-weight: 700; }
+  .about__tag { position: absolute; right: 24px; bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #d6e7ee; font-size: .82rem; font-weight: 700; }
   .about__tag svg { color: var(--c-primary); }
   .about__text { flex: 1 1 480px; min-width: 0; display: grid; gap: 18px; }
   .about__text :global(.sh) { margin-bottom: 4px; }
