@@ -1,0 +1,90 @@
+---
+/**
+ * Hero halaman dalam (gaya dua kolom).
+ * Kiri: breadcrumb, eyebrow, H1 (bagian `highlight` berwarna).
+ * Kanan: paragraf pengantar + tombol, ATAU slot "aside" (mis. kartu kontak).
+ * Slot default tampil di bawah (mis. banner statistik).
+ */
+import Breadcrumbs from './Breadcrumbs.astro';
+import Icon from './Icon.astro';
+
+interface Action {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+interface Props {
+  breadcrumbs: { name: string; href: string }[];
+  eyebrow: string;
+  title: string;
+  /** Bagian judul yang diberi warna utama, ditulis setelah `title`. */
+  highlight?: string;
+  intro?: string;
+  primary?: Action;
+  secondary?: Action;
+  /** Poin kecil di bawah tombol (ikon centang). */
+  points?: string[];
+}
+const { breadcrumbs, eyebrow, title, highlight, intro, primary, secondary, points } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+const ext = (a?: Action) => (a?.external ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+<section class:list={['phero', { 'phero--aside': hasAside }]}>
+  <div class="container">
+    <div class="phero__grid">
+      <div class="phero__main">
+        <Breadcrumbs items={breadcrumbs} />
+        <p class="phero__eyebrow">{eyebrow}</p>
+        <h1 class="phero__title">{title}{highlight && <> <span>{highlight}</span></>}</h1>
+        {hasAside && intro && <p class="lead phero__intro">{intro}</p>}
+        {hasAside && (primary || secondary) && (
+          <div class="btn-row">
+            {primary && <a class="btn btn--primary" href={primary.href} {...ext(primary)}>{primary.label} <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
+            {secondary && <a class="btn btn--ghost" href={secondary.href} {...ext(secondary)}>{secondary.label} <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
+          </div>
+        )}
+        {hasAside && points && (
+          <ul class="phero__points">{points.map((p) => <li><Icon name="check-circle" size={17} />{p}</li>)}</ul>
+        )}
+      </div>
+
+      {hasAside ? (
+        <div class="phero__aside"><slot name="aside" /></div>
+      ) : (
+        <div class="phero__side">
+          {intro && <p class="phero__intro">{intro}</p>}
+          {(primary || secondary) && (
+            <div class="btn-row">
+              {primary && <a class="btn btn--primary" href={primary.href} {...ext(primary)}>{primary.label} <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
+              {secondary && <a class="btn btn--ghost" href={secondary.href} {...ext(secondary)}>{secondary.label} <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
+            </div>
+          )}
+          {points && <ul class="phero__points">{points.map((p) => <li><Icon name="check-circle" size={17} />{p}</li>)}</ul>}
+        </div>
+      )}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .phero { padding: clamp(36px, 5vw, 56px) 0 clamp(56px, 7vw, 80px); border-bottom: 1px solid var(--c-line); position: relative; overflow: hidden; }
+  .phero--aside { background: linear-gradient(180deg, #fff 0%, var(--c-bg-soft) 100%); }
+  .phero__grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
+  .phero--aside .phero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+  .phero__main { display: grid; gap: 18px; align-content: start; }
+  .phero__main :global(.bc ol) { margin-bottom: 6px; }
+  .phero__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+  .phero__eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+  .phero__title { font-size: clamp(2.2rem, 4.8vw, 3.5rem); line-height: 1.06; letter-spacing: -0.035em; }
+  .phero__title span { color: var(--c-primary); display: block; }
+  .phero__side { display: grid; gap: 22px; padding-bottom: 6px; }
+  .phero__side .phero__intro { color: var(--c-muted); font-size: 1.02rem; line-height: 1.75; }
+  .phero__points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .88rem; font-weight: 600; color: var(--c-ink-2); }
+  .phero__points li { display: flex; align-items: center; gap: 7px; }
+  .phero__points :global(svg) { color: var(--c-primary); }
+  @media (max-width: 900px) {
+    .phero__grid, .phero--aside .phero__grid { grid-template-columns: 1fr; align-items: start; }
+  }
+</style>

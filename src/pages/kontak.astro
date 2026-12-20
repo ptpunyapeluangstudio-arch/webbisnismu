@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import Icon from '@/components/Icon.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
 import { site, whatsappUrl, fullAddress } from '@/data/site';
+import { services } from '@/data/services';
 import { breadcrumbSchema } from '@/lib/schema';
 
 const crumbs = [
@@ -10,6 +13,12 @@ const crumbs = [
   { name: 'Kontak', href: '/kontak/' },
 ];
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;
+const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress())}&z=15&output=embed`;
+const briefSteps = [
+  { title: 'Isi kebutuhan', text: 'Masukkan informasi dasar bisnis dan jenis website yang dibutuhkan.' },
+  { title: 'Pesan disusun otomatis', text: 'Data dari form dirapikan menjadi pesan konsultasi.' },
+  { title: 'Lanjut di WhatsApp', text: 'WhatsApp terbuka dan Anda tinggal menekan kirim kepada tim kami.' },
+];
 ---
 
 <BaseLayout
@@ -17,36 +26,251 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   description="Hubungi WebBisnismu untuk konsultasi gratis pembuatan website. WhatsApp (+62) 858-7711-6382, kantor di Karangmalang, Sragen, Jawa Tengah."
   schema={[breadcrumbSchema(crumbs)]}
 >
-  <PageHeader
-    title="Hubungi WebBisnismu"
-    intro="Ceritakan kebutuhan website Anda. Konsultasi gratis lewat WhatsApp, email, atau datang langsung ke kantor kami di Sragen."
+  <PageHero
     breadcrumbs={crumbs}
-  />
-  <section class="section">
-    <div class="container grid" style="--min: 280px">
-      <a class="card contact" href={whatsappUrl()} target="_blank" rel="noopener">
-        <span class="contact__icon"><Icon name="chat" size={22} /></span>
-        <h2>WhatsApp</h2>
-        <p>{site.phoneDisplay}</p>
-      </a>
-      <div class="card contact">
-        <span class="contact__icon"><Icon name="mail" size={22} /></span>
-        <h2>Email</h2>
-        {site.emails.map((e) => <p><a href={`mailto:${e}`}>{e}</a></p>)}
+    eyebrow="Kontak WebBisnismu"
+    title="Mari Bicarakan"
+    highlight="Website Bisnis Anda."
+    intro="Ceritakan website atau aplikasi yang ingin Anda bangun. Tim WebBisnismu akan membantu memahami kebutuhannya terlebih dahulu sebelum menentukan paket dan pengerjaan yang paling sesuai."
+    primary={{ label: 'Chat WhatsApp', href: whatsappUrl(), external: true }}
+    secondary={{ label: 'Lihat Lokasi Kantor', href: '#lokasi' }}
+    points={['Konsultasi gratis', `${services.length} layanan digital`, site.legalName]}
+  >
+    <div slot="aside" class="ccard">
+      <p class="ccard__eyebrow">Hubungi kami</p>
+      <p class="ccard__title">Mulai dari percakapan yang jelas.</p>
+      <ul>
+        <li>
+          <a href={whatsappUrl()} target="_blank" rel="noopener">
+            <span class="ccard__icon"><Icon name="chat" size={18} /></span>
+            <span><small>WhatsApp</small>{site.phoneDisplay}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.emails[0]}`}>
+            <span class="ccard__icon"><Icon name="mail" size={18} /></span>
+            <span><small>Email</small>{site.emails[0]}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
+        <li>
+          <a href={mapsUrl} target="_blank" rel="noopener">
+            <span class="ccard__icon"><Icon name="pin" size={18} /></span>
+            <span><small>Kantor</small>Karangmalang, {site.address.city}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </PageHero>
+
+  <!-- FORM BRIEF -->
+  <section class="section" aria-labelledby="brief-title">
+    <div class="container brief">
+      <div class="brief__intro">
+        <SectionHeading
+          id="brief-title"
+          eyebrow="Kirim brief"
+          title="Dari form, langsung ke WhatsApp."
+          intro="Isi informasi singkat mengenai kebutuhan Anda. Saat dikirim, WhatsApp terbuka dengan pesan yang sudah tersusun sehingga konsultasi bisa langsung dilanjutkan."
+          align="left"
+        />
+        <ol class="bsteps">
+          {briefSteps.map((s, i) => (
+            <li><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{s.title}</strong><p>{s.text}</p></div></li>
+          ))}
+        </ol>
       </div>
-      <a class="card contact" href={mapsUrl} target="_blank" rel="noopener">
-        <span class="contact__icon"><Icon name="pin" size={22} /></span>
-        <h2>Kantor</h2>
-        <address>{fullAddress()}</address>
-      </a>
+
+      <form class="bform" id="brief-form" action={whatsappUrl()} method="get" target="_blank" data-wa={site.whatsapp}>
+        <div class="bform__head">
+          <div>
+            <h3>Ceritakan kebutuhan Anda.</h3>
+            <p>Semakin jelas informasinya, semakin mudah kami memahami arah website yang Anda butuhkan.</p>
+          </div>
+          <span class="ccard__icon bform__icon"><Icon name="chat" size={20} /></span>
+        </div>
+        <div class="bform__grid">
+          <label>Nama lengkap *<input name="nama" required autocomplete="name" placeholder="Nama Anda" /></label>
+          <label>Bisnis / Perusahaan<input name="bisnis" autocomplete="organization" placeholder="Nama bisnis atau perusahaan" /></label>
+          <label>Nomor WhatsApp *<input name="nomor" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" /></label>
+          <label>Layanan yang dibutuhkan *
+            <select name="layanan" required>
+              <option value="">Pilih layanan</option>
+              {services.map((s) => <option>{s.name.replace('Jasa ', '')}</option>)}
+              <option>Belum tahu, ingin konsultasi</option>
+            </select>
+          </label>
+          <label class="bform__full">Domain / website saat ini<input name="domain" placeholder="Opsional, contoh: perusahaananda.com" /></label>
+          <label class="bform__full">Ceritakan kebutuhan *<textarea name="kebutuhan" required rows="5" placeholder="Contoh: Kami membutuhkan website company profile dengan halaman profil, layanan, portofolio, dan kontak..."></textarea></label>
+        </div>
+        <div class="bform__foot">
+          <p>Form ini tidak menyimpan data. Setelah tombol ditekan, WhatsApp terbuka dengan pesan yang sudah disusun.</p>
+          <button class="btn btn--primary" type="submit"><Icon name="chat" size={18} />Kirim ke WhatsApp</button>
+        </div>
+      </form>
     </div>
   </section>
+
+  <!-- LOKASI -->
+  <section class="section section--soft" id="lokasi" aria-labelledby="lokasi-title">
+    <div class="container">
+      <div class="lhead">
+        <SectionHeading
+          id="lokasi-title"
+          eyebrow="Sragen"
+          title="Lokasi kantor kami di Sragen, Jawa Tengah."
+          intro="Kantor WebBisnismu berada di Perum. Marison Regency, Karangmalang, Kabupaten Sragen."
+          align="left"
+        />
+        <a class="btn btn--ghost" href={mapsUrl} target="_blank" rel="noopener">Buka di Google Maps <Icon name="arrow-up-right" size={16} /></a>
+      </div>
+      <div class="lcard">
+        <div class="lmap" id="map" data-src={mapsEmbed}>
+          <button class="btn btn--primary" type="button" id="map-load"><Icon name="pin" size={18} />Tampilkan peta</button>
+          <p>Peta dimuat dari Google Maps setelah tombol ditekan.</p>
+        </div>
+        <div class="linfo">
+          <span class="ccard__icon lic"><Icon name="pin" size={20} /></span>
+          <p class="linfo__kicker">Kantor operasional</p>
+          <h3>{site.address.city}</h3>
+          <p>Kantor {site.name} berada di kawasan Karangmalang, Kabupaten Sragen, Jawa Tengah.</p>
+          <a class="btn btn--primary" href={mapsUrl} target="_blank" rel="noopener">Petunjuk Arah <Icon name="arrow-up-right" size={16} /></a>
+          <address>
+            <strong>{site.address.street}</strong>
+            {site.address.district}, {site.address.city}, {site.address.region} {site.address.postalCode}
+          </address>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK LAIN -->
+  <section class="section" aria-labelledby="kanal-title">
+    <div class="container">
+      <SectionHeading id="kanal-title" eyebrow="Kanal kontak" title="Pilih cara yang paling nyaman." align="left" />
+      <div class="channels">
+        <a class="channel" href={whatsappUrl()} target="_blank" rel="noopener">
+          <span class="ccard__icon lic"><Icon name="chat" size={20} /></span>
+          <div><p class="linfo__kicker">WhatsApp & telepon</p><h3>{site.phoneDisplay}</h3><p>Respons tercepat untuk konsultasi dan pertanyaan proyek.</p></div>
+        </a>
+        <div class="channel">
+          <span class="ccard__icon lic"><Icon name="mail" size={20} /></span>
+          <div>
+            <p class="linfo__kicker">Email</p>
+            {site.emails.map((e) => <h3><a href={`mailto:${e}`}>{e}</a></h3>)}
+            <p>Untuk penawaran resmi, dokumen, dan kebutuhan administrasi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    eyebrow="Konsultasi gratis"
+    title="Lebih nyaman langsung chat?"
+    text="Hubungi WebBisnismu melalui WhatsApp dan sampaikan kebutuhan Anda."
+    primary={{ label: 'Mulai Konsultasi', href: whatsappUrl(), external: true }}
+    secondary={null}
+  />
 </BaseLayout>
 
+<script>
+  // Form brief -> pesan WhatsApp (tanpa server).
+  const form = document.getElementById('brief-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const v = (k: string) => String(d.get(k) ?? '').trim();
+    const info = [
+      `Nama: ${v('nama')}`,
+      v('bisnis') ? `Bisnis/Perusahaan: ${v('bisnis')}` : '',
+      `No. WhatsApp: ${v('nomor')}`,
+      `Layanan: ${v('layanan')}`,
+      v('domain') ? `Domain/website: ${v('domain')}` : '',
+    ].filter(Boolean);
+    const text = ['Halo WebBisnismu, saya ingin konsultasi website.', '', ...info, '', 'Kebutuhan:', v('kebutuhan')].join('\n');
+    const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+
+  // Peta dimuat hanya saat diminta (menjaga halaman tetap cepat).
+  document.getElementById('map-load')?.addEventListener('click', () => {
+    const box = document.getElementById('map');
+    if (!box) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = box.dataset.src ?? '';
+    iframe.title = 'Peta lokasi kantor WebBisnismu di Sragen';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    box.replaceChildren(iframe);
+  });
+</script>
+
 <style>
-  .contact { display: grid; gap: 8px; align-content: start; color: var(--c-ink); }
-  a.contact:hover { border-color: var(--c-primary); color: var(--c-ink); }
-  .contact__icon { width: 48px; height: 48px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; margin-bottom: 6px; }
-  .contact h2 { font-size: 1.15rem; letter-spacing: 0; }
-  .contact p, .contact address { font-style: normal; color: var(--c-muted); }
+  .ccard { border-radius: 24px; padding: clamp(24px, 3vw, 32px); background: linear-gradient(150deg, #062c43 0%, #0b3b57 70%, #02649c 140%); color: #fff; box-shadow: var(--shadow); }
+  .ccard__eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5fe3ec; }
+  .ccard__title { margin-top: 10px; font-size: 1.55rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+  .ccard ul { list-style: none; margin: 22px 0 0; padding: 0; }
+  .ccard li { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .ccard li a { display: flex; align-items: center; gap: 14px; padding: 16px 0; color: #fff; font-weight: 700; font-size: .95rem; }
+  .ccard li a > span:nth-child(2) { flex: 1; display: grid; }
+  .ccard li a > :global(svg) { color: #93adbb; }
+  .ccard li a:hover > :global(svg:last-child) { color: #5fe3ec; }
+  .ccard small { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #93adbb; }
+  .ccard__icon { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: rgba(255, 255, 255, .08); color: #5fe3ec; }
+
+  .brief { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px 64px; align-items: start; }
+  .brief__intro :global(.sh) { margin-bottom: 28px; }
+  .bsteps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); }
+  .bsteps li { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--c-line); }
+  .bsteps span { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
+  .bsteps strong { font-size: .95rem; }
+  .bsteps p { font-size: .86rem; color: var(--c-muted); }
+
+  .bform { border: 1px solid var(--c-line); border-radius: 24px; padding: clamp(22px, 3vw, 34px); background: #fff; box-shadow: 0 24px 50px -36px rgba(6, 44, 67, .4); }
+  .bform__head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: 22px; border-bottom: 1px solid var(--c-line); }
+  .bform__head h3 { font-size: 1.4rem; letter-spacing: -0.02em; }
+  .bform__head p { margin-top: 6px; font-size: .9rem; color: var(--c-muted); }
+  .bform__icon { background: var(--c-primary-soft); color: var(--c-primary); }
+  .bform__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .bform__full { grid-column: 1 / -1; }
+  .bform label { display: grid; gap: 8px; font-size: .82rem; font-weight: 700; color: var(--c-ink); }
+  .bform :is(input, select, textarea) {
+    font: inherit; font-size: .95rem; font-weight: 400; color: var(--c-ink); width: 100%;
+    min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid #c3dbe6; background: var(--c-bg-soft);
+  }
+  .bform textarea { resize: vertical; min-height: 120px; }
+  .bform :is(input, select, textarea):focus { outline: none; border-color: var(--c-primary); background: #fff; box-shadow: 0 0 0 3px rgba(2, 100, 156, .15); }
+  .bform__foot { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .bform__foot p { flex: 1 1 240px; font-size: .78rem; color: var(--c-muted); }
+
+  .lhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
+  .lhead :global(.sh) { margin-bottom: 0; max-width: 640px; }
+  .lcard { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); border-radius: 24px; overflow: hidden; border: 1px solid var(--c-line); background: #fff; box-shadow: 0 24px 50px -36px rgba(6, 44, 67, .4); }
+  .lmap { min-height: 380px; background: linear-gradient(135deg, #d6eef5, #e3f4f9 60%, #f1f8fb); display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
+  .lmap p { font-size: .82rem; color: var(--c-muted); }
+  .lmap :global(iframe) { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+  .lmap:has(iframe) { display: block; padding: 0; }
+  .linfo { padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .lic { background: var(--c-primary-soft); color: var(--c-primary); }
+  .linfo__kicker { margin-top: 8px; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+  .linfo h3 { font-size: 1.6rem; letter-spacing: -0.02em; }
+  .linfo > p:not(.linfo__kicker) { font-size: .9rem; color: var(--c-muted); }
+  .linfo .btn { margin-top: 8px; }
+  .linfo address { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--c-line); font-style: normal; font-size: .85rem; color: var(--c-muted); display: grid; gap: 4px; width: 100%; }
+  .linfo address strong { color: var(--c-ink); }
+
+  .channels { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .channel { display: flex; gap: 18px; padding: 24px; border: 1px solid var(--c-line); border-radius: 18px; background: #fff; color: var(--c-ink); }
+  a.channel:hover { border-color: var(--c-primary); color: var(--c-ink); }
+  .channel h3 { margin-top: 4px; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .channel h3 a { color: var(--c-ink); }
+  .channel h3 a:hover { color: var(--c-primary); }
+  .channel p:last-child { margin-top: 6px; font-size: .88rem; color: var(--c-muted); }
+  .channel .linfo__kicker { margin-top: 0; }
+
+  @media (max-width: 900px) { .brief, .lcard { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .bform__grid { grid-template-columns: 1fr; } .bform__foot .btn { width: 100%; } }
 </style>

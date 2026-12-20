@@ -1,6 +1,7 @@
 ---
 title: "Cara Memilih Jasa Website Murah yang Tetap Profesional dan SEO Friendly"
 description: "Cari jasa website murah? Simak tips memilih jasa pembuatan website yang tetap profesional, responsive, cepat, aman, dan SEO friendly."
+category: "Harga & Biaya"
 published: 2026-09-18
 updated: 2026-09-06
 ---

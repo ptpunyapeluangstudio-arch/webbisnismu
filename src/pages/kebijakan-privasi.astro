@@ -1,0 +1,23 @@
+---
+import LegalPage from '@/components/LegalPage.astro';
+import { privacyGroups } from '@/data/legal';
+---
+
+<LegalPage
+  seoTitle="Kebijakan Privasi | WebBisnismu"
+  description="Kebijakan Privasi WebBisnismu (PT Punya Peluang Studio): data yang dikumpulkan, penggunaan, keamanan, dan hak pengguna."
+  path="/kebijakan-privasi/"
+  name="Kebijakan Privasi"
+  title="Kebijakan Privasi."
+  highlight="Data Anda, Dikelola dengan Tanggung Jawab."
+  intro="Kebijakan ini menjelaskan bagaimana PT Punya Peluang Studio melalui WebBisnismu mengumpulkan, menggunakan, menyimpan, melindungi, dan mengelola informasi dalam penyediaan layanan website."
+  bannerTitle="Transparan · Proporsional · Aman"
+  bannerText="Kami mengelola informasi sesuai kebutuhan layanan, membatasi akses berdasarkan fungsi, dan tidak menjual data pribadi kepada pihak ketiga."
+  principlesTitle="Tiga Prinsip dalam Mengelola Informasi."
+  principles={[
+    { icon: 'user', title: 'Data sesuai kebutuhan', text: 'Kami hanya mengumpulkan informasi yang relevan untuk konsultasi, pengerjaan proyek, administrasi, dan dukungan teknis.' },
+    { icon: 'shield', title: 'Perlindungan berlapis', text: 'Akses akun, hosting, dan data dibatasi serta dilindungi sesuai karakteristik layanan.' },
+    { icon: 'check-circle', title: 'Tidak diperjualbelikan', text: 'Data pribadi klien atau pengunjung tidak dijual. Pembagian data terbatas untuk kebutuhan layanan atau kewajiban hukum.' },
+  ]}
+  groups={privacyGroups}
+/>

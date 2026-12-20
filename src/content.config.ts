@@ -11,6 +11,8 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().max(170),
+    /** Topik artikel, mis. "Harga & Biaya". */
+    category: z.string().default('Panduan Website'),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),

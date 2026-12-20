@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
+import StatsRow from '@/components/StatsRow.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
+import { whatsappUrl } from '@/data/site';
 import ServiceCard from '@/components/ServiceCard.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
@@ -18,16 +22,33 @@ const crumbs = [
   description="Layanan jasa website: company profile, landing page, toko online, tour & travel, portal berita, website custom, dan website aplikasi untuk perusahaan."
   schema={[breadcrumbSchema(crumbs)]}
 >
-  <PageHeader
-    title="Layanan Jasa Website untuk Perusahaan dan Bisnis"
-    intro="Dari website company profile hingga aplikasi web custom, pilih layanan yang sesuai dengan tujuan bisnis Anda."
+  <PageHero
     breadcrumbs={crumbs}
-  />
-  <section class="section">
-    <div class="container grid" style="--min: 260px">
-      {services.map((s) => <ServiceCard service={s} headingLevel="h2" />)}
+    eyebrow="Layanan WebBisnismu"
+    title="Layanan Jasa Website untuk"
+    highlight="Perusahaan dan Bisnis."
+    intro="Dari website company profile hingga aplikasi web custom, pilih layanan yang sesuai dengan tujuan bisnis Anda. Semua dirancang modern, responsif, dan mudah dikelola."
+    primary={{ label: 'Konsultasi Gratis', href: whatsappUrl(), external: true }}
+    secondary={{ label: 'Lihat Harga', href: '/harga/' }}
+  >
+    <StatsRow
+      text="Setiap layanan dimulai dari konsultasi gratis dan preview desain sebelum pengembangan."
+      stats={[
+        { value: String(services.length), label: 'Layanan digital' },
+        { value: 'Rp500rb', label: 'Harga mulai' },
+        { value: 'Gratis', label: 'Domain & hosting' },
+      ]}
+    />
+  </PageHero>
+  <section class="section" aria-labelledby="daftar-title">
+    <div class="container">
+      <SectionHeading id="daftar-title" eyebrow="Fokus kami" title="Solusi Digital untuk Kebutuhan yang Berbeda." intro="Pilih layanan untuk melihat detail fitur, struktur website, paket, dan contoh portofolio." />
+      <div class="grid" style="--min: 260px">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
     </div>
   </section>
   <ProcessSection />
+  <AfterSalesSection />
   <CtaBanner />
 </BaseLayout>

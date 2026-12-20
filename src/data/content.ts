@@ -19,11 +19,30 @@ export const steps = [
 ];
 
 export const afterSales = [
-  { title: 'Akses Login Admin', text: 'Kelola teks, gambar, dan konten website secara mandiri kapan saja.' },
+  { icon: 'user', title: 'Akses Login Admin', text: 'Kelola teks, gambar, dan konten website secara mandiri kapan saja.' },
   // TODO: isi masa garansi yang berlaku.
-  { title: 'Garansi Maintenance', text: 'Pemeliharaan teknis website selama masa garansi setelah website online.' },
-  { title: 'Bantuan Teknis', text: 'Tim kami siap membantu saat website mengalami kendala teknis.' },
-  { title: 'Pengembangan Lanjutan', text: 'Butuh halaman, fitur, atau integrasi baru? Kami bantu rencanakan.' },
+  { icon: 'shield', title: 'Garansi Maintenance', text: 'Pemeliharaan teknis website selama masa garansi setelah website online.' },
+  { icon: 'support', title: 'Bantuan Teknis', text: 'Tim kami siap membantu saat website mengalami kendala teknis.' },
+  { icon: 'chat', title: 'Konsultasi Lanjutan', text: 'Tetap bisa bertanya seputar website, konten, dan langkah digital berikutnya.' },
+  { icon: 'chart', title: 'Pengembangan Lanjutan', text: 'Butuh halaman, fitur, atau integrasi baru? Kami bantu rencanakan.' },
+  { icon: 'book', title: 'Panduan Pengelolaan', text: 'Arahan penggunaan dashboard agar tim Anda bisa memperbarui website sendiri.' },
+] as const;
+
+/** Prinsip kerja (halaman Tentang Kami). */
+export const principles = [
+  { icon: 'chat', title: 'Kejelasan', text: 'Kebutuhan, ruang lingkup, harga, dan proses dibicarakan dengan bahasa yang mudah dipahami.' },
+  { icon: 'sparkle', title: 'Kualitas', text: 'Detail visual dan teknis diperhatikan agar website mewakili kualitas bisnis Anda.' },
+  { icon: 'shield', title: 'Keamanan', text: 'SSL, akses admin, dan pengaturan teknis dasar disiapkan sejak awal.' },
+  { icon: 'target', title: 'Relevansi', text: 'Fitur dipilih berdasarkan kebutuhan nyata, bukan sekadar menambah hal yang tidak dipakai.' },
+  { icon: 'chart', title: 'Siap Berkembang', text: 'Struktur website disiapkan agar mudah ditambah halaman dan fitur di tahap berikutnya.' },
+  { icon: 'support', title: 'Dukungan', text: 'Setelah website online, Anda tetap punya jalur bantuan teknis dan konsultasi.' },
+] as const;
+
+/** Poin pendekatan kerja (halaman Tentang Kami). */
+export const approachPoints = [
+  'Solusi disusun dari kebutuhan bisnis, bukan sekadar mengikuti template.',
+  'Preview desain di awal, sehingga arah tampilan disepakati sebelum pengembangan.',
+  'Dukungan tetap tersedia setelah website atau aplikasi mulai digunakan.',
 ];
 
 export const homeFaqs = [
@@ -50,5 +69,36 @@ export const homeFaqs = [
   {
     q: 'Apakah melayani jasa website di luar Sragen?',
     a: 'Tentu. Kami berkantor di Sragen dan melayani Solo Raya serta berbagai kota di Indonesia secara online melalui WhatsApp, telepon, atau Zoom.',
+  },
+];
+
+/** FAQ umum yang ditambahkan ke setiap halaman layanan (setelah FAQ khusus layanan). */
+export const serviceCommonFaqs = (renewal?: string) => [
+  {
+    skipIf: /berapa lama/i,
+    q: 'Berapa lama proses pengerjaannya?',
+    a: 'Website umumnya selesai dalam 4–7 hari kerja setelah materi lengkap dan DP diterima. Aplikasi atau fitur custom mengikuti lingkup yang disepakati.',
+  },
+  {
+    skipIf: /domain|hosting/i,
+    q: 'Apakah domain dan hosting sudah termasuk?',
+    a: 'Ya, paket website sudah termasuk domain dan hosting untuk tahun pertama sesuai paket yang dipilih.',
+  },
+  {
+    skipIf: /mobile|responsif/i,
+    q: 'Apakah tampilannya mobile friendly?',
+    a: 'Ya. Semua website dirancang responsif sehingga nyaman dibuka melalui ponsel, tablet, maupun desktop.',
+  },
+  {
+    skipIf: /ditambah|pengembangan lanjutan/i,
+    q: 'Apakah website bisa ditambah halaman atau fitur setelah aktif?',
+    a: 'Bisa. Halaman, fitur, maupun integrasi baru dapat direncanakan sebagai pengembangan lanjutan.',
+  },
+  {
+    skipIf: /perpanjangan/i,
+    q: 'Berapa biaya perpanjangan tahun berikutnya?',
+    a: renewal
+      ? `${renewal.replace('Perpanjangan ', 'Biaya perpanjangan ')} untuk domain dan hosting.`
+      : 'Biaya perpanjangan disesuaikan dengan skala layanan dan akan diinformasikan sejak awal penawaran.',
   },
 ];

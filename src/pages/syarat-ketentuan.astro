@@ -1,0 +1,23 @@
+---
+import LegalPage from '@/components/LegalPage.astro';
+import { termsGroups } from '@/data/legal';
+---
+
+<LegalPage
+  seoTitle="Syarat & Ketentuan | WebBisnismu"
+  description="Syarat & Ketentuan layanan WebBisnismu (PT Punya Peluang Studio): pemesanan, pembayaran, pengerjaan, domain, hosting, dan dukungan."
+  path="/syarat-ketentuan/"
+  name="Syarat & Ketentuan"
+  title="Syarat & Ketentuan."
+  highlight="Kerja Sama yang Jelas Sejak Awal."
+  intro="Ketentuan ini mengatur penggunaan layanan WebBisnismu, mulai dari pemesanan, pembayaran, pengerjaan, hingga dukungan setelah website online."
+  bannerTitle="Jelas · Adil · Terdokumentasi"
+  bannerText="Setiap proyek dimulai dari kesepakatan yang jelas mengenai ruang lingkup, biaya, dan jadwal agar kedua pihak bekerja dengan tenang."
+  principlesTitle="Tiga Hal Utama dalam Kerja Sama."
+  principles={[
+    { icon: 'file', title: 'Ruang lingkup disepakati', text: 'Jenis website, fitur, dan jumlah revisi disepakati sebelum pengerjaan dimulai.' },
+    { icon: 'briefcase', title: 'Pembayaran bertahap', text: 'DP 50% sebelum pengerjaan, pelunasan sebelum website diluncurkan.' },
+    { icon: 'support', title: 'Dukungan setelah online', text: 'Bantuan teknis dan pemeliharaan sesuai paket dan masa garansi.' },
+  ]}
+  groups={termsGroups}
+/>

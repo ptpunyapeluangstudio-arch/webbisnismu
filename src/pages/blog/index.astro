@@ -1,51 +1,123 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
+import StatsRow from '@/components/StatsRow.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FeatureGrid from '@/components/FeatureGrid.astro';
+import BlogCard from '@/components/BlogCard.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import { getPosts, readingMinutes, categoryIcon, categoryText, formatDate } from '@/lib/blog';
 import { breadcrumbSchema } from '@/lib/schema';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
-);
+const posts = await getPosts();
+const [featured, ...rest] = posts;
 const crumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Blog', href: '/blog/' },
 ];
-const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const topics = [...new Set(posts.map((p) => p.data.category))].map((c) => ({
+  icon: categoryIcon(c) as 'book',
+  title: c,
+  text: `${categoryText[c] ?? 'Panduan seputar website bisnis.'} (${posts.filter((p) => p.data.category === c).length} artikel)`,
+}));
 ---
 
 <BaseLayout
   title="Blog Website & Digital Bisnis | WebBisnismu"
-  description="Artikel dan panduan seputar pembuatan website perusahaan, SEO, dan digital bisnis dari WebBisnismu."
+  description="Artikel dan panduan seputar pembuatan website perusahaan, harga jasa website, SEO, dan digital bisnis dari WebBisnismu."
   schema={[breadcrumbSchema(crumbs)]}
   noindex={posts.length === 0}
 >
-  <PageHeader title="Blog WebBisnismu" intro="Panduan seputar website perusahaan, SEO, dan digital bisnis." breadcrumbs={crumbs} />
-  <section class="section">
+  <PageHero
+    breadcrumbs={crumbs}
+    eyebrow="Artikel & panduan"
+    title="Wawasan Digital untuk"
+    highlight="Keputusan yang Lebih Terarah."
+    intro="Kumpulan panduan praktis dari WebBisnismu untuk membantu bisnis menyiapkan, memilih, dan mengelola website dengan lebih tenang."
+    primary={{ label: 'Baca Artikel', href: '#artikel' }}
+    secondary={{ label: 'Lihat Layanan', href: '/layanan/' }}
+  >
+    <StatsRow
+      text="Panduan dibuat singkat, praktis, dan berfokus pada keputusan yang benar-benar dibutuhkan pemilik bisnis."
+      stats={[
+        { value: String(posts.length), label: 'Artikel & panduan' },
+        { value: 'Praktis', label: 'Bahasa mudah dipahami' },
+        { value: 'Bisnis', label: 'Berbasis kebutuhan nyata' },
+      ]}
+    />
+  </PageHero>
+
+  {featured && (
+    <section class="section section--soft" aria-labelledby="utama-title">
+      <div class="container feat">
+        <a class="feat__visual" href={`/blog/${featured.id}/`} tabindex="-1" aria-hidden="true">
+          <div class="feat__card">
+            <small>Artikel terbaru</small>
+            <strong>{featured.data.category}</strong>
+            <span class="feat__l"></span><span class="feat__l feat__l--s"></span>
+            <em></em>
+          </div>
+          <p class="feat__tag"><Icon name="sparkle" size={15} />Baca sebelum memulai proyek</p>
+        </a>
+        <div class="feat__text">
+          <SectionHeading id="utama-title" eyebrow={featured.data.category} title={featured.data.title} align="left" />
+          <p class="muted">{featured.data.description}</p>
+          <p class="feat__meta">{formatDate(featured.data.published)} · {readingMinutes(featured)} menit baca</p>
+          <a class="btn btn--primary" href={`/blog/${featured.id}/`}>Baca Artikel <Icon name="arrow" size={17} /></a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" id="artikel" aria-labelledby="artikel-title">
     <div class="container">
+      <SectionHeading
+        id="artikel-title"
+        eyebrow="Semua artikel"
+        title="Panduan Seputar Website untuk Bisnis."
+        intro="Mulai dari memilih jasa website, memahami biaya, hingga peran website dalam strategi bisnis."
+      />
       {posts.length === 0 ? (
-        <p class="lead">Artikel segera hadir.</p>
+        <p class="lead" style="text-align: center">Artikel segera hadir.</p>
       ) : (
-        <div class="grid" style="--min: 300px">
-          {posts.map((post) => (
-            <article class="card post">
-              <time datetime={post.data.published.toISOString()}>{fmt(post.data.published)}</time>
-              <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
-              <p class="muted">{post.data.description}</p>
-            </article>
-          ))}
+        <div class="grid" style="--min: 280px">
+          {rest.map((p) => <BlogCard post={p} />)}
         </div>
       )}
     </div>
   </section>
-  <CtaBanner />
+
+  {topics.length > 0 && (
+    <section class="section section--soft" aria-labelledby="topik-title">
+      <div class="container">
+        <SectionHeading id="topik-title" eyebrow="Topik artikel" title="Dari Perencanaan hingga Pengelolaan." intro="Artikel disusun untuk membantu memahami proses website tanpa istilah teknis yang tidak perlu." />
+        <FeatureGrid items={topics} min={280} />
+      </div>
+    </section>
+  )}
+
+  <CtaBanner
+    eyebrow="Butuh arahan lebih spesifik?"
+    title="Diskusikan Kebutuhan Website Anda Bersama Tim Kami."
+    text="Artikel membantu memahami dasarnya. Untuk kebutuhan yang lebih spesifik, ceritakan bisnis dan tujuan Anda agar kami bantu memetakan langkah berikutnya."
+    secondary={{ label: 'Lihat Portofolio', href: '/portofolio/' }}
+  />
 </BaseLayout>
 
 <style>
-  .post { display: grid; gap: 10px; align-content: start; }
-  .post time { font-size: .82rem; color: var(--c-muted); }
-  .post h2 { font-size: 1.2rem; letter-spacing: -0.01em; }
-  .post h2 a { color: var(--c-ink); }
-  .post h2 a:hover { color: var(--c-primary); }
+  .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px 64px; align-items: center; }
+  .feat__visual { position: relative; display: block; border-radius: 24px; background: #fff; border: 1px solid var(--c-line); padding: 48px 36px 72px; color: var(--c-ink); }
+  .feat__card { border-radius: 16px; background: #fbfeff; border: 1px solid #d6e7ee; padding: 28px; box-shadow: var(--shadow); transform: rotate(-3deg); display: grid; gap: 12px; }
+  .feat__card small { font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c-primary); }
+  .feat__card strong { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+  .feat__l { height: 7px; border-radius: 4px; background: #d3e6ee; }
+  .feat__l--s { width: 65%; }
+  .feat__card em { margin-top: 8px; width: 110px; height: 30px; border-radius: 8px; background: var(--c-primary); }
+  .feat__tag { position: absolute; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 12px 24px -16px rgba(6, 44, 67, .4); font-size: .8rem; font-weight: 700; }
+  .feat__tag :global(svg) { color: var(--c-primary); }
+  .feat__text { display: grid; gap: 16px; justify-items: start; }
+  .feat__text :global(.sh) { margin-bottom: 4px; }
+  .feat__meta { font-size: .85rem; font-weight: 600; color: var(--c-ink-2); }
+  @media (max-width: 900px) { .feat { grid-template-columns: 1fr; } }
 </style>

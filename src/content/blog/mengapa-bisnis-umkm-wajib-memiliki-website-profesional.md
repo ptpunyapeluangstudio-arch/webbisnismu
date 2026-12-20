@@ -1,6 +1,7 @@
 ---
 title: "Mengapa Bisnis UMKM Wajib Memiliki Website Profesional?"
 description: "Pelajari manfaat website profesional bagi UMKM untuk meningkatkan branding, kepercayaan pelanggan, dan penjualan secara online."
+category: "Strategi Bisnis"
 published: 2026-07-21
 updated: 2026-09-06
 ---

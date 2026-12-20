@@ -1,31 +1,168 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
+import StatsRow from '@/components/StatsRow.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FeatureGrid from '@/components/FeatureGrid.astro';
 import PortfolioCard from '@/components/PortfolioCard.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import { projects } from '@/data/portfolio';
+import { whatsappUrl } from '@/data/site';
 import { breadcrumbSchema } from '@/lib/schema';
 
 const crumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Portofolio', href: '/portofolio/' },
 ];
+
+// Kategori diurutkan dari yang paling banyak proyeknya.
+const counts = new Map<string, number>();
+projects.forEach((p) => counts.set(p.category, (counts.get(p.category) ?? 0) + 1));
+const categories = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+const slug = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+// CSS filter tanpa JavaScript: radio terpilih menyembunyikan kartu kategori lain.
+const filterCss = categories
+  .map((c) => `.pfx:has(#f-${slug(c)}:checked) .pfx__item:not([data-cat="${slug(c)}"]) { display: none; }`)
+  .join('\n');
+
+const categoryInfo: Record<string, { icon: 'building' | 'page' | 'layers' | 'app' | 'plane' | 'globe'; text: string; href: string }> = {
+  'Company Profile': { icon: 'building', text: 'Profil, layanan, dan kredibilitas perusahaan dalam struktur yang rapi.', href: '/layanan/jasa-website-company-profile/' },
+  'Landing Page': { icon: 'page', text: 'Halaman fokus untuk promosi, kampanye iklan, dan prospek WhatsApp.', href: '/layanan/jasa-website-landing-page/' },
+  'Website Custom': { icon: 'layers', text: 'Desain dan fitur khusus seperti booking dan pembayaran online.', href: '/layanan/jasa-website-custom/' },
+  'Website Aplikasi': { icon: 'app', text: 'Sistem berbasis web untuk operasional, edukasi, dan data internal.', href: '/layanan/jasa-website-aplikasi/' },
+  'Tour & Travel': { icon: 'plane', text: 'Paket wisata, galeri perjalanan, dan pemesanan yang mudah.', href: '/layanan/jasa-website-tour-travel/' },
+  'Website Properti': { icon: 'globe', text: 'Katalog unit properti dengan informasi lokasi dan kontak pemasaran.', href: '/layanan/jasa-website-custom/' },
+};
+const categoryCards = categories
+  .filter((c) => categoryInfo[c])
+  .map((c) => ({ icon: categoryInfo[c].icon, title: c, text: categoryInfo[c].text, href: categoryInfo[c].href, linkLabel: 'Lihat layanan' }));
 ---
 
 <BaseLayout
   title="Portofolio Jasa Pembuatan Website | WebBisnismu"
-  description="Portofolio website buatan WebBisnismu: company profile, landing page, toko online, tour & travel, dan portal berita untuk berbagai bisnis."
+  description="Portofolio website buatan WebBisnismu: company profile, landing page, website custom, aplikasi web, dan tour & travel untuk berbagai bisnis."
   schema={[breadcrumbSchema(crumbs)]}
 >
-  <PageHeader
-    title="Portofolio Website"
-    intro="Beberapa website yang telah kami kerjakan untuk perusahaan dan bisnis dari berbagai industri."
+  <PageHero
     breadcrumbs={crumbs}
-  />
-  <section class="section">
-    <div class="container grid" style="--min: 260px">
-      {projects.map((p) => <PortfolioCard project={p} headingLevel="h2" />)}
+    eyebrow="Portofolio WebBisnismu"
+    title="Karya Digital yang Dibangun dari"
+    highlight="Kebutuhan Nyata."
+    intro="Setiap bisnis memiliki karakter, tujuan, dan kebutuhan yang berbeda. Portofolio ini memperlihatkan bagaimana kami menerjemahkan kebutuhan tersebut menjadi website dan solusi digital yang terarah."
+    primary={{ label: 'Jelajahi Proyek', href: '#proyek' }}
+    secondary={{ label: 'Diskusikan Proyek', href: whatsappUrl(), external: true }}
+  >
+    <StatsRow
+      text="Pilihan karya dari beberapa kategori untuk menunjukkan ragam pendekatan visual dan fungsi yang kami kerjakan."
+      stats={[
+        { value: String(projects.length), label: 'Proyek pilihan' },
+        { value: String(categories.length), label: 'Kategori solusi' },
+        { value: '100%', label: 'Tampilan responsif' },
+      ]}
+    />
+  </PageHero>
+
+  <Fragment set:html={`<style>${filterCss}</style>`} />
+
+  <!-- PENDEKATAN -->
+  <section class="section section--soft" aria-labelledby="pendekatan-title">
+    <div class="container appr">
+      <div class="appr__visual" aria-hidden="true">
+        <div class="appr__card">
+          <small>Selected work</small>
+          <strong>Karakter bisnis. Arah desain yang berbeda.</strong>
+          <span class="appr__line"></span><span class="appr__line appr__line--short"></span>
+          <em></em>
+        </div>
+        <p class="appr__tag"><Icon name="sparkle" size={15} />Dibangun sesuai konteks bisnis</p>
+      </div>
+      <div class="appr__text">
+        <SectionHeading id="pendekatan-title" eyebrow="Pendekatan portofolio" title="Bukan Sekadar Tampilan yang Dibuat Berbeda." align="left" />
+        <p class="muted">
+          Perbedaan pada setiap proyek dimulai dari kebutuhan yang memang berbeda: siapa penggunanya, informasi apa yang
+          harus disampaikan, dan tindakan apa yang perlu dipermudah.
+        </p>
+        <p class="muted">
+          Kami menjaga desain tetap relevan dengan identitas bisnis sambil memastikan struktur dan fungsi website tetap
+          mudah digunakan di berbagai perangkat.
+        </p>
+        <a class="link-arrow" href="#proyek">Lihat proyek pilihan <Icon name="arrow" size={16} /></a>
+      </div>
     </div>
   </section>
-  <CtaBanner />
+
+  <!-- PROYEK -->
+  <section class="section" id="proyek" aria-labelledby="proyek-title">
+    <div class="container">
+      <SectionHeading
+        id="proyek-title"
+        eyebrow="Proyek pilihan"
+        title="Beragam Industri, Beragam Kebutuhan."
+        intro="Beberapa proyek yang mewakili variasi bidang usaha, jenis website, dan pendekatan yang dikerjakan WebBisnismu."
+      />
+      <div class="pfx">
+        <fieldset class="pfx__tabs">
+          <legend class="sr-only">Filter kategori portofolio</legend>
+          <input type="radio" name="pf" id="f-semua" checked /><label for="f-semua">Semua</label>
+          {categories.map((c) => (
+            <><input type="radio" name="pf" id={`f-${slug(c)}`} /><label for={`f-${slug(c)}`}>{c}</label></>
+          ))}
+        </fieldset>
+        <ul class="pfx__grid">
+          {projects.map((p) => (
+            <li class="pfx__item" data-cat={slug(p.category)}><PortfolioCard project={p} headingLevel="h3" /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORI -->
+  <section class="section section--soft" aria-labelledby="kategori-title">
+    <div class="container">
+      <SectionHeading
+        id="kategori-title"
+        eyebrow="Kategori solusi"
+        title="Pendekatan yang Disesuaikan dengan Jenis Website."
+        intro="Setiap kategori punya tujuan berbeda, sehingga struktur dan fiturnya juga disusun berbeda."
+      />
+      <FeatureGrid items={categoryCards} min={260} />
+    </div>
+  </section>
+
+  <CtaBanner
+    eyebrow="Proyek berikutnya"
+    title="Punya Kebutuhan yang Belum Ada di Portofolio?"
+    text="Ceritakan bisnis, tujuan, serta fungsi yang Anda butuhkan. Kami bantu menentukan pendekatan website atau solusi digital yang sesuai."
+    primary={{ label: 'Diskusikan Proyek', href: whatsappUrl(), external: true }}
+  />
 </BaseLayout>
+
+
+<style>
+  .appr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px 64px; align-items: center; }
+  .appr__visual { position: relative; border-radius: 24px; background: #fff; border: 1px solid var(--c-line); padding: 48px 36px 72px; }
+  .appr__card { border-radius: 16px; background: #fbfeff; border: 1px solid #d6e7ee; padding: 28px; box-shadow: var(--shadow); transform: rotate(-3deg); display: grid; gap: 12px; }
+  .appr__card small { font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c-primary); }
+  .appr__card strong { font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.02em; }
+  .appr__line { height: 7px; border-radius: 4px; background: #d3e6ee; }
+  .appr__line--short { width: 65%; }
+  .appr__card em { margin-top: 8px; width: 110px; height: 30px; border-radius: 8px; background: var(--c-primary); }
+  .appr__tag { position: absolute; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 12px 24px -16px rgba(6, 44, 67, .4); font-size: .8rem; font-weight: 700; }
+  .appr__tag :global(svg) { color: var(--c-primary); }
+  .appr__text { display: grid; gap: 16px; }
+  .appr__text :global(.sh) { margin-bottom: 4px; }
+
+  .pfx__tabs { margin: 0 auto 32px; padding: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: fit-content; max-width: 100%; border-radius: 14px; background: var(--c-bg-soft); border: 1px solid var(--c-line); }
+  .pfx__tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pfx__tabs label { cursor: pointer; padding: 10px 16px; border-radius: 10px; font-size: .86rem; font-weight: 700; color: var(--c-ink-2); min-height: 40px; display: inline-flex; align-items: center; }
+  .pfx__tabs label:hover { color: var(--c-primary); }
+  .pfx__tabs input:checked + label { background: var(--c-primary); color: #fff; }
+  .pfx__tabs input:focus-visible + label { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+  .pfx__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .pfx__item { display: grid; }
+
+  @media (max-width: 900px) { .appr { grid-template-columns: 1fr; } }
+</style>

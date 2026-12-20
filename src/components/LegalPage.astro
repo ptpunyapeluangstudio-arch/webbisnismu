@@ -1,0 +1,151 @@
+---
+/** Kerangka halaman legal (Kebijakan Privasi, Syarat & Ketentuan). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import StatBanner from './StatBanner.astro';
+import SectionHeading from './SectionHeading.astro';
+import FeatureGrid, { type Feature } from './FeatureGrid.astro';
+import Icon from './Icon.astro';
+import CtaBanner from './CtaBanner.astro';
+import { legalUpdated, type LegalGroup } from '@/data/legal';
+import { formatDate } from '@/lib/blog';
+import { breadcrumbSchema } from '@/lib/schema';
+
+interface Props {
+  seoTitle: string;
+  description: string;
+  path: string;
+  name: string;
+  title: string;
+  highlight: string;
+  intro: string;
+  bannerTitle: string;
+  bannerText: string;
+  principlesTitle: string;
+  principles: Feature[];
+  groups: LegalGroup[];
+}
+const p = Astro.props;
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: p.name, href: p.path },
+];
+const total = p.groups.reduce((n, g) => n + g.items.length, 0);
+let no = 0;
+---
+
+<BaseLayout title={p.seoTitle} description={p.description} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    breadcrumbs={crumbs}
+    eyebrow="Legal · PT Punya Peluang Studio"
+    title={p.title}
+    highlight={p.highlight}
+    intro={p.intro}
+    primary={{ label: 'Baca Ringkasan', href: '#ringkasan' }}
+    secondary={{ label: 'Lihat Daftar Isi', href: '#daftar-isi' }}
+  >
+    <StatBanner
+      eyebrow={`${p.name} · WebBisnismu`}
+      title={p.bannerTitle}
+      text={p.bannerText}
+      stats={[
+        { value: String(total), label: 'Bagian ketentuan' },
+        { value: String(p.groups.length), label: 'Kelompok topik' },
+        { value: 'PT', label: 'Badan usaha' },
+      ]}
+      foot={{ icon: 'check-circle', text: `Diperbarui ${formatDate(legalUpdated)}` }}
+    />
+  </PageHero>
+
+  <section class="section" id="ringkasan" aria-labelledby="ringkasan-title">
+    <div class="container">
+      <SectionHeading id="ringkasan-title" eyebrow="Ringkasan" title={p.principlesTitle} intro="Ringkasan singkat sebelum membaca ketentuan lengkap di bawah." />
+      <FeatureGrid items={p.principles} min={280} />
+    </div>
+  </section>
+
+  <section class="section section--soft" id="daftar-isi" aria-labelledby="toc-title">
+    <div class="container">
+      <SectionHeading id="toc-title" eyebrow="Daftar isi" title={`${p.name} dalam ${p.groups.length} kelompok.`} intro={`${total} bagian dikelompokkan agar informasi lebih mudah ditemukan dan dipahami.`} />
+      <div class="toc">
+        {p.groups.map((g) => (
+          <div class="toc__card">
+            <span class="toc__icon"><Icon name={g.icon} size={20} /></span>
+            <h3><a href={`#${g.id}`}>{g.title}</a></h3>
+            <ol>
+              {g.items.map((it) => { no += 1; return <li><a href={`#${g.id}`}>{String(no).padStart(2, '0')} · {it.title}</a></li>; })}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {(() => { no = 0; return null; })()}
+  {p.groups.map((g, gi) => (
+    <section class:list={['section', 'lsec', { 'section--soft': gi % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="container lsec__grid">
+        <div class="lsec__head">
+          <p class="lsec__eyebrow">{String(gi + 1).padStart(2, '0')} · {g.title}</p>
+          <h2 id={`${g.id}-title`} class="h2">{g.heading}</h2>
+          <p class="muted">{g.intro}</p>
+        </div>
+        <div class="lsec__body">
+          {g.items.map((it, ii) => {
+            no += 1;
+            return (
+              <details class="litem" open={ii === 0}>
+                <summary><h3>{no}. {it.title}</h3><span aria-hidden="true">+</span></summary>
+                <div class="litem__body">
+                  {(() => {
+                    const out: { list: boolean; lines: string[] }[] = [];
+                    it.body.forEach((line) => {
+                      const isLi = line.startsWith('- ');
+                      const last = out[out.length - 1];
+                      if (isLi && last?.list) last.lines.push(line.slice(2));
+                      else out.push({ list: isLi, lines: [isLi ? line.slice(2) : line] });
+                    });
+                    return out.map((b) => (b.list ? <ul>{b.lines.map((l) => <li>{l}</li>)}</ul> : <p>{b.lines[0]}</p>));
+                  })()}
+                </div>
+              </details>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBanner
+    eyebrow="Ada pertanyaan?"
+    title="Hubungi Kami Jika Ada yang Ingin Ditanyakan."
+    text="Tim WebBisnismu siap menjelaskan ketentuan layanan maupun pengelolaan data sebelum Anda memulai proyek."
+    secondary={{ label: 'Halaman Kontak', href: '/kontak/' }}
+  />
+</BaseLayout>
+
+<style>
+  .toc { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .toc__card { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; padding: 24px; }
+  .toc__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; margin-bottom: 14px; }
+  .toc__card h3 { font-size: 1.05rem; }
+  .toc__card h3 a { color: var(--c-ink); }
+  .toc__card ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+  .toc__card li a { display: block; padding: 5px 0; font-size: .82rem; color: var(--c-muted); }
+  .toc__card li a:hover { color: var(--c-primary); }
+
+  .lsec__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 32px 64px; align-items: start; }
+  .lsec__head { display: grid; gap: 14px; position: sticky; top: 100px; }
+  .lsec__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+  .lsec__eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+  .lsec__body { border: 1px solid var(--c-line); border-radius: 20px; background: #fff; padding: 6px 24px; box-shadow: 0 24px 50px -40px rgba(6, 44, 67, .4); }
+  .litem + .litem { border-top: 1px solid var(--c-line); }
+  .litem summary { list-style: none; cursor: pointer; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .litem summary::-webkit-details-marker { display: none; }
+  .litem h3 { font-size: .98rem; letter-spacing: 0; }
+  .litem summary span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-bg-soft); color: var(--c-primary); font-size: 1.2rem; transition: transform .2s; }
+  .litem[open] summary span { transform: rotate(45deg); }
+  .litem__body { padding-bottom: 20px; display: grid; gap: 12px; font-size: .92rem; color: var(--c-muted); }
+  .litem__body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  @media (max-width: 900px) { .lsec__grid { grid-template-columns: 1fr; } .lsec__head { position: static; } }
+</style>

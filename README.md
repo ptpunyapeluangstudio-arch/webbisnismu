@@ -31,15 +31,18 @@ Hasil build ada di folder `dist/`. Perintah ini juga mengecek error TypeScript.
 src/
 ├── data/            ← SEMUA KONTEN ADA DI SINI
 │   ├── site.ts        data perusahaan, kontak, menu
-│   ├── services.ts    layanan → halaman /layanan/<slug>/
+│   ├── services.ts    layanan → halaman /layanan/<slug>/ (harga, fitur, FAQ)
+│   ├── service-details.ts  isi tambahan halaman layanan (hero, cocok untuk, struktur, dll.)
 │   ├── areas.ts       kota → halaman /jasa-pembuatan-website-<kota>/
 │   ├── portfolio.ts   daftar portofolio
-│   └── content.ts     alasan, proses kerja, after sales, FAQ beranda
+│   ├── content.ts     alasan, proses kerja, after sales, prinsip kerja, FAQ
+│   └── legal.ts       isi Kebijakan Privasi dan Syarat & Ketentuan
 ├── content/blog/    artikel blog (file .md)
 ├── components/      komponen tampilan (kartu, header, footer, dll.)
 │   └── sections/      bagian halaman yang dipakai ulang
 ├── layouts/         BaseLayout: SEO, header, footer
 ├── lib/schema.ts    structured data (JSON-LD) untuk Google
+├── lib/blog.ts      daftar artikel, waktu baca, ikon kategori
 ├── pages/           halaman & URL
 └── styles/global.css  warna, font, ukuran (variabel di :root)
 ```
@@ -52,7 +55,8 @@ Edit `src/data/site.ts`. Header, footer, halaman kontak, tombol WhatsApp, dan sc
 ### Menambah atau mengubah layanan
 Tambah satu objek di `src/data/services.ts`. Halaman `/layanan/<slug>/` dibuat otomatis, lengkap dengan
 title, meta description, schema Service dan FAQPage, serta masuk sitemap. Layanan dengan `priceFrom`
-otomatis tampil di tabel harga.
+otomatis tampil di tabel harga. Isi juga entri dengan slug yang sama di `src/data/service-details.ts`
+(teks hero, "cocok untuk", struktur halaman, kategori portofolio yang ditampilkan).
 
 ### Menambah halaman kota (SEO lokal)
 Di `src/data/areas.ts`, ubah kota menjadi `published: true` lalu isi `seoTitle`, `seoDescription`,
@@ -80,6 +84,7 @@ Buat file baru `src/content/blog/judul-artikel.md`:
 ---
 title: "Berapa Biaya Jasa Pembuatan Website Perusahaan?"
 description: "Rincian biaya pembuatan website perusahaan, dari company profile hingga aplikasi web."
+category: "Harga & Biaya"
 published: 2027-01-15
 ---
 
@@ -139,4 +144,6 @@ Setelah ini, setiap push ke cabang `main` otomatis di-deploy ulang.
 - [ ] Koordinat kantor dan tautan Google Business Profile / media sosial (`src/data/site.ts`: `geo`, `sameAs`)
 - [ ] Harga Toko Online, Tour & Travel, Portal Berita (saat ini "Konsultasikan")
 - [ ] Testimoni klien (belum ada bagiannya; tambahkan setelah datanya tersedia)
-- [ ] Halaman Kebijakan Privasi dan Syarat & Ketentuan
+- [ ] Tinjau draf Kebijakan Privasi dan Syarat & Ketentuan (`src/data/legal.ts`), sebaiknya bersama penasihat hukum
+- [ ] Nomor legalitas (NIB / AHU / NPWP) bila ingin ditampilkan di Tentang Kami
+- [ ] Foto dan nama tim untuk bagian "Tim Kami" (belum dibuat)

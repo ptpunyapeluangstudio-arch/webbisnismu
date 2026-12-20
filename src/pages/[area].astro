@@ -4,12 +4,14 @@
  * Hanya kota dengan `published: true` di src/data/areas.ts yang dibuat.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
+import StatsRow from '@/components/StatsRow.astro';
+import SplitSection from '@/components/SplitSection.astro';
+import FeatureGrid from '@/components/FeatureGrid.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import FaqList from '@/components/FaqList.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
-import Icon from '@/components/Icon.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
 import { publishedAreas, type Area } from '@/data/areas';
@@ -44,40 +46,41 @@ const faqs = area.faqs ?? [];
     ...(faqs.length ? [faqSchema(faqs)] : []),
   ]}
 >
-  <PageHeader title={title} intro={area.intro?.[0]} breadcrumbs={crumbs}>
-    <div class="btn-row" style="margin-top: 28px">
-      <a class="btn btn--primary" href={whatsappUrl(`Halo WebBisnismu, saya dari ${area.city} ingin konsultasi pembuatan website.`)} target="_blank" rel="noopener">
-        Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
-      </a>
-      <a class="btn btn--ghost" href="/kontak/">Lokasi Kantor</a>
-    </div>
-  </PageHeader>
+  <PageHero
+    breadcrumbs={crumbs}
+    eyebrow={`Jasa website ${area.city}`}
+    title="Jasa Pembuatan Website"
+    highlight={`${area.city}.`}
+    intro={area.intro?.[0]}
+    primary={{ label: 'Konsultasi Gratis', href: whatsappUrl(`Halo WebBisnismu, saya dari ${area.city} ingin konsultasi pembuatan website.`), external: true }}
+    secondary={{ label: 'Lokasi Kantor', href: '/kontak/#lokasi' }}
+  >
+    <StatsRow
+      text={`Melayani perusahaan, instansi, dan pelaku bisnis di ${area.city} dengan konsultasi langsung maupun online.`}
+      stats={[
+        { value: 'Rp500rb', label: 'Harga mulai' },
+        { value: String(services.length), label: 'Layanan website' },
+        { value: 'Gratis', label: 'Domain & hosting' },
+      ]}
+    />
+  </PageHero>
 
   {area.intro && area.intro.length > 1 && (
-    <section class="section" style="padding-bottom: 0">
-      <div class="container prose">
-        {area.intro.slice(1).map((p) => <p class="lead">{p}</p>)}
-      </div>
-    </section>
+    <SplitSection id="tentang-title" eyebrow={`Website ${area.city}`} title={`Partner website untuk bisnis di ${area.city}.`}>
+      {area.intro.slice(1).map((p) => <p>{p}</p>)}
+    </SplitSection>
   )}
 
   {area.highlights && (
-    <section class="section" aria-labelledby="alasan-title">
+    <section class="section section--soft" aria-labelledby="alasan-title">
       <div class="container">
         <SectionHeading id="alasan-title" eyebrow={`Website ${area.city}`} title={`Kenapa Memilih WebBisnismu di ${area.city}?`} />
-        <div class="grid" style="--min: 280px">
-          {area.highlights.map((h) => (
-            <div class="card">
-              <h3 style="font-size: 1.05rem; letter-spacing: 0; margin-bottom: 8px">{h.title}</h3>
-              <p class="muted" style="font-size: .93rem">{h.text}</p>
-            </div>
-          ))}
-        </div>
+        <FeatureGrid items={area.highlights.map((h, i) => ({ icon: (['pin', 'chat', 'sparkle', 'support', 'chart', 'shield'] as const)[i % 6], title: h.title, text: h.text }))} min={280} />
       </div>
     </section>
   )}
 
-  <section class="section section--soft" aria-labelledby="layanan-title">
+  <section class="section" aria-labelledby="layanan-title">
     <div class="container">
       <SectionHeading id="layanan-title" eyebrow="Layanan" title={`Layanan Jasa Website di ${area.city}`} />
       <div class="grid" style="--min: 250px">
@@ -86,16 +89,13 @@ const faqs = area.faqs ?? [];
     </div>
   </section>
 
-  <PricingSection tone="plain" />
+  <PricingSection />
   <ProcessSection />
 
   {faqs.length > 0 && (
-    <section class="section" aria-labelledby="faq-title">
-      <div class="container">
-        <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title={`FAQ ${title}`} />
-        <FaqList faqs={faqs} />
-      </div>
-    </section>
+    <SplitSection id="faq-title" eyebrow="Pertanyaan umum" title={`FAQ ${title}`} intro="Informasi singkat sebelum memulai konsultasi.">
+      <FaqList faqs={faqs} />
+    </SplitSection>
   )}
 
   <CtaBanner />

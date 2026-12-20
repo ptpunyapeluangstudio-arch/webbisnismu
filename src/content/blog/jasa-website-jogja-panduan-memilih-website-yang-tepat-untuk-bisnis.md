@@ -1,6 +1,7 @@
 ---
 title: "Jasa Website Jogja: Panduan Memilih Website yang Tepat untuk Bisnis"
 description: "Cari jasa website Jogja untuk bisnis dan UMKM? Ketahui tips memilih jasa website profesional, fitur, SEO, responsif, hingga harga yang sesuai kebutuhan."
+category: "Memilih Jasa Website"
 published: 2026-08-22
 updated: 2026-09-06
 ---

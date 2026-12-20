@@ -1,19 +1,25 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import BlogCard from '@/components/BlogCard.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { getPosts, readingMinutes, categoryIcon, formatDate, type Post } from '@/lib/blog';
 import { articleSchema, breadcrumbSchema } from '@/lib/schema';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
 }
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: Post;
+  posts: Post[];
 }
-const { post } = Astro.props;
+const { post, posts } = Astro.props;
 const { Content } = await render(post);
 const path = `/blog/${post.id}/`;
 const crumbs = [
@@ -21,7 +27,9 @@ const crumbs = [
   { name: 'Blog', href: '/blog/' },
   { name: post.data.title, href: path },
 ];
-const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+// Artikel terkait: kategori sama dulu, lalu artikel terbaru lainnya.
+const others = posts.filter((p) => p.id !== post.id);
+const related = [...others.filter((p) => p.data.category === post.data.category), ...others.filter((p) => p.data.category !== post.data.category)].slice(0, 3);
 ---
 
 <BaseLayout
@@ -33,15 +41,71 @@ const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 
     articleSchema({ title: post.data.title, description: post.data.description, path, published: post.data.published, updated: post.data.updated }),
   ]}
 >
-  <PageHeader title={post.data.title} intro={post.data.description} breadcrumbs={crumbs}>
-    <p class="muted" style="margin-top: 14px; font-size: .9rem">
-      Diterbitkan <time datetime={post.data.published.toISOString()}>{fmt(post.data.published)}</time>
-    </p>
-  </PageHeader>
-  <article class="section">
+  <header class="ahead">
+    <div class="container ahead__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="ahead__eyebrow">{post.data.category}</p>
+      <h1 class="ahead__title">{post.data.title}</h1>
+      <p class="ahead__desc">{post.data.description}</p>
+      <p class="ahead__meta">
+        <span><Icon name="building" size={15} />{site.name}</span>
+        <span><time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time></span>
+        <span>{readingMinutes(post)} menit baca</span>
+      </p>
+    </div>
+    <div class="container">
+      <div class="abanner" aria-hidden="true">
+        <div>
+          <small>{post.data.category}</small>
+          <strong>Panduan WebBisnismu</strong>
+          <p>Panduan praktis untuk membantu bisnis merencanakan dan mengelola website secara lebih terarah.</p>
+        </div>
+        <span class="abanner__icon"><Icon name={categoryIcon(post.data.category) as 'book'} size={40} /></span>
+      </div>
+    </div>
+  </header>
+
+  <article class="section abody">
     <div class="container prose">
       <Content />
     </div>
   </article>
+
+  {related.length > 0 && (
+    <section class="section section--soft" aria-labelledby="terkait-title">
+      <div class="container">
+        <SectionHeading id="terkait-title" eyebrow="Artikel terkait" title="Lanjutkan Membaca." intro="Panduan lain yang dapat membantu Anda merencanakan dan mengelola website dengan lebih baik." />
+        <div class="grid" style="--min: 280px">
+          {related.map((p) => <BlogCard post={p} />)}
+        </div>
+        <p class="more"><a class="btn btn--ghost" href="/blog/">Lihat Semua Artikel <Icon name="arrow" size={16} /></a></p>
+      </div>
+    </section>
+  )}
+
   <CtaBanner />
 </BaseLayout>
+
+<style>
+  .ahead { padding: clamp(36px, 5vw, 56px) 0 0; background: linear-gradient(180deg, #fff, var(--c-bg-soft)); border-bottom: 1px solid var(--c-line); }
+  .ahead__inner { display: grid; justify-items: center; text-align: center; gap: 16px; max-width: 900px; }
+  .ahead__inner :global(.bc ol) { justify-content: center; margin-bottom: 4px; }
+  .ahead__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+  .ahead__eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+  .ahead__title { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.1; letter-spacing: -0.035em; }
+  .ahead__desc { max-width: 700px; color: var(--c-muted); font-size: 1.05rem; }
+  .ahead__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: .85rem; font-weight: 600; color: var(--c-ink-2); }
+  .ahead__meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .ahead__meta span + span::before { content: '•'; margin-right: 12px; color: #93adbb; }
+  .ahead__meta :global(svg) { color: var(--c-primary); }
+  .abanner { margin: 36px 0 -1px; position: relative; overflow: hidden; border-radius: 24px 24px 0 0; border: 1px solid var(--c-line); border-bottom: 0; background: #fff; padding: clamp(28px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .abanner::after { content: ''; position: absolute; right: -100px; top: -120px; width: 340px; height: 340px; border-radius: 50%; border: 1px solid var(--c-line); }
+  .abanner > div { display: grid; gap: 8px; max-width: 560px; }
+  .abanner small { font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c-primary); }
+  .abanner strong { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -0.03em; }
+  .abanner p { font-size: .9rem; color: var(--c-muted); }
+  .abanner__icon { position: relative; z-index: 1; flex: none; width: 96px; height: 96px; border-radius: 24px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; transform: rotate(-6deg); box-shadow: var(--shadow); }
+  .abody .prose { margin-inline: auto; }
+  .more { margin-top: 28px; text-align: center; }
+  @media (max-width: 560px) { .abanner__icon { width: 64px; height: 64px; } .abanner__icon :global(svg) { width: 28px; height: 28px; } }
+</style>

@@ -1,15 +1,33 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
+import StatBanner from '@/components/StatBanner.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import SplitSection from '@/components/SplitSection.astro';
+import FeatureGrid from '@/components/FeatureGrid.astro';
+import Icon from '@/components/Icon.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
-import { site, fullAddress } from '@/data/site';
+import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
+import { site, fullAddress, whatsappUrl } from '@/data/site';
+import { services } from '@/data/services';
+import { principles, approachPoints } from '@/data/content';
 import { breadcrumbSchema } from '@/lib/schema';
 
 const crumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Tentang Kami', href: '/tentang-kami/' },
 ];
+
+const serviceItems = services.map((s) => ({
+  icon: s.icon,
+  title: s.name.replace('Jasa ', ''),
+  text: s.summary,
+  href: `/layanan/${s.slug}/`,
+  linkLabel: 'Pelajari layanan',
+}));
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;
 ---
 
 <BaseLayout
@@ -17,46 +35,156 @@ const crumbs = [
   description="WebBisnismu adalah jasa pembuatan website perusahaan dan bisnis di bawah PT Punya Peluang Studio, berbasis di Sragen, Jawa Tengah."
   schema={[breadcrumbSchema(crumbs)]}
 >
-  <PageHeader title="Your Business Deserves a Better Digital Presence." breadcrumbs={crumbs} />
+  <PageHero
+    breadcrumbs={crumbs}
+    eyebrow={`Tentang ${site.legalName}`}
+    title="Your Business Deserves"
+    highlight="a Better Digital Presence."
+    intro={`WebBisnismu adalah layanan pengembangan website profesional di bawah naungan ${site.legalName}, berbasis di Sragen, Jawa Tengah. Kami membantu perusahaan, startup, instansi, dan pelaku bisnis membangun website yang kredibel dan siap mendukung pertumbuhan bisnis.`}
+    primary={{ label: 'Profil Perusahaan', href: '#profil' }}
+    secondary={{ label: 'Identitas & Kantor', href: '#kantor' }}
+  >
+    <StatBanner
+      eyebrow={site.legalName}
+      title="Website Development · Digital Solution"
+      text="Website dan aplikasi web yang dirancang dari kebutuhan nyata, tujuan bisnis, dan cara website itu akan digunakan setelah diluncurkan."
+      stats={[
+        { value: String(services.length), label: 'Layanan digital' },
+        { value: 'PT', label: 'Badan usaha' },
+        { value: 'Sragen', label: 'Kantor' },
+      ]}
+      foot={{ icon: 'pin', text: 'Sragen · Melayani seluruh Indonesia secara online' }}
+    />
+  </PageHero>
 
-  <section class="section">
-    <div class="container prose">
-      <p class="lead">
-        WebBisnismu merupakan layanan pengembangan website profesional di bawah naungan {site.legalName}, yang berbasis
-        di Sragen, Jawa Tengah. Kami percaya bahwa setiap bisnis punya potensi untuk berkembang lebih jauh melalui
-        kehadiran digital yang tepat. Karena itu, kami hadir untuk membantu perusahaan, startup, instansi, hingga pelaku
-        bisnis membangun website yang bukan hanya menarik secara visual, tetapi juga mampu meningkatkan kredibilitas dan
-        mendukung pertumbuhan bisnis.
+  <!-- PROFIL -->
+  <div id="profil">
+    <SplitSection
+      id="profil-title"
+      eyebrow="Profil perusahaan"
+      title="Kami Membangun Website dengan Memahami Bisnis Terlebih Dahulu."
+      intro="Kami percaya setiap bisnis punya potensi untuk berkembang lebih jauh melalui kehadiran digital yang tepat."
+    >
+      <p>
+        WebBisnismu hadir untuk membantu perusahaan, startup, instansi, hingga pelaku bisnis membangun website yang bukan
+        hanya menarik secara visual, tetapi juga mampu meningkatkan kredibilitas dan mendukung pertumbuhan bisnis. Mulai
+        dari website company profile, toko online, hingga aplikasi web custom, setiap solusi kami rancang sesuai
+        kebutuhan dan karakter bisnis Anda.
       </p>
-      <p class="muted">
-        Mulai dari website company profile, toko online, hingga aplikasi web custom, setiap solusi kami rancang sesuai
-        kebutuhan dan karakter bisnis Anda. Dengan proses kerja yang terstruktur dari konsultasi, perancangan desain,
-        pengembangan, revisi, hingga website siap diluncurkan, kami memastikan setiap proyek memiliki arah dan tujuan
-        yang jelas.
+      <p>
+        Dengan proses kerja yang terstruktur dari konsultasi, perancangan desain, pengembangan, revisi, hingga website
+        siap diluncurkan, kami memastikan setiap proyek memiliki arah dan tujuan yang jelas. Kami mengutamakan desain
+        modern, performa cepat, tampilan responsif, SEO friendly, serta kemudahan pengelolaan.
       </p>
-      <p class="muted">
-        Kami mengutamakan desain modern, performa cepat, tampilan responsif, SEO friendly, serta kemudahan pengelolaan
-        agar website Anda siap menjadi bagian penting dari perkembangan bisnis. Saatnya bisnis Anda tampil lebih
-        profesional, lebih relevan, dan siap berkembang di era digital bersama WebBisnismu.
-      </p>
-      <h2>Data Perusahaan</h2>
-      <dl class="company">
-        <dt>Nama badan usaha</dt><dd>{site.legalName}</dd>
-        <dt>Merek</dt><dd>{site.name}</dd>
-        <dt>Alamat kantor</dt><dd>{fullAddress()}</dd>
-        <dt>Telepon / WhatsApp</dt><dd>{site.phoneDisplay}</dd>
-        <dt>Email</dt><dd>{site.emails.join(' / ')}</dd>
-      </dl>
+      <ul class="check-list approach">
+        {approachPoints.map((p) => <li><Icon name="check-circle" size={18} />{p}</li>)}
+      </ul>
+    </SplitSection>
+  </div>
+
+  <!-- FOKUS LAYANAN -->
+  <section class="section section--soft" aria-labelledby="fokus-title">
+    <div class="container">
+      <SectionHeading
+        id="fokus-title"
+        eyebrow="Fokus kami"
+        title="Solusi Digital untuk Kebutuhan yang Berbeda."
+        intro={`${services.length} layanan utama untuk kebutuhan website informasi, penjualan, hingga aplikasi web perusahaan.`}
+      />
+      <FeatureGrid items={serviceItems} min={250} />
     </div>
   </section>
 
   <ProcessSection />
-  <CtaBanner />
+
+  <!-- PRINSIP -->
+  <section class="section" aria-labelledby="prinsip-title">
+    <div class="container">
+      <SectionHeading
+        id="prinsip-title"
+        eyebrow="Prinsip kerja"
+        title="Standar yang Menjadi Dasar Setiap Pekerjaan."
+        intro="Kami menjaga setiap proyek tetap jelas, relevan, dan dapat digunakan dengan baik setelah diluncurkan."
+      />
+      <FeatureGrid items={[...principles]} min={300} />
+    </div>
+  </section>
+
+  <!-- IDENTITAS -->
+  <section class="section section--soft" aria-labelledby="identitas-title">
+    <div class="container">
+      <div class="idhead">
+        <SectionHeading id="identitas-title" eyebrow="Legalitas & identitas" title="Identitas Badan Usaha yang Ditampilkan dengan Jelas." align="left" />
+        <p class="muted">
+          WebBisnismu dijalankan oleh {site.legalName} sebagai badan usaha berbentuk Perseroan Terbatas, agar klien dan
+          mitra dapat bekerja sama dengan lebih tenang.
+        </p>
+      </div>
+      <!-- TODO: tambahkan nomor NIB / AHU / NPWP badan bila ingin ditampilkan. -->
+      <div class="ids">
+        <div><span class="ids__icon"><Icon name="briefcase" size={20} /></span><p class="ids__k">Nama badan usaha</p><p class="ids__v">{site.legalName}</p><p>Perseroan Terbatas</p></div>
+        <div><span class="ids__icon"><Icon name="globe" size={20} /></span><p class="ids__k">Merek</p><p class="ids__v">{site.name}</p><p>webbisnismu.id</p></div>
+        <div><span class="ids__icon"><Icon name="pin" size={20} /></span><p class="ids__k">Kantor</p><p class="ids__v">{site.address.city}</p><p>{site.address.region}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KANTOR -->
+  <section class="section" id="kantor" aria-labelledby="kantor-title">
+    <div class="container">
+      <SectionHeading
+        id="kantor-title"
+        eyebrow="Kantor kami"
+        title="Berkantor di Sragen, Melayani Seluruh Indonesia."
+        intro="Informasi kantor ditampilkan secara terbuka agar klien mengetahui lokasi kegiatan usaha kami."
+      />
+      <div class="offices">
+        <a class="office" href={mapsUrl} target="_blank" rel="noopener">
+          <span class="ids__icon"><Icon name="pin" size={20} /></span>
+          <h3>Kantor Operasional · Sragen</h3>
+          <address>{fullAddress()}</address>
+          <span class="link-arrow">Buka di Google Maps <Icon name="arrow-up-right" size={15} /></span>
+        </a>
+        <div class="office">
+          <span class="ids__icon"><Icon name="globe" size={20} /></span>
+          <h3>Area Layanan</h3>
+          <p>Solo Raya, Jawa Tengah, DIY, hingga berbagai kota di Indonesia. Proyek di luar kota dikerjakan secara online.</p>
+        </div>
+        <a class="office" href={whatsappUrl()} target="_blank" rel="noopener">
+          <span class="ids__icon"><Icon name="chat" size={20} /></span>
+          <h3>Komunikasi & Pertemuan</h3>
+          <p>Konsultasi melalui WhatsApp, telepon, atau Zoom. Pertemuan langsung di kantor dijadwalkan terlebih dahulu.</p>
+          <span class="link-arrow">{site.phoneDisplay} <Icon name="arrow-up-right" size={15} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <AfterSalesSection />
+
+  <CtaBanner
+    eyebrow="Kenal lebih dekat"
+    title="Punya Kebutuhan Website yang Ingin Dibicarakan?"
+    text="Ceritakan bisnis, perusahaan, atau lembaga Anda. Kami siap membantu memetakan langkah yang relevan sebelum proyek dimulai."
+    primary={{ label: 'Hubungi WebBisnismu', href: '/kontak/' }}
+  />
 </BaseLayout>
 
 <style>
-  .company { display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; margin: 0; padding: 24px; border: 1px solid var(--c-line); border-radius: var(--radius); }
-  .company dt { font-weight: 700; }
-  .company dd { margin: 0; color: var(--c-muted); }
-  @media (max-width: 560px) { .company { grid-template-columns: 1fr; gap: 4px; } .company dd { margin-bottom: 10px; } }
+  .approach { margin-top: 8px; color: var(--c-ink-2); font-weight: 600; font-size: .95rem; }
+  .idhead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; margin-bottom: 40px; }
+  .idhead :global(.sh) { margin-bottom: 0; }
+  .ids { margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .ids > div { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 4px; }
+  .ids__k { margin-top: 10px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
+  .ids .ids__v { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+  .ids p:last-child { font-size: .85rem; color: var(--c-muted); }
+  .ids__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .offices { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .office { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: var(--c-ink); }
+  a.office:hover { border-color: var(--c-primary); color: var(--c-ink); }
+  .office h3 { margin-top: 10px; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .office address, .office p { font-style: normal; font-size: .9rem; color: var(--c-muted); flex: 1; }
+  .office .link-arrow { color: var(--c-primary); font-size: .88rem; min-height: 0; margin-top: 6px; }
+  @media (max-width: 900px) { .idhead { grid-template-columns: 1fr; } }
 </style>

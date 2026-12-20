@@ -1,17 +1,25 @@
 ---
 /**
  * Template halaman detail layanan. Satu halaman per item di
- * src/data/services.ts, dibuat otomatis saat build.
+ * src/data/services.ts (+ konten tambahan di src/data/service-details.ts).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import SplitSection from '@/components/SplitSection.astro';
+import FeatureGrid from '@/components/FeatureGrid.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
+import PricingCard from '@/components/PricingCard.astro';
+import PortfolioCard from '@/components/PortfolioCard.astro';
 import FaqList from '@/components/FaqList.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import Icon from '@/components/Icon.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
-import { services, formatRupiah, type Service } from '@/data/services';
+import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
+import { services, type Service } from '@/data/services';
+import { serviceDetails } from '@/data/service-details';
+import { serviceCommonFaqs } from '@/data/content';
+import { projects, featuredProjects } from '@/data/portfolio';
 import { whatsappUrl } from '@/data/site';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 
@@ -23,14 +31,29 @@ interface Props {
   service: Service;
 }
 const { service } = Astro.props;
+const detail = serviceDetails[service.slug];
 const path = `/layanan/${service.slug}/`;
 const crumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Layanan', href: '/layanan/' },
   { name: service.name, href: path },
 ];
+const shortName = service.name.replace('Jasa ', '');
+const waText = `Halo WebBisnismu, saya ingin konsultasi ${shortName.toLowerCase()}.`;
+
+// H1 dipecah: "Jasa Pembuatan Website" + bagian berwarna.
+const m = service.h1.match(/^(Jasa \S+ Website)\s+(.+)$/);
+const [titleLead, titleHl] = m ? [m[1], m[2]] : [service.h1, undefined];
+
+const related = projects.filter((p) => detail.portfolioCategories.includes(p.category));
+const examples = (related.length >= 4 ? related : [...related, ...featuredProjects.filter((p) => !related.includes(p))]).slice(0, 8);
+const clients = featuredProjects.slice(0, 6).map((p) => p.name);
+// FAQ khusus layanan + FAQ umum yang topiknya belum dibahas.
+const common = serviceCommonFaqs(service.renewal?.startsWith('Perpanjangan') ? service.renewal : undefined)
+  .filter((c) => !service.faqs.some((f) => c.skipIf.test(f.q)))
+  .map(({ q, a }) => ({ q, a }));
+const faqs = [...service.faqs, ...common];
 const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-const waText = `Halo WebBisnismu, saya ingin konsultasi ${service.name.toLowerCase()}.`;
 ---
 
 <BaseLayout
@@ -39,55 +62,134 @@ const waText = `Halo WebBisnismu, saya ingin konsultasi ${service.name.toLowerCa
   schema={[
     breadcrumbSchema(crumbs),
     serviceSchema({ name: service.name, description: service.seoDescription, path, priceFrom: service.priceFrom }),
-    faqSchema(service.faqs),
+    faqSchema(faqs),
   ]}
 >
-  <PageHeader title={service.h1} intro={service.summary} breadcrumbs={crumbs}>
-    <div class="btn-row" style="margin-top: 28px">
-      <a class="btn btn--primary" href={whatsappUrl(waText)} target="_blank" rel="noopener">
-        Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
-      </a>
-      <a class="btn btn--ghost" href="/portofolio/">Lihat Portofolio</a>
-    </div>
-  </PageHeader>
-
-  <section class="section">
-    <div class="container detail">
-      <div class="detail__main">
-        <h2 class="h2">Tentang {service.name}</h2>
-        {service.intro.map((p) => <p class="muted">{p}</p>)}
-
-        <h2 class="h2">Cocok untuk</h2>
-        <ul class="tags">
-          {service.suitableFor.map((t) => <li>{t}</li>)}
-        </ul>
+  <PageHero
+    breadcrumbs={crumbs}
+    eyebrow={shortName}
+    title={titleLead}
+    highlight={titleHl}
+    intro={detail.heroIntro}
+    primary={{ label: `Konsultasikan ${shortName.replace('Website ', '')}`, href: whatsappUrl(waText), external: true }}
+    secondary={{ label: 'Lihat Portofolio', href: '#contoh' }}
+    points={detail.heroPoints}
+  >
+    <div slot="aside" class="smock" aria-hidden="true">
+      <div class="smock__win">
+        <div class="smock__bar"><i></i><i></i><i></i><span></span></div>
+        <div class="smock__body">
+          <div>
+            <small>{detail.mock.label}</small>
+            <strong>{detail.mock.headline}</strong>
+            <span class="smock__line"></span><span class="smock__line smock__line--short"></span>
+            <em></em>
+          </div>
+          <div class="smock__art"><Icon name={service.icon} size={34} /></div>
+        </div>
       </div>
+      <p class="smock__tag"><Icon name="globe" size={15} />{detail.mock.tag}</p>
+    </div>
+  </PageHero>
 
-      <aside class="card detail__aside" aria-labelledby="paket-title">
-        <h2 id="paket-title" class="detail__aside-title">Yang Anda dapatkan</h2>
-        <p class="detail__price">
-          <small>Mulai dari</small>
-          <strong>{service.priceFrom ? formatRupiah(service.priceFrom) : 'Konsultasikan'}</strong>
-          {service.renewal && <small>{service.renewal}</small>}
-        </p>
-        <ul class="check-list">
-          {service.features.map((f) => <li><Icon name="check" size={16} />{f}</li>)}
-        </ul>
-        <a class="btn btn--primary" href={whatsappUrl(waText)} target="_blank" rel="noopener">Konsultasi Gratis</a>
-      </aside>
+  <!-- KLIEN -->
+  <section class="section section--soft clients-sec" aria-labelledby="klien-title">
+    <div class="container">
+      <SectionHeading
+        id="klien-title"
+        eyebrow="Dipercaya klien"
+        title="Menjadi bagian dari perjalanan digital berbagai bisnis."
+        intro="Setiap kerja sama dimulai dari kebutuhan yang berbeda, dengan perhatian yang sama terhadap kualitas hasil dan komunikasi."
+      />
+      <ul class="clients">{clients.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- TENTANG LAYANAN -->
+  <SplitSection id="tentang-title" eyebrow="Tentang layanan" title={detail.about.title} ratio="1fr 1.1fr">
+    <p>{detail.about.text}</p>
+    {service.intro.map((p) => <p>{p}</p>)}
+    <dl class="apoints">
+      {detail.about.points.map((p) => <div><dt>{p.title}</dt><dd>{p.text}</dd></div>)}
+    </dl>
+  </SplitSection>
+
+  <!-- COCOK UNTUK -->
+  <section class="section section--soft" aria-labelledby="cocok-title">
+    <div class="container">
+      <SectionHeading
+        id="cocok-title"
+        eyebrow="Cocok untuk"
+        title={`${shortName} untuk kebutuhan yang berbeda.`}
+        intro="Struktur website disesuaikan dengan bidang usaha, informasi yang perlu ditampilkan, dan tujuan komunikasi Anda."
+        align="left"
+      />
+      <FeatureGrid items={detail.audiences} min={290} />
+    </div>
+  </section>
+
+  <!-- STRUKTUR -->
+  <section class="section" aria-labelledby="struktur-title">
+    <div class="container">
+      <SectionHeading
+        id="struktur-title"
+        eyebrow="Struktur website"
+        title={detail.structureTitle}
+        intro="Susunan akhir disesuaikan dengan paket dan kebutuhan Anda. Berikut gambaran strukturnya."
+        align="left"
+      />
+      <ol class="struct">
+        {detail.structure.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PAKET -->
+  <section class="section section--soft" aria-labelledby="paket-title">
+    <div class="container paket">
+      <div class="paket__text">
+        <SectionHeading
+          id="paket-title"
+          eyebrow={`Paket ${shortName.replace('Website ', '')}`}
+          title={service.priceFrom ? 'Harga jelas sejak awal, tanpa biaya tersembunyi.' : 'Harga disesuaikan dengan kebutuhan Anda.'}
+          intro={service.priceFrom
+            ? 'Paket sudah mencakup kebutuhan utama website. Kebutuhan di luar paket dapat dikonsultasikan terlebih dahulu bersama tim kami.'
+            : 'Fitur dan skala setiap proyek berbeda. Ceritakan kebutuhan Anda untuk mendapatkan penawaran yang sesuai.'}
+          align="left"
+        />
+        <a class="link-arrow" href="/harga/">Bandingkan semua paket <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="paket__card"><PricingCard service={service} /></div>
+    </div>
+  </section>
+
+  <!-- CONTOH PORTOFOLIO -->
+  <section class="section" id="contoh" aria-labelledby="contoh-title">
+    <div class="container">
+      <SectionHeading
+        id="contoh-title"
+        eyebrow="Portofolio"
+        title="Contoh website untuk kebutuhan perusahaan dan bisnis."
+        intro="Beberapa proyek yang telah menjadi bagian dari portofolio WebBisnismu."
+        align="left"
+      />
+      <div class="grid" style="--min: 240px">
+        {examples.map((p) => <PortfolioCard project={p} />)}
+      </div>
+      <a class="btn btn--ghost more" href="/portofolio/">Lihat Semua Portofolio <Icon name="arrow" size={16} /></a>
     </div>
   </section>
 
   <ProcessSection />
+  <AfterSalesSection variant="panel" />
 
-  <section class="section" aria-labelledby="faq-title">
-    <div class="container">
-      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title={`FAQ ${service.name}`} />
-      <FaqList faqs={service.faqs} />
-    </div>
-  </section>
+  <!-- FAQ -->
+  <SplitSection id="faq-title" eyebrow="Pertanyaan umum" title={`Hal yang sering ditanyakan tentang ${shortName.replace('Website ', '')}.`} intro="Informasi singkat sebelum menentukan paket atau memulai konsultasi." soft>
+    <FaqList faqs={faqs} />
+  </SplitSection>
 
-  <section class="section section--soft" aria-labelledby="lainnya-title">
+  <!-- LAYANAN LAIN -->
+  <section class="section" aria-labelledby="lainnya-title">
     <div class="container">
       <SectionHeading id="lainnya-title" eyebrow="Layanan lainnya" title="Layanan Jasa Website Lainnya" />
       <div class="grid" style="--min: 260px">
@@ -96,25 +198,59 @@ const waText = `Halo WebBisnismu, saya ingin konsultasi ${service.name.toLowerCa
     </div>
   </section>
 
-  <CtaBanner />
+  <CtaBanner
+    title={detail.ctaTitle}
+    text="Ceritakan kebutuhan Anda. Tim WebBisnismu akan membantu menentukan struktur dan paket yang sesuai."
+    primary={{ label: `Konsultasi ${shortName.replace('Website ', '')}`, href: whatsappUrl(waText), external: true }}
+    secondary={{ label: 'Lihat Harga', href: '/harga/' }}
+  />
 </BaseLayout>
 
 <style>
-  .detail { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .detail__main { display: grid; gap: 18px; }
-  .detail__main .h2 { font-size: 1.6rem; }
-  .detail__main .h2 + .muted { margin-top: -4px; }
-  .detail__main .h2:not(:first-child) { margin-top: 18px; }
-  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .tags li { padding: 8px 14px; border-radius: 999px; background: var(--c-primary-soft); color: var(--c-primary-dark); font-weight: 600; font-size: .9rem; }
-  .detail__aside { position: sticky; top: 96px; display: grid; gap: 18px; }
-  .detail__aside-title { font-size: 1.15rem; letter-spacing: 0; }
-  .detail__price { display: grid; gap: 2px; padding-bottom: 16px; border-bottom: 1px solid var(--c-line); }
-  .detail__price small { color: var(--c-muted); font-size: .82rem; }
-  .detail__price strong { font-size: 1.9rem; color: var(--c-primary); letter-spacing: -0.02em; }
-  .detail__aside .check-list { font-size: .93rem; color: var(--c-ink-2); }
-  @media (max-width: 860px) {
-    .detail { grid-template-columns: 1fr; }
-    .detail__aside { position: static; }
+  .smock { position: relative; padding: 24px 0 30px; }
+  .smock::before { content: ''; position: absolute; inset: 0 8% 18% 14%; border-radius: 26px; background: var(--c-primary-soft); transform: rotate(4deg); }
+  .smock__win { position: relative; border-radius: 20px; background: #fff; border: 1px solid #d6e7ee; box-shadow: var(--shadow); overflow: hidden; transform: rotate(-2deg); }
+  .smock__bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--c-line); background: #f5fafc; }
+  .smock__bar i { width: 9px; height: 9px; border-radius: 50%; background: #c3dbe6; }
+  .smock__bar span { margin-left: 10px; height: 14px; flex: 1; border-radius: 7px; background: #e3eef3; }
+  .smock__body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: center; padding: 26px; }
+  .smock__body > div:first-child { display: grid; gap: 10px; }
+  .smock small { font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c-primary); }
+  .smock strong { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; }
+  .smock__line { height: 7px; border-radius: 4px; background: #d3e6ee; }
+  .smock__line--short { width: 70%; }
+  .smock em { margin-top: 6px; width: 96px; height: 28px; border-radius: 8px; background: var(--c-primary); }
+  .smock__art { aspect-ratio: 1; border-radius: 18px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; }
+  .smock__tag { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 12px 24px -16px rgba(6, 44, 67, .4); font-size: .78rem; font-weight: 700; }
+  .smock__tag :global(svg) { color: var(--c-primary); }
+
+  .clients { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  @media (max-width: 480px) { .clients { grid-template-columns: 1fr 1fr; } .clients li { padding: 16px 10px; font-size: .85rem; } }
+  .clients li { padding: 22px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--c-line); text-align: center; font-weight: 700; color: var(--c-ink-2); font-size: .93rem; }
+
+  .apoints { margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--c-line); }
+  .apoints > div { padding: 18px 16px 0 0; }
+  .apoints dt { font-weight: 800; color: var(--c-ink); font-size: .92rem; }
+  .apoints dd { margin: 6px 0 0; font-size: .84rem; line-height: 1.55; }
+
+  .struct { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); border: 1px solid var(--c-line); border-radius: 18px; overflow: hidden; background: #fff; }
+  .struct li { padding: 20px 18px 26px; display: grid; gap: 14px; font-weight: 700; font-size: .95rem; border-right: 1px solid var(--c-line); position: relative; }
+  .struct li:last-child { border-right: 0; }
+  .struct span { font-size: .72rem; font-weight: 800; color: var(--c-primary); letter-spacing: .08em; }
+
+  .paket { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px 72px; align-items: center; }
+  .paket__text :global(.sh) { margin-bottom: 18px; }
+  .paket__card { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+  .more { margin-top: 28px; }
+
+  @media (max-width: 900px) {
+    .paket { grid-template-columns: 1fr; }
+    .paket__card { max-width: 420px; }
+  }
+  @media (max-width: 640px) {
+    .apoints { grid-template-columns: 1fr; }
+    .struct li { border-right: 0; border-bottom: 1px solid var(--c-line); }
+    .struct li:last-child { border-bottom: 0; }
   }
 </style>

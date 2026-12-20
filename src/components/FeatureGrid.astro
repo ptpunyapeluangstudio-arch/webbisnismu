@@ -1,0 +1,48 @@
+---
+/** Grid kartu berikon: ikon, judul, teks, dan link opsional. */
+import Icon from './Icon.astro';
+
+type IconName = Parameters<typeof Icon>[0]['name'];
+export interface Feature {
+  icon: IconName;
+  title: string;
+  text?: string;
+  /** Label kecil di atas judul, mis. "Kantor operasional". */
+  kicker?: string;
+  href?: string;
+  linkLabel?: string;
+}
+interface Props {
+  items: Feature[];
+  /** Lebar minimum kolom (px). */
+  min?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+const { items, min = 260, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<div class="fg" style={`--min: ${min}px`}>
+  {items.map((f) => (
+    <div class="fg__card">
+      <span class="fg__icon"><Icon name={f.icon} size={20} /></span>
+      {f.kicker && <p class="fg__kicker">{f.kicker}</p>}
+      <H class="fg__title">{f.title}</H>
+      {f.text && <p class="fg__text">{f.text}</p>}
+      {f.href && (
+        <a class="link-arrow fg__link" href={f.href}>
+          {f.linkLabel ?? 'Pelajari'}<span class="sr-only"> {f.title}</span> <Icon name="arrow" size={15} />
+        </a>
+      )}
+    </div>
+  ))}
+</div>
+
+<style>
+  .fg { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min)), 1fr)); }
+  .fg__card { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .fg__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; margin-bottom: 10px; }
+  .fg__kicker { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
+  .fg__title { font-size: 1.05rem; letter-spacing: -0.01em; }
+  .fg__text { font-size: .9rem; color: var(--c-muted); line-height: 1.6; flex: 1; }
+  .fg__link { margin-top: 4px; font-size: .88rem; }
+</style>

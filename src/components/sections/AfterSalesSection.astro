@@ -1,18 +1,61 @@
 ---
+/**
+ * Dukungan setelah website online.
+ * variant "grid": kartu berikon (Tentang Kami, beranda, harga).
+ * variant "panel": kotak gelap ringkas (halaman layanan).
+ */
 import SectionHeading from '../SectionHeading.astro';
+import FeatureGrid from '../FeatureGrid.astro';
+import Icon from '../Icon.astro';
 import { afterSales } from '@/data/content';
+
+interface Props {
+  variant?: 'grid' | 'panel';
+  soft?: boolean;
+}
+const { variant = 'grid', soft = true } = Astro.props;
+const items = afterSales.map((a) => ({ ...a }));
 ---
 
-<section class="section section--soft" aria-labelledby="aftersales-title">
-  <div class="container">
-    <SectionHeading id="aftersales-title" eyebrow="Setelah website online" title="Website Aktif, Dukungan Kami Tetap Hadir." />
-    <div class="grid" style="--min: 240px">
-      {afterSales.map((a) => (
-        <div class="card">
-          <h3 style="font-size: 1.05rem; letter-spacing: 0; margin-bottom: 8px">{a.title}</h3>
-          <p class="muted" style="font-size: .93rem">{a.text}</p>
-        </div>
-      ))}
+{variant === 'grid' ? (
+  <section class:list={['section', { 'section--soft': soft }]} aria-labelledby="aftersales-title">
+    <div class="container">
+      <SectionHeading
+        id="aftersales-title"
+        eyebrow="Setelah website online"
+        title="Hubungan Kerja Tidak Berhenti Saat Website Diluncurkan."
+        intro="Klien tetap punya jalur dukungan untuk pengelolaan dan kebutuhan teknis berikutnya."
+      />
+      <FeatureGrid items={items} min={290} />
     </div>
-  </div>
-</section>
+  </section>
+) : (
+  <section class="section" aria-labelledby="aftersales-title">
+    <div class="container">
+      <div class="asp">
+        <div class="asp__text">
+          <p class="asp__eyebrow">Setelah website online</p>
+          <h2 id="aftersales-title" class="asp__title">Dukungan tidak berhenti saat website online.</h2>
+          <p>WebBisnismu tetap mendampingi pengelolaan dan kebutuhan website setelah peluncuran.</p>
+        </div>
+        <ul class="asp__list">
+          {items.map((a) => <li><Icon name={a.icon} size={17} />{a.title}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .asp { border-radius: 26px; padding: clamp(28px, 5vw, 52px); background: linear-gradient(135deg, #062c43 0%, #0b3b57 100%); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 48px; align-items: center; }
+  .asp__text { display: grid; gap: 14px; }
+  .asp__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5fe3ec; }
+  .asp__eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+  .asp__title { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.08; letter-spacing: -0.03em; }
+  .asp__text p:last-child { color: #c3dbe6; font-size: .95rem; }
+  .asp__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .asp__list li { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); font-size: .9rem; font-weight: 600; }
+  .asp__list :global(svg) { color: #5fe3ec; flex: none; }
+  @media (max-width: 900px) { .asp { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .asp__list { grid-template-columns: 1fr; } }
+</style>

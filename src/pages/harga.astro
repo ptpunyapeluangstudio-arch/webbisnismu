@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import PageHero from '@/components/PageHero.astro';
+import SplitSection from '@/components/SplitSection.astro';
+import { whatsappUrl } from '@/data/site';
 import FaqList from '@/components/FaqList.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
@@ -38,18 +39,20 @@ const faqs = [
   description="Harga jasa buat website: landing page mulai Rp500 ribu, company profile Rp1 juta, website custom Rp2,5 juta, aplikasi web Rp5 juta. Termasuk domain & hosting."
   schema={[breadcrumbSchema(crumbs), faqSchema(faqs)]}
 >
-  <PageHeader
-    title="Harga Jasa Pembuatan Website"
-    intro="Harga transparan untuk setiap kebutuhan, dari landing page hingga aplikasi web custom. Semua paket website sudah termasuk domain dan hosting."
+  <PageHero
     breadcrumbs={crumbs}
+    eyebrow="Harga layanan"
+    title="Harga Jasa Pembuatan Website"
+    highlight="yang Transparan."
+    intro="Harga jelas untuk setiap kebutuhan, dari landing page hingga aplikasi web custom. Semua paket website sudah termasuk domain dan hosting tahun pertama."
+    primary={{ label: 'Lihat Paket', href: '#harga' }}
+    secondary={{ label: 'Konsultasi Gratis', href: whatsappUrl(), external: true }}
+    points={['Mulai Rp500rb', 'Preview di awal', 'DP 50%, lunas sebelum launching']}
   />
   <PricingSection tone="plain" />
   <AfterSalesSection />
-  <section class="section" aria-labelledby="faq-title">
-    <div class="container">
-      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Harga Jasa Bikin Website" />
-      <FaqList faqs={faqs} />
-    </div>
-  </section>
+  <SplitSection id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Harga Jasa Bikin Website" intro="Informasi singkat seputar biaya, pembayaran, dan perpanjangan.">
+    <FaqList faqs={faqs} />
+  </SplitSection>
   <CtaBanner />
 </BaseLayout>

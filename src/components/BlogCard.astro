@@ -1,0 +1,49 @@
+---
+/** Kartu artikel: ilustrasi kategori, meta, judul, ringkasan. */
+import Icon from './Icon.astro';
+import { readingMinutes, categoryIcon, type Post } from '@/lib/blog';
+
+interface Props {
+  post: Post;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, headingLevel: H = 'h3' } = Astro.props;
+const href = `/blog/${post.id}/`;
+---
+
+<article class="bc-card">
+  <div class="bc-card__thumb" aria-hidden="true">
+    <div class="bc-card__win">
+      <i></i><i></i><i></i>
+      <small>{post.data.category}</small>
+      <span class="bc-card__l"></span><span class="bc-card__l bc-card__l--s"></span>
+    </div>
+    <span class="bc-card__icon"><Icon name={categoryIcon(post.data.category) as 'book'} size={26} /></span>
+  </div>
+  <div class="bc-card__body">
+    <p class="bc-card__meta">{post.data.category} · {readingMinutes(post)} menit baca</p>
+    <H class="bc-card__title"><a href={href}>{post.data.title}</a></H>
+    <p class="bc-card__desc">{post.data.description}</p>
+    <a class="link-arrow bc-card__more" href={href} tabindex="-1" aria-hidden="true">Baca artikel <Icon name="arrow" size={15} /></a>
+  </div>
+</article>
+
+<style>
+  .bc-card { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .bc-card:hover { border-color: #b3dbe8; }
+  .bc-card__thumb { position: relative; height: 150px; background: linear-gradient(135deg, #e3f4f9, #f1f8fb); overflow: hidden; }
+  .bc-card__win { position: absolute; left: 18px; top: 22px; width: 62%; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 14px 28px -20px rgba(6, 44, 67, .5); transform: rotate(-3deg); display: grid; gap: 7px; }
+  .bc-card__win i { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: #c3dbe6; }
+  .bc-card__win small { font-size: .58rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
+  .bc-card__l { height: 6px; border-radius: 3px; background: #d3e6ee; }
+  .bc-card__l--s { width: 60%; background: var(--c-primary); opacity: .7; }
+  .bc-card__icon { position: absolute; right: 20px; bottom: 22px; width: 64px; height: 64px; border-radius: 16px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; transform: rotate(4deg); }
+  .bc-card__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .bc-card__meta { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c-primary); }
+  .bc-card__title { font-size: 1.08rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .bc-card__title a { color: var(--c-ink); }
+  .bc-card__title a::after { content: ''; position: absolute; inset: 0; }
+  .bc-card__title a:hover { color: var(--c-primary); }
+  .bc-card__desc { font-size: .88rem; color: var(--c-muted); line-height: 1.6; flex: 1; }
+  .bc-card__more { font-size: .86rem; min-height: 36px; }
+</style>

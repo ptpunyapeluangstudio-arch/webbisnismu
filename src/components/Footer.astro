@@ -57,6 +57,10 @@ const year = new Date().getFullYear();
 
     <div class="footer__bottom">
       <span>© {year} {site.legalName}. Seluruh hak cipta dilindungi.</span>
+      <nav aria-label="Legal" class="footer__legal-links">
+        <a href="/kebijakan-privasi/">Kebijakan Privasi</a>
+        <a href="/syarat-ketentuan/">Syarat &amp; Ketentuan</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -76,7 +80,9 @@ const year = new Date().getFullYear();
   .footer__areas ul { display: flex; flex-wrap: wrap; gap: 8px 10px; }
   .footer__areas li > * { display: inline-block; font-size: .8rem; padding: 6px 12px; border-radius: 999px; background: var(--c-bg-soft); color: var(--c-muted); }
   .footer__areas a { color: var(--c-primary); font-weight: 600; }
-  .footer__bottom { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--c-line); color: var(--c-muted); font-size: .8rem; }
+  .footer__bottom { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--c-line); color: var(--c-muted); font-size: .8rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  .footer__legal-links { display: flex; gap: 18px; }
+  .footer__legal-links a { color: var(--c-primary); font-weight: 600; min-height: 24px; display: inline-flex; align-items: center; }
 
   @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
