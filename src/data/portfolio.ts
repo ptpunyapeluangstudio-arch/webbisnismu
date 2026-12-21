@@ -7,6 +7,8 @@
  * menampilkan placeholder rapi.
  *
  * `featured: true` = tampil di beranda (idealnya 8 proyek).
+ * `portfolioOnly: true` = hanya tampil di halaman Portofolio (tidak dipakai di
+ *   beranda, detail layanan, maupun halaman kota).
  */
 import type { ImageMetadata } from 'astro';
 import adindraOffice from '@/assets/portfolio/adindra-office.png';
@@ -21,6 +23,10 @@ import ssmja from '@/assets/portfolio/ssmja.png';
 import sulbarSatuProperty from '@/assets/portfolio/sulbar-satu-property.png';
 import tirtaJaya from '@/assets/portfolio/tirta-jaya-jogja.png';
 import yaci from '@/assets/portfolio/yaci-foundation.png';
+import biogasNusantara from '@/assets/portfolio/biogas-nusantara.png';
+import baliPrivateTour from '@/assets/portfolio/bali-private-tour.png';
+import makotoAsuransi from '@/assets/portfolio/makoto-mitra-asuransi.png';
+import samuderaSteel from '@/assets/portfolio/samudera-steel.png';
 
 export interface Project {
   name: string;
@@ -29,6 +35,7 @@ export interface Project {
   url?: string;
   image?: ImageMetadata;
   featured?: boolean;
+  portfolioOnly?: boolean;
 }
 
 export const projects: Project[] = [
@@ -44,6 +51,13 @@ export const projects: Project[] = [
   { name: 'YACI Foundation', category: 'Company Profile', industry: 'Yayasan', url: 'https://adindracintaindonesiafoundation.or.id/id/', image: yaci },
   { name: 'Sinar World Trip', category: 'Tour & Travel', industry: 'Travel', url: 'https://sinarworldtrip.com/', image: sinarWorldTrip },
   { name: 'Sulbar Satu Property', category: 'Website Properti', industry: 'Properti', url: 'https://jualrumahsulbar.com/', image: sulbarSatuProperty },
+  { name: 'Biogas Nusantara', category: 'Company Profile', industry: 'Energi Terbarukan', url: 'https://biogasnusantara.com/', image: biogasNusantara, portfolioOnly: true },
+  { name: 'Bali Private Tour & Transport', category: 'Tour & Travel', industry: 'Travel', url: 'https://baliprivatetourandtransport.com/', image: baliPrivateTour, portfolioOnly: true },
+  { name: 'Makoto Mitra Asuransi', category: 'Company Profile', industry: 'Asuransi', url: 'https://makoto-asuransi.co.id/', image: makotoAsuransi, portfolioOnly: true },
+  { name: 'Samudera Steel', category: 'Company Profile', industry: 'Pengecoran Logam', url: 'https://samuderasteel.id/', image: samuderaSteel, portfolioOnly: true },
 ];
+
+/** Proyek yang boleh dipakai di luar halaman Portofolio (detail layanan, halaman kota). */
+export const sharedProjects = projects.filter((p) => !p.portfolioOnly);
 
 export const featuredProjects = projects.filter((p) => p.featured);
