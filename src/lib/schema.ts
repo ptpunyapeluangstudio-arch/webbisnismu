@@ -116,7 +116,10 @@ export const articleSchema = (a: {
   description: a.description,
   url: abs(a.path),
   datePublished: a.published.toISOString(),
-  dateModified: (a.updated ?? a.published).toISOString(),
+  // Tanggal diperbarui tidak boleh lebih awal dari tanggal terbit
+  dateModified: (a.updated && a.updated > a.published ? a.updated : a.published).toISOString(),
+  image: abs(site.ogImage),
+  mainEntityOfPage: abs(a.path),
   inLanguage: 'id-ID',
   author: { '@id': abs('/#organization') },
   publisher: { '@id': abs('/#organization') },

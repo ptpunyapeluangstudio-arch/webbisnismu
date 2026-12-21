@@ -35,7 +35,7 @@ Beberapa faktor yang biasanya menentukan harga antara lain:
 - Optimasi SEO
 - Jumlah produk
 - Sistem pembayaran
-- Tingkat customisasi
+- Tingkat kustomisasi
 - Maintenance dan support
 
 Karena itu, ketika membandingkan harga **jasa website murah**, jangan hanya melihat nominalnya. Perhatikan juga apa saja yang termasuk dalam paket tersebut.
@@ -158,7 +158,7 @@ Karena fitur dan alurnya dibuat berdasarkan kebutuhan project, harga website cus
 
 Anda dapat melihat layanan **[Jasa Website Custom WebBisnismu](/)** untuk kebutuhan website dengan fitur khusus.
 
-## Faktor yang Mempengaruhi Harga Website
+## Faktor yang Memengaruhi Harga Website
 
 Mengapa dua jasa pembuatan website dapat memberikan harga yang berbeda?
 

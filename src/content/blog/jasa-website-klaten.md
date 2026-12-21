@@ -169,7 +169,7 @@ Website tour \& travel dapat digunakan untuk menampilkan:
 - Fasilitas
 - Informasi pemesanan
 
-WebBisnismu juga menyediakan **[Jasa Website Tour \& Travel](https://chatgpt.com/jasa-website-tour-travel/)** untuk bisnis perjalanan dan pariwisata.
+WebBisnismu juga menyediakan **[Jasa Website Tour \& Travel](/layanan/jasa-website-tour-travel/)** untuk bisnis perjalanan dan pariwisata.
 
 ### Jasa Website Portal Berita
 

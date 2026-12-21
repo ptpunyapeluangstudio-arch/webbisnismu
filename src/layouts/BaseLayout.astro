@@ -43,7 +43,7 @@ const jsonLd = [organizationSchema(), ...schema];
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {(noindex || isPreview) && <meta name="robots" content={isPreview ? 'noindex, nofollow' : 'noindex, follow'} />}
     <meta name="theme-color" content="#02649c" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

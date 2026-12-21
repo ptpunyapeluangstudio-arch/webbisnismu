@@ -273,7 +273,7 @@ Beberapa faktor yang memengaruhi biaya antara lain:
 - Hosting
 - Jumlah produk
 - Integrasi
-- Tingkat customisasi
+- Tingkat kustomisasi
 - Maintenance
 
 Karena itu, sebaiknya tentukan tujuan website terlebih dahulu sebelum menentukan anggaran.
