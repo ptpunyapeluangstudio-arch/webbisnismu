@@ -1,5 +1,5 @@
 ---
-/** Alur kerja: section gelap bercahaya dengan timeline 5 langkah (vertikal di HP). */
+/** Alur kerja: section terang dengan timeline 5 langkah berupa kartu (vertikal di HP). */
 import SectionHeading from '../SectionHeading.astro';
 import { steps } from '@/data/content';
 
@@ -10,9 +10,8 @@ const { title = 'Lima Langkah dari Konsultasi hingga Website Online.' } = Astro.
 ---
 
 <section class="process" aria-labelledby="proses-title">
-  <div class="process__glow" aria-hidden="true"></div>
   <div class="container">
-    <SectionHeading id="proses-title" eyebrow="Cara kerja kami" title={title} light />
+    <SectionHeading id="proses-title" eyebrow="Cara kerja kami" title={title} />
     <ol class="timeline">
       {steps.map((s, i) => (
         <li data-reveal style={`--d:${i * 0.1}s`}>
@@ -26,23 +25,23 @@ const { title = 'Lima Langkah dari Konsultasi hingga Website Online.' } = Astro.
 </section>
 
 <style>
-  .process { position: relative; overflow: hidden; padding-block: var(--section-y); background: #041e2e; color: #fff; }
-  .process__glow { position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(600px 300px at 15% 0%, rgba(1, 187, 209, .22), transparent 70%), radial-gradient(700px 360px at 90% 100%, rgba(2, 100, 156, .45), transparent 70%); }
-  .process .container { position: relative; }
-  .timeline { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-  .timeline::before { content: ''; position: absolute; left: 32px; right: 32px; top: 31px; height: 2px; background: linear-gradient(90deg, #01bbd1, #0287b3, rgba(1, 187, 209, .2)); }
-  .timeline li { position: relative; display: grid; gap: 10px; align-content: start; }
-  .timeline__dot { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; color: #fff;
-    background: radial-gradient(circle at 30% 30%, #0aa6c6, #02649c 70%); border: 4px solid #041e2e; box-shadow: 0 0 0 1px rgba(95, 227, 236, .5), 0 0 30px rgba(1, 187, 209, .55); margin-bottom: 8px; }
-  .timeline h3 { font-size: 1.08rem; color: #fff; letter-spacing: 0; }
-  .timeline p { font-size: .9rem; color: #a9c6d6; }
+  .process { padding-block: var(--section-y); background: linear-gradient(180deg, #f5fafc 0%, #fff 100%); }
+  .timeline { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+  .timeline::before { content: ''; position: absolute; left: 10%; right: 10%; top: 44px; border-top: 2px dashed #cfe3ec; }
+  .timeline li { position: relative; display: grid; gap: 8px; align-content: start; padding: 24px 22px 26px; border-radius: 20px; background: #fff; border: 1px solid #e2eef3; box-shadow: 0 18px 40px -32px rgba(6, 44, 67, .35); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .timeline li:hover { transform: translateY(-4px); border-color: #c4e2ec; box-shadow: 0 24px 44px -30px rgba(2, 100, 156, .4); }
+  .timeline__dot { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: .9rem; color: var(--c-primary);
+    background: #eef7fb; border: 1px solid #d3e9f1; margin-bottom: 8px; }
+  .timeline li:first-child .timeline__dot { background: var(--grad-brand); color: #fff; border-color: transparent; }
+  .timeline h3 { font-size: 1.05rem; letter-spacing: 0; }
+  .timeline p { font-size: .9rem; color: var(--c-muted); margin: 0; }
+  @media (max-width: 1100px) and (min-width: 901px) { .timeline li { padding: 22px 16px; } }
   @media (max-width: 900px) {
-    .timeline { grid-template-columns: 1fr; gap: 24px; }
-    .timeline::before { left: 31px; right: auto; top: 32px; bottom: 32px; width: 2px; height: auto; background: linear-gradient(180deg, #01bbd1, rgba(1, 187, 209, .2)); }
-    .timeline li { grid-template-columns: 64px 1fr; column-gap: 18px; }
+    .timeline { grid-template-columns: 1fr; gap: 14px; }
+    .timeline::before { left: 41px; right: auto; top: 30px; bottom: 30px; border-top: 0; border-left: 2px dashed #cfe3ec; }
+    .timeline li { grid-template-columns: 40px 1fr; column-gap: 16px; padding: 20px; }
     .timeline__dot { grid-row: span 2; margin: 0; }
     .timeline h3 { align-self: end; }
   }
-
+  @media (prefers-reduced-motion: reduce) { .timeline li { transition: none; } .timeline li:hover { transform: none; } }
 </style>
