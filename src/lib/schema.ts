@@ -35,7 +35,7 @@ export const organizationSchema = () => ({
     { '@type': 'AdministrativeArea', name: 'Kabupaten Sragen' },
     { '@type': 'Country', name: 'Indonesia' },
   ],
-  ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+  sameAs: [...site.socials.map((x) => x.url), ...site.sameAs],
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`,
 });
 

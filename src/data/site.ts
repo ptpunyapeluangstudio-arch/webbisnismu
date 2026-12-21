@@ -26,7 +26,13 @@ export const site = {
   },
   // Isi koordinat kantor (dari Google Maps) untuk memperkuat SEO lokal.
   geo: null as null | { lat: number; lng: number },
-  // Isi tautan profil Google Business, Instagram, dll. bila sudah ada.
+  // Akun media sosial resmi: tampil di footer & dipakai schema SEO (sameAs).
+  socials: [
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/webbisnismu/' },
+    { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/profile.php?id=61581539973693' },
+    { name: 'Threads', icon: 'threads', url: 'https://www.threads.com/@webbisnismu' },
+  ],
+  // Tautan profil lain (mis. Google Business Profile) bila sudah ada.
   sameAs: [] as string[],
   ogImage: '/og-default.png',
   /**
