@@ -19,31 +19,12 @@ const rating = googleReviews.rating;
 {reviews.length > 0 && (
   <section class:list={['section', { 'section--soft': soft }]} id="testimoni" aria-labelledby="testimoni-title">
     <div class="container">
-      <div class="thead">
-        <SectionHeading
-          id="testimoni-title"
-          eyebrow="Testimoni klien"
-          title="Apa Kata Klien tentang WebBisnismu."
-          intro="Ulasan asli dari klien kami di Google Maps."
-          align="left"
-        />
-        <div class="tsum">
-          {rating !== null && (
-            <p class="tsum__score">
-              <strong>{rating.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
-              <span class="stars" aria-label={`Rating ${rating} dari 5`}>
-                {stars(Math.round(rating)).map((on) => <Icon name="star" size={18} class={on ? 'on' : 'off'} />)}
-              </span>
-            </p>
-          )}
-          <p class="tsum__text">
-            {googleReviews.count ? `${googleReviews.count} ulasan di Google` : 'Ulasan di Google Maps'}
-          </p>
-          <a class="btn btn--ghost tsum__btn" href={googleReviews.url} target="_blank" rel="noopener">
-            Lihat semua ulasan <Icon name="arrow-up-right" size={16} />
-          </a>
-        </div>
-      </div>
+      <SectionHeading
+        id="testimoni-title"
+        eyebrow="Testimoni klien"
+        title="Apa Kata Klien tentang WebBisnismu."
+        intro="Ulasan asli dari klien kami di Google Maps."
+      />
 
       <ul class="treviews">
         {reviews.map((r) => (
@@ -61,20 +42,29 @@ const rating = googleReviews.rating;
             </div>
           </li>
         ))}
+        <li class="trev trev--cta">
+          {rating !== null ? (
+            <p class="tcta__score">
+              <strong>{rating.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
+              <span class="stars" aria-label={`Rating ${rating} dari 5`}>
+                {stars(Math.round(rating)).map((on) => <Icon name="star" size={18} class={on ? 'on' : 'off'} />)}
+              </span>
+            </p>
+          ) : (
+            <span class="tcta__icon"><Icon name="star" size={22} /></span>
+          )}
+          <h3>{googleReviews.count ? `${googleReviews.count} ulasan di Google Maps` : 'Ulasan lainnya di Google Maps'}</h3>
+          <p>Baca pengalaman klien lain bekerja sama dengan WebBisnismu, atau tulis ulasan Anda.</p>
+          <a class="btn btn--white" href={googleReviews.url} target="_blank" rel="noopener">
+            Lihat semua ulasan <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
       </ul>
     </div>
   </section>
 )}
 
 <style>
-  .thead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: 36px; }
-  .thead :global(.sh) { margin-bottom: 0; flex: 1 1 420px; }
-  .tsum { display: grid; gap: 6px; justify-items: start; padding: 20px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--c-line); }
-  .tsum__score { margin: 0; display: flex; align-items: center; gap: 10px; }
-  .tsum__score strong { font-size: 2rem; line-height: 1; letter-spacing: -0.02em; color: var(--c-ink); }
-  .tsum__text { margin: 0; font-size: .88rem; color: var(--c-muted); }
-  .tsum__btn { margin-top: 8px; min-height: 40px; font-size: .88rem; }
-
   .stars { display: inline-flex; gap: 2px; }
   .stars :global(.on) { color: #f5a623; fill: #f5a623; }
   .stars :global(.off) { color: #c3dbe6; }
@@ -89,4 +79,11 @@ const rating = googleReviews.rating;
   .trev__avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--grad-brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
   .trev__by strong { display: block; font-size: .95rem; }
   .trev__by small { font-size: .78rem; color: var(--c-muted); }
+
+  .trev--cta { justify-content: center; align-items: flex-start; padding: 28px; border-radius: var(--radius); background: var(--grad-dark); color: #fff; }
+  .trev--cta h3 { color: #fff; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .trev--cta p { margin: 0; color: #c3dbe6; font-size: .92rem; }
+  .tcta__icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, .12); color: #5fe3ec; display: grid; place-items: center; }
+  .tcta__score { display: flex; align-items: center; gap: 10px; }
+  .tcta__score strong { font-size: 2rem; line-height: 1; color: #fff; }
 </style>

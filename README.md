@@ -147,7 +147,7 @@ Setelah ini, setiap push ke cabang `main` otomatis di-deploy ulang.
 - [ ] Masa garansi maintenance (`src/data/content.ts`)
 - [ ] Koordinat kantor dan tautan Google Business Profile / media sosial (`src/data/site.ts`: `geo`, `sameAs`)
 - [ ] Harga Toko Online, Tour & Travel, Portal Berita (saat ini "Konsultasikan")
-- [ ] Testimoni klien: salin ulasan Google Maps ke `src/data/testimonials.ts` (bagian testimoni di beranda otomatis tampil setelah diisi)
+- [ ] Testimoni: tambah ulasan Google Maps baru di `src/data/testimonials.ts`; isi juga `rating` dan `count` bila ingin ditampilkan
 - [ ] Tinjau draf Kebijakan Privasi dan Syarat & Ketentuan (`src/data/legal.ts`), sebaiknya bersama penasihat hukum
 - [ ] Nomor legalitas (NIB / AHU / NPWP) bila ingin ditampilkan di Tentang Kami
 - [ ] Tinjau gambaran usaha tiap kota di `src/data/areas.ts` (sektor dan contoh usaha ditulis umum)
