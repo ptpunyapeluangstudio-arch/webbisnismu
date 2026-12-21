@@ -1,7 +1,7 @@
 ---
-/** Kartu layanan gaya v2: ikon gradasi, nomor besar transparan, baris harga. */
+/** Kartu layanan gaya v2: ikon gradasi, nomor besar transparan, tautan detail (tanpa harga). */
 import Icon from './Icon.astro';
-import { formatRupiah, type Service } from '@/data/services';
+import type { Service } from '@/data/services';
 
 interface Props {
   service: Service;
@@ -17,8 +17,8 @@ const { service, headingLevel: H = 'h3', index } = Astro.props;
   <span class="svc__icon"><Icon name={service.icon} size={22} /></span>
   <H class="svc__title"><a href={`/layanan/${service.slug}/`}>{service.name.replace('Jasa ', '')}</a></H>
   <p class="svc__text">{service.summary}</p>
-  <p class="svc__price">
-    {service.priceFrom ? <>Mulai <strong>{formatRupiah(service.priceFrom)}</strong></> : 'Harga sesuai kebutuhan'}
+  <p class="svc__price" aria-hidden="true">
+    Lihat detail layanan
     <Icon name="arrow" size={16} />
   </p>
 </article>
@@ -32,8 +32,7 @@ const { service, headingLevel: H = 'h3', index } = Astro.props;
   .svc__title a { color: var(--c-ink); }
   .svc__title a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .svc__text { color: var(--c-muted); font-size: .93rem; flex: 1; }
-  .svc__price { display: flex; align-items: center; gap: 6px; padding-top: 14px; border-top: 1px dashed var(--c-line); color: var(--c-ink-2); font-size: .93rem; }
-  .svc__price strong { color: var(--c-primary); }
+  .svc__price { display: flex; align-items: center; gap: 6px; padding-top: 14px; border-top: 1px dashed var(--c-line); color: var(--c-primary); font-size: .9rem; font-weight: 700; }
   .svc__price :global(svg) { margin-left: auto; color: var(--c-primary); transition: transform .2s; }
   .svc:hover .svc__price :global(svg) { transform: translateX(4px); }
 </style>

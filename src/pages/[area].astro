@@ -15,7 +15,7 @@ import ClientLogos from '@/components/ClientLogos.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
 import { publishedAreas, getArea, type Area } from '@/data/areas';
-import { services, formatRupiah } from '@/data/services';
+import { services } from '@/data/services';
 import { projects, featuredProjects } from '@/data/portfolio';
 import { whatsappUrl } from '@/data/site';
 import { getPosts } from '@/lib/blog';
@@ -160,7 +160,6 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
             <span class="fsvc__icon"><Icon name={f.service.icon} size={22} /></span>
             <h3>{f.service.name} {city}</h3>
             <p class="muted">{f.text}</p>
-            <p class="fsvc__price">{f.service.priceFrom ? <>Mulai <strong>{formatRupiah(f.service.priceFrom)}</strong></> : <strong>Konsultasikan harga</strong>}</p>
             <a class="link-arrow" href={`/layanan/${f.service.slug}/`}>
               Lihat detail<span class="sr-only"> {f.service.name}</span> <Icon name="arrow" size={16} />
             </a>
@@ -289,8 +288,6 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
   .fsvc h3 { font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 4px; }
   .fsvc .muted { font-size: .94rem; flex: 1; }
   .fsvc__icon { width: 46px; height: 46px; border-radius: 12px; background: var(--grad-brand); color: #fff; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); display: grid; place-items: center; }
-  .fsvc__price { margin: 0; font-size: .9rem; color: var(--c-muted); }
-  .fsvc__price strong { color: var(--c-ink); font-size: 1.05rem; }
   .fsvc--main { border-color: #9fd3e3; box-shadow: 0 0 0 1px #9fd3e3; }
   .others { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   .others p { margin: 0; font-weight: 700; color: var(--c-ink-2); font-size: .92rem; }

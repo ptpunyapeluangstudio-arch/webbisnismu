@@ -2,7 +2,7 @@
  * Pembuat structured data (JSON-LD) untuk Google.
  * Semua data diambil dari src/data, jadi cukup ubah data di sana.
  */
-import { site, fullAddress } from '@/data/site';
+import { site } from '@/data/site';
 
 const abs = (path: string) => new URL(path, site.url).href;
 
@@ -36,7 +36,7 @@ export const organizationSchema = () => ({
     { '@type': 'Country', name: 'Indonesia' },
   ],
   sameAs: [...site.socials.map((x) => x.url), ...site.sameAs],
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`,
+  hasMap: site.mapsUrl,
 });
 
 export const websiteSchema = () => ({

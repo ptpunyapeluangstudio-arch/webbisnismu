@@ -12,8 +12,10 @@ const crumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Kontak', href: '/kontak/' },
 ];
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;
-const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress())}&z=15&output=embed`;
+const mapsUrl = site.mapsUrl;
+const mapsEmbed = site.geo
+  ? `https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=16&output=embed`
+  : `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress())}&z=15&output=embed`;
 const briefSteps = [
   { title: 'Isi kebutuhan', text: 'Masukkan informasi dasar bisnis dan jenis website yang dibutuhkan.' },
   { title: 'Pesan disusun otomatis', text: 'Data dari form dirapikan menjadi pesan konsultasi.' },
@@ -127,9 +129,8 @@ const briefSteps = [
         <a class="btn btn--ghost" href={mapsUrl} target="_blank" rel="noopener">Buka di Google Maps <Icon name="arrow-up-right" size={16} /></a>
       </div>
       <div class="lcard">
-        <div class="lmap" id="map" data-src={mapsEmbed}>
-          <button class="btn btn--primary" type="button" id="map-load"><Icon name="pin" size={18} />Tampilkan peta</button>
-          <p>Peta dimuat dari Google Maps setelah tombol ditekan.</p>
+        <div class="lmap">
+          <iframe src={mapsEmbed} title="Peta lokasi kantor WebBisnismu di Sragen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div class="linfo">
           <span class="ccard__icon lic"><Icon name="pin" size={20} /></span>
@@ -194,18 +195,6 @@ const briefSteps = [
     const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener');
   });
-
-  // Peta dimuat hanya saat diminta (menjaga halaman tetap cepat).
-  document.getElementById('map-load')?.addEventListener('click', () => {
-    const box = document.getElementById('map');
-    if (!box) return;
-    const iframe = document.createElement('iframe');
-    iframe.src = box.dataset.src ?? '';
-    iframe.title = 'Peta lokasi kantor WebBisnismu di Sragen';
-    iframe.loading = 'lazy';
-    iframe.referrerPolicy = 'no-referrer-when-downgrade';
-    box.replaceChildren(iframe);
-  });
 </script>
 
 <style>
@@ -249,10 +238,8 @@ const briefSteps = [
   .lhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
   .lhead :global(.sh) { margin-bottom: 0; max-width: 640px; }
   .lcard { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); border-radius: 24px; overflow: hidden; border: 1px solid var(--c-line); background: #fff; box-shadow: 0 24px 50px -36px rgba(6, 44, 67, .4); }
-  .lmap { min-height: 380px; background: linear-gradient(135deg, #d6eef5, #e3f4f9 60%, #f1f8fb); display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
-  .lmap p { font-size: .82rem; color: var(--c-muted); }
-  .lmap :global(iframe) { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
-  .lmap:has(iframe) { display: block; padding: 0; }
+  .lmap { min-height: 380px; background: linear-gradient(135deg, #d6eef5, #e3f4f9 60%, #f1f8fb); }
+  .lmap iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
   .linfo { padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
   .lic { background: var(--grad-brand); color: #fff; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); }
   .linfo__kicker { margin-top: 8px; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
