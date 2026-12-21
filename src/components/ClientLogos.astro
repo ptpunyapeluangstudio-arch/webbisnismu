@@ -1,0 +1,57 @@
+---
+/**
+ * Deretan logo klien.
+ * variant "wall": kartu logo (beranda, halaman layanan).
+ * variant "strip": logo kecil satu baris (halaman kota).
+ * Tinggi tiap logo dihitung dari rasio lebar/tingginya supaya
+ * logo lebar dan logo kotak terlihat seimbang.
+ */
+import { Image } from 'astro:assets';
+import { clients } from '@/data/clients';
+
+interface Props {
+  variant?: 'wall' | 'strip';
+  limit?: number;
+}
+const { variant = 'wall', limit } = Astro.props;
+const list = limit ? clients.slice(0, limit) : clients;
+const base = variant === 'wall' ? 46 : 30;
+const maxW = variant === 'wall' ? 132 : 110;
+const sizeOf = (w: number, h: number) => {
+  const ratio = w / h;
+  let height = base / Math.sqrt(ratio / 2.5);
+  height = Math.min(height, base * 1.3, maxW / ratio);
+  return Math.round(height);
+};
+---
+
+<ul class:list={['logos', `logos--${variant}`]}>
+  {list.map((c) => {
+    const h = sizeOf(c.logo.width, c.logo.height);
+    return (
+      <li class:list={{ dark: c.dark }}>
+        <Image src={c.logo} alt={c.name} height={h} densities={[1, 2]} format="webp" quality={90} />
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+  .logos img { display: block; max-width: 100%; height: auto; }
+
+  .logos--wall { gap: 14px; }
+  .logos--wall li {
+    flex: 0 0 calc((100% - 5 * 14px) / 6);
+    min-height: 96px; padding: 16px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--c-line);
+    display: grid; place-items: center;
+  }
+  .logos--wall li.dark { background: #020b2c; border-color: #020b2c; }
+  @media (max-width: 1000px) { .logos--wall li { flex-basis: calc((100% - 3 * 14px) / 4); } }
+  @media (max-width: 700px) { .logos--wall li { flex-basis: calc((100% - 2 * 14px) / 3); } }
+  @media (max-width: 480px) { .logos--wall { gap: 10px; } .logos--wall li { flex-basis: calc((100% - 10px) / 2); min-height: 84px; } }
+
+  .logos--strip { justify-content: flex-start; align-items: center; gap: 14px 30px; }
+  .logos--strip li { display: grid; place-items: center; }
+  .logos--strip li.dark { padding: 4px 8px; border-radius: 8px; background: #020b2c; }
+</style>
