@@ -2,8 +2,8 @@
 /**
  * Logo klien.
  * variant "marquee": dua baris logo bergerak pelan (atas ke kiri, bawah ke kanan).
- *   Berhenti saat disentuh/diarahkan kursor, bisa dijeda dengan tombol,
- *   dan diam (tersusun rapi) bila pengunjung memilih "kurangi animasi".
+ *   Berhenti saat disentuh/diarahkan kursor dan bisa dijeda dengan tombol.
+ *   Untuk pengunjung yang memilih "kurangi animasi", geraknya dibuat lebih pelan.
  * variant "strip": logo kecil satu baris tanpa animasi (halaman kota).
  * Tinggi tiap logo dihitung dari rasio lebar/tingginya supaya
  * logo lebar dan logo kotak terlihat seimbang.
@@ -118,12 +118,9 @@ const rows = [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 ==
     .mq__set li { height: 80px; padding: 12px; }
   }
 
-  /* Pengunjung yang memilih "kurangi animasi": logo diam dan tersusun rapi */
+  /* Pengunjung yang memilih "kurangi animasi": tetap dua baris, gerak lebih pelan.
+     Tombol jeda selalu tersedia untuk menghentikannya. */
   @media (prefers-reduced-motion: reduce) {
-    .mq__row { -webkit-mask-image: none; mask-image: none; overflow: visible; }
-    .mq__track { animation: none; width: auto; }
-    .mq__set { flex-wrap: wrap; justify-content: center; gap: var(--gap); }
-    .mq__set li { margin-right: 0; }
-    .mq__set[aria-hidden='true'], .mq__toggle { display: none; }
+    .mq__track { animation-duration: calc(var(--dur, 45s) * 1.8); }
   }
 </style>
