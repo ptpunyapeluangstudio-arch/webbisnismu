@@ -1,56 +1,129 @@
 ---
 /**
- * Deretan logo klien.
- * variant "wall": kartu logo (beranda, halaman layanan).
- * variant "strip": logo kecil satu baris (halaman kota).
+ * Logo klien.
+ * variant "marquee": dua baris logo bergerak pelan (atas ke kiri, bawah ke kanan).
+ *   Berhenti saat disentuh/diarahkan kursor, bisa dijeda dengan tombol,
+ *   dan diam (tersusun rapi) bila pengunjung memilih "kurangi animasi".
+ * variant "strip": logo kecil satu baris tanpa animasi (halaman kota).
  * Tinggi tiap logo dihitung dari rasio lebar/tingginya supaya
  * logo lebar dan logo kotak terlihat seimbang.
  */
 import { Image } from 'astro:assets';
-import { clients } from '@/data/clients';
+import { clients, type Client } from '@/data/clients';
 
 interface Props {
-  variant?: 'wall' | 'strip';
+  variant?: 'marquee' | 'strip';
   limit?: number;
 }
-const { variant = 'wall', limit } = Astro.props;
+const { variant = 'marquee', limit } = Astro.props;
 const list = limit ? clients.slice(0, limit) : clients;
-const base = variant === 'wall' ? 46 : 30;
-const maxW = variant === 'wall' ? 132 : 110;
-const sizeOf = (w: number, h: number) => {
-  const ratio = w / h;
-  let height = base / Math.sqrt(ratio / 2.5);
-  height = Math.min(height, base * 1.3, maxW / ratio);
+const base = variant === 'marquee' ? 46 : 30;
+const maxW = variant === 'marquee' ? 136 : 110;
+const sizeOf = (c: Client) => {
+  const ratio = c.logo.width / c.logo.height;
+  const height = Math.min(base / Math.sqrt(ratio / 2.5), base * 1.3, maxW / ratio);
   return Math.round(height);
 };
+// Dua baris: logo dibagi selang-seling agar tiap baris bervariasi
+const rows = [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
 ---
 
-<ul class:list={['logos', `logos--${variant}`]}>
-  {list.map((c) => {
-    const h = sizeOf(c.logo.width, c.logo.height);
-    return (
+{variant === 'strip' ? (
+  <ul class="strip">
+    {list.map((c) => (
       <li class:list={{ dark: c.dark }}>
-        <Image src={c.logo} alt={c.name} height={h} densities={[1, 2]} format="webp" quality={90} />
+        <Image src={c.logo} alt={c.name} height={sizeOf(c)} densities={[1, 2]} format="webp" quality={90} />
       </li>
-    );
-  })}
-</ul>
+    ))}
+  </ul>
+) : (
+  <div class="mq">
+    {rows.map((row, r) => (
+      <div class:list={['mq__row', { 'mq__row--rev': r === 1 }]} style={`--dur: ${row.length * 4.5}s`}>
+        <div class="mq__track">
+          {[0, 1].map((copy) => (
+            <ul class="mq__set" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {row.map((c) => (
+                <li class:list={{ dark: c.dark }}>
+                  <Image
+                    src={c.logo}
+                    alt={copy === 0 ? c.name : ''}
+                    height={sizeOf(c)}
+                    densities={[1, 2]}
+                    format="webp"
+                    quality={90}
+                    loading="eager"
+                    fetchpriority="low"
+                    decoding="async"
+                  />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    ))}
+    <label class="mq__toggle">
+      <input type="checkbox" class="sr-only" />
+      <span class="mq__pause">Jeda animasi logo</span>
+      <span class="mq__play">Jalankan animasi logo</span>
+    </label>
+  </div>
+)}
 
 <style>
-  .logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
-  .logos img { display: block; max-width: 100%; height: auto; }
+  img { display: block; max-width: 100%; height: auto; }
 
-  .logos--wall { gap: 14px; }
-  .logos--wall li {
-    flex: 0 0 calc((100% - 5 * 14px) / 6);
-    min-height: 96px; padding: 16px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--c-line);
+  /* ---------- Strip (halaman kota) ---------- */
+  .strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
+  .strip li { display: grid; place-items: center; }
+  .strip li.dark { padding: 4px 8px; border-radius: 8px; background: #020b2c; }
+
+  /* ---------- Marquee dua baris ---------- */
+  .mq { --tile: 184px; --gap: 14px; display: grid; gap: var(--gap); }
+  .mq__row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .mq__track { display: flex; width: max-content; animation: mq-left var(--dur, 45s) linear infinite; will-change: transform; }
+  .mq__row--rev .mq__track { animation-name: mq-right; }
+  .mq__set { list-style: none; margin: 0; padding: 0; display: flex; }
+  .mq__set li {
+    flex: none; width: var(--tile); height: 92px; margin-right: var(--gap); padding: 14px 16px;
+    border-radius: 14px; background: #fff; border: 1px solid var(--c-line);
     display: grid; place-items: center;
   }
-  .logos--wall li.dark { background: #020b2c; border-color: #020b2c; }
-  @media (max-width: 1000px) { .logos--wall li { flex-basis: calc((100% - 2 * 14px) / 3); } }
-  @media (max-width: 480px) { .logos--wall { gap: 10px; } .logos--wall li { flex-basis: calc((100% - 10px) / 2); min-height: 84px; } }
+  .mq__set li.dark { background: #020b2c; border-color: #020b2c; }
 
-  .logos--strip { justify-content: flex-start; align-items: center; gap: 14px 30px; }
-  .logos--strip li { display: grid; place-items: center; }
-  .logos--strip li.dark { padding: 4px 8px; border-radius: 8px; background: #020b2c; }
+  /* Berhenti saat diarahkan kursor / disentuh, atau saat tombol jeda aktif */
+  .mq:hover .mq__track,
+  .mq:has(input:checked) .mq__track { animation-play-state: paused; }
+
+  @keyframes mq-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes mq-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+  .mq__toggle {
+    justify-self: center; margin-top: 6px; cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--c-muted);
+    padding: 6px 12px; border-radius: 999px; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .mq__toggle:hover { color: var(--c-primary); }
+  .mq__toggle:has(input:focus-visible) { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+  .mq__play { display: none; }
+  .mq:has(input:checked) .mq__pause { display: none; }
+  .mq:has(input:checked) .mq__play { display: inline; }
+
+  @media (max-width: 640px) {
+    .mq { --tile: 148px; --gap: 10px; }
+    .mq__set li { height: 80px; padding: 12px; }
+  }
+
+  /* Pengunjung yang memilih "kurangi animasi": logo diam dan tersusun rapi */
+  @media (prefers-reduced-motion: reduce) {
+    .mq__row { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+    .mq__track { animation: none; width: auto; }
+    .mq__set { flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+    .mq__set li { margin-right: 0; }
+    .mq__set[aria-hidden='true'], .mq__toggle { display: none; }
+  }
 </style>

@@ -21,6 +21,9 @@ import aspan from '@/assets/clients/aspan-logam-jaya.png';
 import fokusinews from '@/assets/clients/fokusinews.png';
 import ngp from '@/assets/clients/ngp-law-firm.png';
 import kykie from '@/assets/clients/akademi-mediator-kykie.png';
+import brv from '@/assets/clients/berita-republik-viral.png';
+import makoto from '@/assets/clients/makoto-mitra-asuransi.png';
+import biogas from '@/assets/clients/biogas-nusantara.png';
 
 export interface Client {
   name: string;
@@ -46,4 +49,7 @@ export const clients: Client[] = [
   { name: 'Fokusinews', logo: fokusinews },
   { name: 'NGP Law Firm', logo: ngp },
   { name: 'Akademi Mediator Kykie', logo: kykie },
+  { name: 'Berita Republik Viral', logo: brv },
+  { name: 'Makoto Mitra Asuransi', logo: makoto },
+  { name: 'Biogas Nusantara', logo: biogas },
 ];
