@@ -9,6 +9,7 @@ import Icon from '@/components/Icon.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
 import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
+import TestimonialSection from '@/components/sections/TestimonialSection.astro';
 import { site, whatsappUrl } from '@/data/site';
 import { services } from '@/data/services';
 import { featuredProjects } from '@/data/portfolio';
@@ -155,6 +156,9 @@ const clients = featuredProjects.slice(0, 6).map((p) => p.name);
       </div>
     </div>
   </section>
+
+  <!-- TESTIMONI (tampil setelah src/data/testimonials.ts diisi) -->
+  <TestimonialSection />
 
   <ProcessSection />
   <PricingSection />
