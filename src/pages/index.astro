@@ -52,7 +52,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
     <div class="hero__bg" aria-hidden="true"><i class="orb orb--1"></i><i class="orb orb--2"></i><i class="orb orb--3"></i></div>
     <div class="container hero__inner">
       <div class="hero__text">
-        <p class="hero__kicker"><span>Company Profile</span><span>Toko Online</span><span>Aplikasi Web</span></p>
+        <p class="badge"><span class="badge__dot"></span>WebBisnismu · {site.legalName}</p>
         <h1 class="hero__title">Jasa Pembuatan Website Profesional untuk <span class="text-grad">Perusahaan</span>.</h1>
         <p class="lead">
           Website yang membangun kredibilitas perusahaan, mendukung tim penjualan, dan mudah dikelola. Dikerjakan oleh {site.legalName}, Sragen.
@@ -314,10 +314,9 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
 
   .hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px; }
   .hero__text { display: grid; gap: 24px; justify-items: start; }
-  .hero__kicker { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hero__kicker span { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #cfe5ee; font-size: .78rem; font-weight: 700; color: var(--c-ink-2); box-shadow: 0 4px 12px -8px rgba(6, 44, 67, .3); }
-  .hero__kicker span:first-child { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
-  .hero__title { font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.04; letter-spacing: -0.04em; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid #cfe5ee; font-size: .82rem; font-weight: 700; box-shadow: 0 4px 12px -8px rgba(6, 44, 67, .3); }
+  .badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grad-brand); box-shadow: 0 0 0 3px rgba(1, 187, 209, .18); }
+  .hero__title { font-size: clamp(2.15rem, 4.4vw, 3.3rem); line-height: 1.1; letter-spacing: -0.03em; }
   .hero .lead { max-width: 540px; }
   .btn--lg { min-height: 56px; padding: 0 28px; border-radius: 14px; }
   .hero__points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .9rem; font-weight: 600; color: var(--c-ink-2); }
@@ -353,6 +352,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
   .stars :global(svg) { fill: #f5a623; }
 
   @media (max-width: 980px) {
+    .orb--2, .orb--3 { display: none; }
     .hero__inner { grid-template-columns: 1fr; gap: 40px; }
     .hero__visual { max-width: 620px; width: 100%; margin-inline: auto; }
   }
