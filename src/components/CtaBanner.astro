@@ -49,10 +49,14 @@ const ext = (a: Action) => (a.external ? { target: '_blank', rel: 'noopener' } :
 
 <style>
   .cta {
-    position: relative; overflow: hidden; border-radius: 26px; background: var(--grad-dark); color: #fff;
+    position: relative; overflow: hidden; border-radius: 28px; color: #fff;
+    background: radial-gradient(420px 260px at 100% 0%, rgba(1, 229, 231, .35), transparent 70%), radial-gradient(500px 300px at 0% 100%, rgba(1, 78, 122, .9), transparent 70%), var(--grad-dark);
+    box-shadow: 0 40px 80px -40px rgba(2, 78, 122, .8);
     padding: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.6fr) auto; gap: 28px 48px; align-items: center;
   }
-  .cta::after { content: ''; position: absolute; right: -90px; bottom: -150px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); pointer-events: none; }
+  .cta::after { content: ''; position: absolute; right: -90px; bottom: -150px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); box-shadow: 0 0 0 40px rgba(255, 255, 255, .04), 0 0 0 80px rgba(255, 255, 255, .03); pointer-events: none; }
+  .cta::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1px); background-size: 20px 20px; -webkit-mask-image: linear-gradient(120deg, transparent 40%, #000); mask-image: linear-gradient(120deg, transparent 40%, #000); }
+  .cta__text { position: relative; }
   .cta__text { display: grid; gap: 14px; }
   .cta__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
   .cta__eyebrow::before { content: ''; width: 24px; height: 2px; background: #5fe3ec; }

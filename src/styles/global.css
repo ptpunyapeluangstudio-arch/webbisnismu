@@ -72,6 +72,15 @@ a:hover { color: var(--c-primary-dark); }
 .lead { font-size: 1.125rem; color: var(--c-muted); line-height: 1.7; }
 .muted { color: var(--c-muted); }
 .text-primary { color: var(--c-primary); }
+/* Teks bergradasi biru → cyan (aksen judul) */
+.text-grad { background: linear-gradient(100deg, #02649c 10%, #0298c0 55%, #01bbd1 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Muncul halus saat di-scroll. Hanya aktif bila JavaScript jalan (kelas .js di <html>)
+   dan pengunjung tidak memilih "kurangi animasi". */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+}
 
 .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 250px)), 1fr)); }
 
@@ -88,8 +97,8 @@ a:hover { color: var(--c-primary-dark); }
   font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
   border: 1px solid transparent; transition: background-color .15s, border-color .15s, color .15s;
 }
-.btn--primary { background: var(--c-primary); color: #fff; }
-.btn--primary:hover { background: var(--c-primary-dark); color: #fff; }
+.btn--primary { background: linear-gradient(135deg, #02649c, #0287b3); color: #fff; box-shadow: 0 10px 24px -12px rgba(2, 100, 156, .8); }
+.btn--primary:hover { background: linear-gradient(135deg, #014e7a, #02649c); color: #fff; }
 .btn--ghost { background: #fff; color: var(--c-ink); border-color: #c3dbe6; }
 .btn--ghost:hover { border-color: var(--c-primary); color: var(--c-primary); }
 .btn--white { background: #fff; color: var(--c-primary-dark); }

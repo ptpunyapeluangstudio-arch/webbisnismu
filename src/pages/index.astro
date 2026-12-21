@@ -1,22 +1,45 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import ServiceCard from '@/components/ServiceCard.astro';
-import PortfolioCard from '@/components/PortfolioCard.astro';
 import FaqList from '@/components/FaqList.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import Icon from '@/components/Icon.astro';
 import ClientLogos from '@/components/ClientLogos.astro';
-import ProcessSection from '@/components/sections/ProcessSection.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
-import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
-import TestimonialSection from '@/components/sections/TestimonialSection.astro';
 import { site, whatsappUrl } from '@/data/site';
-import { services } from '@/data/services';
-import { featuredProjects } from '@/data/portfolio';
-import { reasons, homeFaqs } from '@/data/content';
+import { services, formatRupiah } from '@/data/services';
+import { featuredProjects, projects } from '@/data/portfolio';
+import { clients } from '@/data/clients';
+import { publishedAreas } from '@/data/areas';
+import { reviews, googleReviews } from '@/data/testimonials';
+import { steps, homeFaqs } from '@/data/content';
 import { websiteSchema, faqSchema } from '@/lib/schema';
 
+// Tiga screenshot portofolio asli untuk visual hero
+const pick = (name: string) => featuredProjects.find((p) => p.name === name)!;
+const heroMain = pick('Edugama Academy');
+const heroBack = pick('Adindra Office');
+const heroSide = pick('PT Solo Inter Sinergi');
+
+const stats = [
+  { value: `${clients.length}+`, label: 'Klien & brand dari berbagai industri' },
+  { value: `${publishedAreas.length}`, label: 'Kota area layanan di Jawa Tengah & DIY' },
+  { value: `${services.length}`, label: 'Jenis layanan website & aplikasi' },
+  { value: '100', label: 'Skor Lighthouse website ini (performa & SEO)' },
+];
+
+const compare = [
+  { us: 'Preview desain sebelum pengerjaan penuh', them: 'Desain baru terlihat setelah website jadi' },
+  { us: 'Harga paket jelas sejak awal', them: 'Biaya tambahan muncul di tengah jalan' },
+  { us: 'Domain & hosting tahun pertama sudah termasuk', them: 'Domain & hosting dibayar terpisah' },
+  { us: 'Akses admin, konten bisa diubah sendiri', them: 'Ganti teks pun harus menunggu developer' },
+  { us: 'Struktur SEO & kecepatan diperhatikan', them: 'Tampil bagus, tapi lambat & sulit ditemukan' },
+  { us: 'Tetap dibantu setelah website online', them: 'Sulit dihubungi setelah proyek selesai' },
+];
+
+const [topReview, ...otherReviews] = reviews;
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
 ---
 
 <BaseLayout
@@ -26,19 +49,19 @@ import { websiteSchema, faqSchema } from '@/lib/schema';
 >
   <!-- HERO -->
   <section class="hero">
+    <div class="hero__bg" aria-hidden="true"><i class="orb orb--1"></i><i class="orb orb--2"></i><i class="orb orb--3"></i></div>
     <div class="container hero__inner">
       <div class="hero__text">
-        <p class="badge"><span class="badge__dot"></span>WebBisnismu · {site.legalName}</p>
-        <h1 class="h1">Jasa Pembuatan Website Profesional untuk <span class="text-primary">Perusahaan</span>.</h1>
+        <p class="hero__kicker"><span>Company Profile</span><span>Toko Online</span><span>Aplikasi Web</span></p>
+        <h1 class="hero__title">Jasa Pembuatan Website Profesional untuk <span class="text-grad">Perusahaan</span>.</h1>
         <p class="lead">
-          Website company profile, toko online, dan aplikasi web yang dirancang untuk membangun kredibilitas
-          perusahaan, mendukung tim penjualan serta mudah dikelola.
+          Website yang membangun kredibilitas perusahaan, mendukung tim penjualan, dan mudah dikelola. Dikerjakan oleh {site.legalName}, Sragen.
         </p>
         <div class="btn-row">
-          <a class="btn btn--primary" href={whatsappUrl()} target="_blank" rel="noopener">
+          <a class="btn btn--primary btn--lg" href={whatsappUrl()} target="_blank" rel="noopener">
             Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
           </a>
-          <a class="btn btn--ghost" href="/portofolio/">Lihat Portofolio <Icon name="arrow" size={18} /></a>
+          <a class="btn btn--ghost btn--lg" href="#portofolio">Lihat Hasil Kerja <Icon name="arrow" size={18} /></a>
         </div>
         <ul class="hero__points">
           <li><Icon name="check-circle" size={18} />Mulai Rp500rb</li>
@@ -47,126 +70,223 @@ import { websiteSchema, faqSchema } from '@/lib/schema';
         </ul>
       </div>
 
-      <div class="hero__visual" aria-hidden="true">
-        <div class="browser">
-          <div class="browser__bar"><i></i><i></i><i></i><span>webbisnismu.id</span></div>
-          <div class="browser__body">
-            <div class="mock">
-              <div class="mock__nav"><b></b><span></span><span></span><span></span><em></em></div>
-              <div class="mock__hero">
-                <div><b></b><b></b><span></span><em></em></div>
-                <div class="mock__img"></div>
-              </div>
-              <div class="mock__cards"><span></span><span></span><span></span></div>
-            </div>
+      <div class="hero__visual">
+        <div class="stage">
+          <figure class="win win--back" aria-hidden="true">
+            <div class="win__bar"><i></i><i></i><i></i></div>
+            <Image src={heroBack.image!} alt="" widths={[360, 540]} sizes="300px" loading="eager" fetchpriority="low" />
+          </figure>
+          <figure class="win win--side" aria-hidden="true">
+            <div class="win__bar"><i></i><i></i><i></i></div>
+            <Image src={heroSide.image!} alt="" widths={[360, 540]} sizes="280px" loading="eager" fetchpriority="low" />
+          </figure>
+          <figure class="win win--main">
+            <div class="win__bar"><i></i><i></i><i></i><span>{heroMain.url?.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span></div>
+            <Image src={heroMain.image!} alt={`Website ${heroMain.name} buatan WebBisnismu`} widths={[480, 720, 900]} sizes="(max-width: 980px) 86vw, 520px" loading="eager" fetchpriority="high" />
+          </figure>
+
+          <div class="glass glass--score" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="46" height="46"><circle cx="22" cy="22" r="18" /><circle cx="22" cy="22" r="18" class="ring" /></svg>
+            <div><strong>100</strong><small>Skor Lighthouse</small></div>
+          </div>
+          <div class="glass glass--check" aria-hidden="true">
+            <span><Icon name="check" size={16} /></span>
+            <div><strong>Preview desain</strong><small>Disetujui sebelum dikerjakan</small></div>
+          </div>
+          <div class="glass glass--stars" aria-hidden="true">
+            <span class="stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={14} />)}</span>
+            <small>Ulasan klien di Google</small>
           </div>
         </div>
-        <div class="hero__float"><span><Icon name="check" size={18} /></span><div><strong>Website siap online</strong><small>Desktop &amp; mobile</small></div></div>
       </div>
     </div>
   </section>
 
-  <!-- KLIEN -->
-  <section class="section section--soft" aria-labelledby="klien-title">
+  <!-- LOGO KLIEN -->
+  <section class="logos" aria-labelledby="klien-title">
     <div class="container">
-      <SectionHeading
-        id="klien-title"
-        eyebrow="Dipercaya klien"
-        title="Bagian dari perjalanan digital berbagai bisnis."
-        intro="Dari perusahaan, properti, travel, media, firma hukum, hingga yayasan. Setiap proyek dikerjakan dengan perhatian yang sama terhadap kualitas."
-      />
-      <ClientLogos />
+      <h2 id="klien-title" class="logos__title">Dipercaya <strong>{clients.length}+ bisnis</strong> dari perusahaan, properti, travel, media, hukum, hingga yayasan</h2>
     </div>
-  </section>
-
-  <!-- TENTANG -->
-  <section class="section" aria-labelledby="tentang-title">
-    <div class="container about">
-      <div class="about__visual" aria-hidden="true">
-        <div class="about__card">
-          <small>WEBBISNISMU</small>
-          <strong>Website profesional untuk bisnis yang siap berkembang.</strong>
-          <span></span>
-        </div>
-        <p class="about__tag"><Icon name="pin" size={16} />Berbasis di Sragen, Jawa Tengah</p>
-      </div>
-      <div class="about__text">
-        <SectionHeading id="tentang-title" eyebrow="Tentang WebBisnismu" title="Your Business Deserves a Better Digital Presence." align="left" />
-        <p class="muted">
-          WebBisnismu merupakan layanan pengembangan website profesional di bawah naungan {site.legalName}, yang
-          berbasis di Sragen, Jawa Tengah. Kami percaya bahwa setiap bisnis punya potensi untuk berkembang lebih jauh
-          melalui kehadiran digital yang tepat. Karena itu, kami hadir untuk membantu perusahaan, startup, instansi,
-          hingga pelaku bisnis membangun website yang bukan hanya menarik secara visual, tetapi juga mampu meningkatkan
-          kredibilitas dan mendukung pertumbuhan bisnis.
-        </p>
-        <p class="muted">
-          Mulai dari website company profile, toko online, hingga aplikasi web custom, setiap solusi kami rancang sesuai
-          kebutuhan dan karakter bisnis Anda.
-        </p>
-        <a class="link-arrow" href="/tentang-kami/">Kenali WebBisnismu <Icon name="arrow" size={16} /></a>
-      </div>
-    </div>
+    <ClientLogos />
   </section>
 
   <!-- LAYANAN -->
-  <section class="section" id="layanan" aria-labelledby="layanan-title" style="padding-top: 0">
-    <div class="container">
-      <SectionHeading
-        id="layanan-title"
-        eyebrow="Layanan kami"
-        title="Layanan Jasa Website untuk Kebutuhan Bisnis yang Berbeda."
-        intro="Pilih layanan yang paling sesuai untuk membangun kehadiran digital perusahaan Anda."
-      />
-      <div class="grid" style="--min: 250px">
-        {services.map((s) => <ServiceCard service={s} />)}
+  <section class="section" id="layanan" aria-labelledby="layanan-title">
+    <div class="container split">
+      <div class="split__aside" data-reveal>
+        <SectionHeading
+          id="layanan-title"
+          eyebrow="Layanan kami"
+          title="Satu Tim untuk Semua Kebutuhan Website Bisnis."
+          intro="Dari profil perusahaan sampai aplikasi internal. Pilih yang paling sesuai, atau konsultasikan dulu kebutuhan Anda."
+          align="left"
+        />
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/layanan/">Semua Layanan <Icon name="arrow" size={17} /></a>
+          <a class="btn btn--ghost" href="/harga/">Lihat Harga</a>
+        </div>
       </div>
+      <ul class="svcs">
+        {services.map((s, i) => (
+          <li class="svc" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+            <span class="svc__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="svc__icon"><Icon name={s.icon} size={22} /></span>
+            <h3><a href={`/layanan/${s.slug}/`}>{s.name.replace('Jasa ', '')}</a></h3>
+            <p>{s.summary}</p>
+            <p class="svc__price">{s.priceFrom ? <>Mulai <strong>{formatRupiah(s.priceFrom)}</strong></> : 'Harga sesuai kebutuhan'}<Icon name="arrow" size={16} /></p>
+          </li>
+        ))}
+        <li class="svc svc--cta" data-reveal style="--d:.08s">
+          <span class="svc__icon"><Icon name="chat" size={22} /></span>
+          <h3>Belum yakin butuh yang mana?</h3>
+          <p>Ceritakan bisnis Anda, kami bantu pilihkan jenis website yang paling tepat. Gratis.</p>
+          <a class="btn btn--white" href={whatsappUrl()} target="_blank" rel="noopener">Tanya via WhatsApp <Icon name="arrow-up-right" size={16} /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ANGKA -->
+  <section class="band" aria-label="WebBisnismu dalam angka">
+    <div class="container">
+      <ul class="band__stats">
+        {stats.map((s, i) => (
+          <li data-reveal style={`--d:${i * 0.08}s`}><strong>{s.value}</strong><span>{s.label}</span></li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <!-- PORTOFOLIO -->
-  <section class="section section--soft" aria-labelledby="portofolio-title">
+  <section class="section section--soft" id="portofolio" aria-labelledby="portofolio-title">
     <div class="container">
-      <SectionHeading
-        id="portofolio-title"
-        eyebrow="Portofolio pilihan"
-        title="Lihat Bagaimana Kebutuhan Klien Menjadi Website."
-        intro="Setiap proyek memiliki karakter dan kebutuhan yang berbeda sesuai bisnis yang diwakilinya."
-      />
-      <div class="grid" style="--min: 250px">
-        {featuredProjects.map((p) => <PortfolioCard project={p} />)}
+      <div class="head-row" data-reveal>
+        <SectionHeading
+          id="portofolio-title"
+          eyebrow="Portofolio pilihan"
+          title="Website yang Sudah Bekerja untuk Klien Kami."
+          align="left"
+        />
+        <a class="btn btn--ghost" href="/portofolio/">Semua portofolio <Icon name="arrow" size={17} /></a>
       </div>
-      <p class="center-cta"><a class="btn btn--ghost" href="/portofolio/">Jelajahi semua portofolio <Icon name="arrow" size={18} /></a></p>
-    </div>
-  </section>
-
-  <!-- KENAPA -->
-  <section class="section" aria-labelledby="kenapa-title">
-    <div class="container">
-      <SectionHeading id="kenapa-title" eyebrow="Kenapa WebBisnismu" title="Website yang Dirancang untuk Bekerja bagi Bisnis Anda." />
-      <div class="grid" style="--min: 300px">
-        {reasons.map((r) => (
-          <div class="card reason">
-            <span class="reason__icon"><Icon name="check" size={20} /></span>
-            <h3>{r.title}</h3>
-            <p class="muted">{r.text}</p>
-          </div>
+      <ul class="bento">
+        {featuredProjects.map((p, i) => (
+          <li class:list={['work', { 'work--big': i === 0 }]} data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+            {p.image && (
+              <Image src={p.image} alt={`Tampilan website ${p.name}`} widths={i === 0 ? [640, 900] : [400, 640]} sizes={i === 0 ? '(max-width: 640px) 100vw, 600px' : '(max-width: 640px) 100vw, 300px'} />
+            )}
+            <div class="work__info">
+              <p>{p.category} · {p.industry}</p>
+              <h3>
+                {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}<span class="sr-only"> (buka website)</span></a> : p.name}
+              </h3>
+            </div>
+            <span class="work__go" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+          </li>
         ))}
+        <li class="work work--more" data-reveal style="--d:.18s">
+          <strong>{projects.length}+</strong>
+          <p>proyek website dari berbagai industri</p>
+          <a class="btn btn--white" href="/portofolio/">Lihat semua <Icon name="arrow" size={16} /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PERBANDINGAN -->
+  <section class="section" aria-labelledby="beda-title">
+    <div class="container split split--center">
+      <div class="split__aside" data-reveal>
+        <SectionHeading
+          id="beda-title"
+          eyebrow="Kenapa WebBisnismu"
+          title="Bukan Sekadar Website Jadi, tapi Proses yang Jelas."
+          intro={`WebBisnismu adalah layanan website di bawah ${site.legalName}, badan usaha resmi berbasis di Sragen, Jawa Tengah. Ini yang kami jaga di setiap proyek.`}
+          align="left"
+        />
+        <a class="link-arrow" href="/tentang-kami/">Kenali WebBisnismu <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="vs" data-reveal style="--d:.1s">
+        <div class="vs__head" aria-hidden="true">
+          <span class="vs__us">WebBisnismu</span>
+          <span class="vs__them">Yang sering dikeluhkan</span>
+        </div>
+        <table>
+          <caption class="sr-only">Perbandingan WebBisnismu dengan keluhan umum jasa pembuatan website</caption>
+          <thead class="sr-only"><tr><th scope="col">WebBisnismu</th><th scope="col">Yang sering dikeluhkan</th></tr></thead>
+          <tbody>
+            {compare.map((c) => (
+              <tr>
+                <td class="vs__us"><Icon name="check-circle" size={20} />{c.us}</td>
+                <td class="vs__them"><span class="x" aria-hidden="true">×</span>{c.them}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- TESTIMONI (tampil setelah src/data/testimonials.ts diisi) -->
-  <TestimonialSection />
+  <!-- PROSES -->
+  <section class="process" aria-labelledby="proses-title">
+    <div class="process__glow" aria-hidden="true"></div>
+    <div class="container">
+      <SectionHeading id="proses-title" eyebrow="Cara kerja kami" title="Lima Langkah dari Konsultasi hingga Website Online." light />
+      <ol class="timeline">
+        {steps.map((s, i) => (
+          <li data-reveal style={`--d:${i * 0.1}s`}>
+            <span class="timeline__dot">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-  <ProcessSection />
+  <!-- TESTIMONI -->
+  {topReview && (
+    <section class="section" id="testimoni" aria-labelledby="testimoni-title">
+      <div class="container quotes">
+        <div class="quotes__aside" data-reveal>
+          <SectionHeading id="testimoni-title" eyebrow="Testimoni klien" title="Kata Mereka yang Sudah Bekerja Sama." intro="Ulasan asli dari profil Google Maps WebBisnismu." align="left" />
+          <figure class="q q--hero">
+            <span class="q__mark" aria-hidden="true">“</span>
+            <span class="stars" role="img" aria-label={`${topReview.rating} dari 5 bintang`}>{Array.from({ length: topReview.rating }, () => <Icon name="star" size={16} />)}</span>
+            <blockquote><p>{topReview.text}</p></blockquote>
+            <figcaption><span class="q__av" aria-hidden="true">{initials(topReview.name)}</span><span><strong>{topReview.name}</strong><small>Ulasan Google</small></span></figcaption>
+          </figure>
+          <a class="link-arrow" href={googleReviews.url} target="_blank" rel="noopener">Lihat semua ulasan di Google Maps <Icon name="arrow-up-right" size={16} /></a>
+        </div>
+        <ul class="quotes__grid" tabindex="0" aria-label="Ulasan klien lainnya">
+          {otherReviews.map((r, i) => (
+            <li class="q" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+              <span class="stars" role="img" aria-label={`${r.rating} dari 5 bintang`}>{Array.from({ length: r.rating }, () => <Icon name="star" size={15} />)}</span>
+              <blockquote><p>{r.text}</p></blockquote>
+              <p class="q__by"><span class="q__av" aria-hidden="true">{initials(r.name)}</span><span><strong>{r.name}</strong><small>Ulasan Google</small></span></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
   <PricingSection />
-  <AfterSalesSection soft={false} />
 
   <!-- FAQ -->
   <section class="section" aria-labelledby="faq-title">
-    <div class="container">
-      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Jasa Pembuatan Website Perusahaan" />
-      <FaqList faqs={homeFaqs} />
+    <div class="container split">
+      <div class="split__aside" data-reveal>
+        <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Jasa Pembuatan Website Perusahaan" align="left" />
+        <div class="ask">
+          <span class="ask__icon"><Icon name="chat" size={22} /></span>
+          <h3>Pertanyaan Anda belum terjawab?</h3>
+          <p>Tanyakan langsung, kami balas di jam kerja.</p>
+          <a class="btn btn--primary" href={whatsappUrl()} target="_blank" rel="noopener">Chat WhatsApp <Icon name="arrow-up-right" size={16} /></a>
+          <a class="ask__phone" href={`tel:${site.phoneE164}`}><Icon name="phone" size={16} />{site.phoneDisplay}</a>
+        </div>
+      </div>
+      <div class="faq-col"><FaqList faqs={homeFaqs} /></div>
     </div>
   </section>
 
@@ -174,58 +294,217 @@ import { websiteSchema, faqSchema } from '@/lib/schema';
 </BaseLayout>
 
 <style>
-  .hero { padding: clamp(48px, 7vw, 88px) 0 clamp(64px, 8vw, 96px); }
-  .hero__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
-  .hero__text { flex: 1 1 460px; min-width: 0; display: grid; gap: 24px; }
-  .hero__visual { flex: 1 1 420px; min-width: 0; position: relative; padding-bottom: 28px; }
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 96px); background: linear-gradient(180deg, #f3fafd 0%, #fff 100%); }
+  .hero__bg { position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(2, 100, 156, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(2, 100, 156, .06) 1px, transparent 1px);
+    background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 70% at 70% 40%, #000 20%, transparent 75%); }
+  .orb { position: absolute; border-radius: 50%; filter: blur(2px); }
+  .orb--1 { width: 520px; height: 520px; right: -120px; top: -140px; background: radial-gradient(circle at 35% 35%, rgba(1, 187, 209, .28), transparent 62%); filter: blur(10px); }
+  .orb--2 { width: 34px; height: 34px; right: 8%; top: 16%; background: radial-gradient(circle at 30% 30%, #b9f6fb, #01bbd1 45%, #02649c 100%); box-shadow: 0 12px 24px -8px rgba(2, 100, 156, .6); }
+  .orb--3 { width: 18px; height: 18px; left: 48%; bottom: 14%; background: radial-gradient(circle at 30% 30%, #d7f7ff, #0298c0 50%, #014e7a); }
+  @media (prefers-reduced-motion: no-preference) {
+    .orb--2 { animation: bob 6s ease-in-out infinite; }
+    .orb--3 { animation: bob 7s ease-in-out infinite reverse; }
+    .glass { animation: bob 7s ease-in-out infinite; }
+    .glass--check { animation-delay: -2s; }
+    .glass--stars { animation-delay: -4s; }
+  }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
 
-  .badge { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #d3e6ee; border-radius: 999px; font-size: .82rem; font-weight: 700; }
-  .badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); }
+  .hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px; }
+  .hero__text { display: grid; gap: 24px; justify-items: start; }
+  .hero__kicker { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero__kicker span { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #cfe5ee; font-size: .78rem; font-weight: 700; color: var(--c-ink-2); box-shadow: 0 4px 12px -8px rgba(6, 44, 67, .3); }
+  .hero__kicker span:first-child { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+  .hero__title { font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.04; letter-spacing: -0.04em; }
+  .hero .lead { max-width: 540px; }
+  .btn--lg { min-height: 56px; padding: 0 28px; border-radius: 14px; }
   .hero__points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .9rem; font-weight: 600; color: var(--c-ink-2); }
   .hero__points li { display: flex; align-items: center; gap: 8px; }
-  .hero__points svg { color: var(--c-primary); }
+  .hero__points :global(svg) { color: var(--c-primary); }
 
-  .browser { border-radius: 18px; border: 1px solid #d6e7ee; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
-  .browser__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f5fafc; border-bottom: 1px solid var(--c-line); }
-  .browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c3dbe6; }
-  .browser__bar span { margin-left: 10px; flex: 1; padding: 4px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--c-line); font-size: .75rem; color: var(--c-muted); text-align: center; }
-  .browser__body { padding: 20px; background: linear-gradient(#fff, #f5fafc); }
-  .mock { display: grid; gap: 18px; }
-  .mock__nav { display: flex; align-items: center; gap: 10px; }
-  .mock__nav b { width: 70px; height: 12px; border-radius: 6px; background: var(--c-ink); }
-  .mock__nav span { width: 38px; height: 8px; border-radius: 4px; background: #d3e6ee; }
-  .mock__nav em { margin-left: auto; width: 64px; height: 22px; border-radius: 6px; background: var(--c-primary); }
-  .mock__hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; }
-  .mock__hero > div:first-child { display: grid; gap: 9px; }
-  .mock__hero b { height: 16px; border-radius: 6px; background: var(--c-ink); }
-  .mock__hero b + b { width: 75%; background: var(--c-primary); }
-  .mock__hero span { height: 8px; width: 90%; border-radius: 4px; background: #d3e6ee; }
-  .mock__hero em { width: 90px; height: 26px; border-radius: 7px; background: var(--c-primary); }
-  .mock__img { aspect-ratio: 4 / 3; border-radius: 12px; background: var(--grad-brand); }
-  .mock__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .mock__cards span { height: 64px; border-radius: 10px; background: #fff; border: 1px solid var(--c-line); }
-  .hero__float { position: absolute; left: -12px; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 16px 32px -18px rgba(6, 44, 67, .4); }
-  .hero__float > span { width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
-  .hero__float strong { display: block; font-size: .9rem; }
-  .hero__float small { font-size: .78rem; color: var(--c-muted); }
-  @media (max-width: 560px) { .hero__float { left: 8px; } }
+  .hero__visual { position: relative; }
+  .stage { position: relative; aspect-ratio: 1.12; perspective: 1800px; }
+  .win { position: absolute; margin: 0; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #cfe2ea; box-shadow: 0 40px 80px -36px rgba(6, 44, 67, .55); }
+  .win :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .win__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #f4f9fb; border-bottom: 1px solid var(--c-line); }
+  .win__bar i { width: 8px; height: 8px; border-radius: 50%; background: #c3dbe6; }
+  .win__bar i:first-child { background: #ff8a80; } .win__bar i:nth-child(2) { background: #ffd180; } .win__bar i:nth-child(3) { background: #9be7a9; }
+  .win__bar span { margin-left: 8px; flex: 1; padding: 2px 10px; border-radius: 6px; background: #fff; border: 1px solid var(--c-line); font-size: .68rem; color: var(--c-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win--main { width: 84%; left: 8%; top: 18%; z-index: 3; transform: rotateY(-10deg) rotateX(4deg); transform-origin: left center; }
+  .win--back { width: 58%; right: 0; top: 0; z-index: 1; opacity: .9; transform: rotateY(-10deg) rotateX(4deg) translateZ(-60px); }
+  .win--side { width: 52%; left: 0; bottom: 0; z-index: 2; transform: rotateY(-10deg) rotateX(4deg) translateZ(-30px); }
 
+  .glass { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px;
+    background: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .9); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    box-shadow: 0 20px 40px -20px rgba(6, 44, 67, .45); }
+  .glass strong { display: block; font-size: .92rem; line-height: 1.2; }
+  .glass small { display: block; font-size: .72rem; color: var(--c-muted); }
+  .glass--score { right: -2%; top: 30%; }
+  .glass--score svg { transform: rotate(-90deg); }
+  .glass--score circle { fill: none; stroke: #d8eef4; stroke-width: 4; }
+  .glass--score .ring { stroke: #0ab56f; stroke-linecap: round; }
+  .glass--score strong { font-size: 1.3rem; color: #0a8f59; }
+  .glass--check { left: -4%; top: 6%; }
+  .glass--check > span { width: 32px; height: 32px; border-radius: 10px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; }
+  .glass--stars { right: 6%; bottom: 2%; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .stars { display: inline-flex; gap: 2px; color: #f5a623; }
+  .stars :global(svg) { fill: #f5a623; }
 
-  .about { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; }
-  .about__visual { flex: 1 1 360px; min-width: 0; position: relative; border-radius: 22px; background: var(--c-primary-soft); padding: 44px 32px 64px; }
-  .about__card { border-radius: 16px; background: #fff; border: 1px solid #d6e7ee; padding: 28px; box-shadow: var(--shadow); transform: rotate(-3deg); display: grid; gap: 12px; }
-  .about__card small { font-size: .7rem; font-weight: 800; letter-spacing: .14em; color: var(--c-primary); }
-  .about__card strong { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
-  .about__card span { width: 120px; height: 36px; border-radius: 10px; background: var(--c-primary); }
-  .about__tag { position: absolute; right: 24px; bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #d6e7ee; font-size: .82rem; font-weight: 700; }
-  .about__tag svg { color: var(--c-primary); }
-  .about__text { flex: 1 1 480px; min-width: 0; display: grid; gap: 18px; }
-  .about__text :global(.sh) { margin-bottom: 4px; }
+  @media (max-width: 980px) {
+    .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero__visual { max-width: 620px; width: 100%; margin-inline: auto; }
+  }
+  @media (max-width: 560px) {
+    .glass { padding: 9px 12px; gap: 8px; }
+    .glass--score svg { width: 36px; height: 36px; }
+    .glass--check { left: 0; top: 0; }
+    .glass--score { right: 0; }
+    .glass--stars { right: 2%; }
+    .btn--lg { flex: 1 1 100%; }
+  }
 
-  .reason { display: grid; gap: 10px; align-content: start; }
-  .reason__icon { width: 40px; height: 40px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
-  .reason h3 { font-size: 1.05rem; letter-spacing: 0; margin-top: 4px; }
-  .reason p { font-size: .93rem; }
+  /* ---------- LOGO ---------- */
+  .logos { padding: 8px 0 8px; }
+  .logos + .section { padding-top: clamp(48px, 6vw, 72px); }
+  .logos__title { text-align: center; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--c-muted); margin-bottom: 24px; line-height: 1.5; }
+  .logos__title strong { color: var(--c-ink); }
 
-  .center-cta { margin-top: 32px; text-align: center; }
+  /* ---------- SPLIT ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .split--center { align-items: center; }
+  .split__aside { display: grid; gap: 8px; justify-items: start; }
+  @media (min-width: 981px) { .split:not(.split--center) .split__aside { position: sticky; top: 110px; } }
+  @media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
+
+  /* ---------- LAYANAN ---------- */
+  .svcs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 640px) { .svcs { grid-template-columns: 1fr; } }
+  .svc { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 20px; background: #fff; border: 1px solid var(--c-line); transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .svc:hover { transform: translateY(-4px); border-color: #a9d6e6; box-shadow: 0 30px 50px -30px rgba(2, 100, 156, .45); }
+  .svc__no { position: absolute; right: 22px; top: 16px; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #cfe5ee; }
+  .svc__icon { width: 48px; height: 48px; border-radius: 14px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); }
+  .svc h3 { font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 6px; }
+  .svc h3 a { color: var(--c-ink); }
+  .svc h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .svc p { color: var(--c-muted); font-size: .93rem; }
+  .svc > p:not(.svc__price) { flex: 1; }
+  .svc__price { display: flex; align-items: center; gap: 6px; padding-top: 14px; border-top: 1px dashed var(--c-line); color: var(--c-ink-2) !important; }
+  .svc__price strong { color: var(--c-primary); }
+  .svc__price :global(svg) { margin-left: auto; color: var(--c-primary); transition: transform .2s; }
+  .svc:hover .svc__price :global(svg) { transform: translateX(4px); }
+  .svc--cta { background: var(--grad-dark); border-color: transparent; color: #fff; }
+  .svc--cta .svc__icon { background: rgba(255, 255, 255, .14); box-shadow: none; }
+  .svc--cta h3 { color: #fff; }
+  .svc--cta p { color: #cfe5ee; flex: 1; }
+  .svc--cta .btn { align-self: flex-start; }
+
+  /* ---------- BAND ANGKA ---------- */
+  .band { position: relative; overflow: hidden; background: var(--grad-brand); color: #fff; padding: clamp(40px, 5vw, 60px) 0; }
+  .band::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .18) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+  .band__stats { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .band__stats li { display: grid; gap: 6px; padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, .35); }
+  .band__stats strong { font-size: clamp(2.4rem, 4.5vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; }
+  .band__stats span { font-size: .92rem; color: #e6f8fc; max-width: 220px; }
+  @media (max-width: 860px) { .band__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }
+
+  /* ---------- PORTOFOLIO BENTO ---------- */
+  .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 36px; }
+  .head-row :global(.sh) { margin-bottom: 0; }
+  .bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .work { position: relative; overflow: hidden; border-radius: 18px; background: #d6eef5; aspect-ratio: 16 / 11; box-shadow: 0 20px 40px -30px rgba(6, 44, 67, .5); }
+  .work--big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .work :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .work:hover :global(img) { transform: scale(1.05); }
+  .work__info { position: absolute; inset: auto 0 0 0; padding: 48px 18px 16px; background: linear-gradient(180deg, transparent, rgba(4, 30, 46, .92) 70%); color: #fff; }
+  .work__info p { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7fe9f2; }
+  .work__info h3 { font-size: 1.02rem; letter-spacing: -0.01em; }
+  .work--big .work__info { padding: 80px 26px 24px; }
+  .work--big .work__info h3 { font-size: 1.5rem; }
+  .work__info a { color: #fff; }
+  .work__info a::after { content: ''; position: absolute; inset: 0; }
+  .work__go { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--c-primary); display: grid; place-items: center; opacity: 0; transform: scale(.8); transition: opacity .25s, transform .25s; }
+  .work:hover .work__go, .work:focus-within .work__go { opacity: 1; transform: none; }
+  .work--more { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 24px; background: var(--grad-dark); color: #fff; }
+  .work--more strong { font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; }
+  .work--more p { color: #cfe5ee; font-size: .92rem; margin-bottom: 8px; }
+  @media (max-width: 980px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work--big { grid-row: span 1; aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; }
+    .work--big { grid-column: auto; aspect-ratio: 16 / 11; }
+    .work--big .work__info h3 { font-size: 1.1rem; }
+    .work--big .work__info { padding: 48px 18px 16px; }
+  }
+
+  /* ---------- PERBANDINGAN ---------- */
+  .vs { border-radius: 22px; background: #fff; border: 1px solid var(--c-line); box-shadow: 0 40px 70px -40px rgba(6, 44, 67, .4); overflow: hidden; }
+  .vs__head { display: grid; grid-template-columns: 1fr 1fr; }
+  .vs__head span { padding: 18px 22px; font-weight: 800; font-size: .95rem; }
+  .vs__head .vs__us { background: var(--grad-dark); color: #fff; }
+  .vs__head .vs__them { background: #f6f8f9; color: var(--c-muted); }
+  .vs table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .vs td { padding: 16px 22px; vertical-align: top; font-size: .93rem; line-height: 1.5; border-top: 1px solid var(--c-line); }
+  .vs td.vs__us { font-weight: 700; color: var(--c-ink); background: #f5fbfd; }
+  .vs td.vs__them { color: var(--c-muted); }
+  .vs td :global(svg), .vs .x { float: left; margin: 0 10px 0 0; }
+  .vs td :global(svg) { color: #0aa56a; }
+  .vs .x { width: 20px; height: 20px; border-radius: 50%; background: #fde8e8; color: #d64545; display: grid; place-items: center; font-weight: 800; line-height: 1; }
+  @media (max-width: 560px) { .vs td, .vs__head span { padding: 14px; font-size: .86rem; } }
+
+  /* ---------- PROSES ---------- */
+  .process { position: relative; overflow: hidden; padding-block: var(--section-y); background: #041e2e; color: #fff; }
+  .process__glow { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(600px 300px at 15% 0%, rgba(1, 187, 209, .22), transparent 70%), radial-gradient(700px 360px at 90% 100%, rgba(2, 100, 156, .45), transparent 70%); }
+  .process .container { position: relative; }
+  .timeline { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+  .timeline::before { content: ''; position: absolute; left: 32px; right: 32px; top: 31px; height: 2px; background: linear-gradient(90deg, #01bbd1, #0287b3, rgba(1, 187, 209, .2)); }
+  .timeline li { position: relative; display: grid; gap: 10px; align-content: start; }
+  .timeline__dot { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; color: #fff;
+    background: radial-gradient(circle at 30% 30%, #0aa6c6, #02649c 70%); border: 4px solid #041e2e; box-shadow: 0 0 0 1px rgba(95, 227, 236, .5), 0 0 30px rgba(1, 187, 209, .55); margin-bottom: 8px; }
+  .timeline h3 { font-size: 1.08rem; color: #fff; letter-spacing: 0; }
+  .timeline p { font-size: .9rem; color: #a9c6d6; }
+  @media (max-width: 900px) {
+    .timeline { grid-template-columns: 1fr; gap: 24px; }
+    .timeline::before { left: 31px; right: auto; top: 32px; bottom: 32px; width: 2px; height: auto; background: linear-gradient(180deg, #01bbd1, rgba(1, 187, 209, .2)); }
+    .timeline li { grid-template-columns: 64px 1fr; column-gap: 18px; }
+    .timeline__dot { grid-row: span 2; margin: 0; }
+    .timeline h3 { align-self: end; }
+  }
+
+  /* ---------- TESTIMONI ---------- */
+  .quotes { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  @media (max-width: 980px) { .quotes { grid-template-columns: 1fr; } }
+  .quotes__aside { display: grid; gap: 20px; justify-items: start; }
+  .quotes__aside :global(.sh) { margin-bottom: 0; }
+  .quotes__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  /* Mobile: ulasan digeser menyamping agar halaman tidak terlalu panjang */
+  @media (max-width: 640px) {
+    .quotes__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -24px; padding: 4px 24px 12px; scrollbar-width: none; }
+    .quotes__grid::-webkit-scrollbar { display: none; }
+    .quotes__grid .q { flex: 0 0 82%; scroll-snap-align: start; }
+  }
+  .q { position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 24px; border-radius: 20px; background: #fff; border: 1px solid var(--c-line); }
+  .q blockquote { margin: 0; flex: 1; }
+  .q blockquote p { color: var(--c-ink-2); font-size: .95rem; line-height: 1.7; }
+  .q__by, .q figcaption { display: flex; align-items: center; gap: 12px; }
+  .q__by strong, .q figcaption strong { display: block; font-size: .93rem; }
+  .q__by small, .q figcaption small { display: block; font-size: .76rem; color: var(--c-muted); }
+  .q__av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--grad-brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .82rem; }
+  .q--hero { width: 100%; padding: 32px; background: var(--grad-dark); border: 0; color: #fff; box-shadow: 0 40px 60px -36px rgba(2, 78, 122, .9); }
+  .q--hero blockquote p { color: #fff; font-size: 1.1rem; font-weight: 600; }
+  .q--hero figcaption small { color: #b8e3f0; }
+  .q--hero .q__av { background: rgba(255, 255, 255, .18); }
+  .q__mark { position: absolute; right: 24px; top: -6px; font-size: 7rem; line-height: 1; font-family: Georgia, serif; color: rgba(255, 255, 255, .16); }
+
+  /* ---------- FAQ ---------- */
+  .ask { margin-top: 12px; display: grid; gap: 10px; justify-items: start; padding: 26px; border-radius: 20px; background: var(--c-bg-soft); border: 1px solid var(--c-line); width: 100%; }
+  .ask__icon { width: 46px; height: 46px; border-radius: 14px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; }
+  .ask h3 { font-size: 1.1rem; letter-spacing: -0.01em; }
+  .ask p { color: var(--c-muted); font-size: .93rem; margin-bottom: 6px; }
+  .ask__phone { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: .93rem; }
+  .faq-col :global(.faq) { max-width: none; }
 </style>
