@@ -29,7 +29,7 @@ const rating = googleReviews.rating;
       <ul class="treviews">
         {reviews.map((r) => (
           <li class="card trev">
-            <span class="stars" aria-label={`${r.rating} dari 5 bintang`}>
+            <span class="stars" role="img" aria-label={`${r.rating} dari 5 bintang`}>
               {stars(r.rating).map((on) => <Icon name="star" size={16} class={on ? 'on' : 'off'} />)}
             </span>
             <blockquote class="trev__text"><p>{r.text}</p></blockquote>
@@ -46,7 +46,7 @@ const rating = googleReviews.rating;
           {rating !== null ? (
             <p class="tcta__score">
               <strong>{rating.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
-              <span class="stars" aria-label={`Rating ${rating} dari 5`}>
+              <span class="stars" role="img" aria-label={`Rating ${rating} dari 5`}>
                 {stars(Math.round(rating)).map((on) => <Icon name="star" size={18} class={on ? 'on' : 'off'} />)}
               </span>
             </p>
