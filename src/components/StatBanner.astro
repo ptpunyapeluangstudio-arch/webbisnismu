@@ -30,7 +30,8 @@ const { eyebrow, title, text, stats, foot } = Astro.props;
 <style>
   .sb {
     margin-top: clamp(36px, 5vw, 56px); border-radius: 26px; padding: clamp(28px, 4vw, 44px);
-    background: linear-gradient(135deg, #062c43 0%, #0b3b57 60%, #02649c 130%); color: #fff;
+    background: radial-gradient(480px 260px at 0% 0%, rgba(1, 187, 209, .25), transparent 70%), radial-gradient(520px 300px at 100% 100%, rgba(2, 100, 156, .6), transparent 70%), #041e2e; color: #fff;
+    box-shadow: 0 40px 80px -44px rgba(4, 30, 46, .9);
     display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; align-items: center;
     position: relative; overflow: hidden;
   }

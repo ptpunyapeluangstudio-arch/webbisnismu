@@ -29,5 +29,6 @@ const { id, eyebrow, title, intro, soft = false, ratio = '1fr 1.15fr' } = Astro.
   .split__head :global(.sh) { margin-bottom: 0; }
   .split__head { display: grid; gap: 20px; }
   .split__body { display: grid; gap: 16px; color: var(--c-muted); }
+  @media (min-width: 901px) { .split__head { position: sticky; top: 110px; } }
   @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 </style>

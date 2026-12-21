@@ -11,7 +11,7 @@ const { post, headingLevel: H = 'h3' } = Astro.props;
 const href = `/blog/${post.id}/`;
 ---
 
-<article class="bc-card">
+<article class="bc-card" data-reveal>
   <div class="bc-card__thumb" aria-hidden="true">
     <div class="bc-card__win">
       <i></i><i></i><i></i>
@@ -29,8 +29,8 @@ const href = `/blog/${post.id}/`;
 </article>
 
 <style>
-  .bc-card { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
-  .bc-card:hover { border-color: #b3dbe8; }
+  .bc-card { background: #fff; border: 1px solid var(--c-line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .bc-card:hover { transform: translateY(-4px); border-color: #a9d6e6; box-shadow: 0 30px 50px -30px rgba(2, 100, 156, .45); }
   .bc-card__thumb { position: relative; height: 150px; background: linear-gradient(135deg, #e3f4f9, #f1f8fb); overflow: hidden; }
   .bc-card__win { position: absolute; left: 18px; top: 22px; width: 62%; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 14px 28px -20px rgba(6, 44, 67, .5); transform: rotate(-3deg); display: grid; gap: 7px; }
   .bc-card__win i { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: #c3dbe6; }

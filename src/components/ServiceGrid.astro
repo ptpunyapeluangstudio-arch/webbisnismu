@@ -1,0 +1,38 @@
+---
+/** Grid semua layanan (bernomor) + satu kartu ajakan WhatsApp, agar baris selalu penuh. */
+import ServiceCard from './ServiceCard.astro';
+import Icon from './Icon.astro';
+import { services } from '@/data/services';
+import { whatsappUrl } from '@/data/site';
+
+interface Props {
+  /** Jumlah kolom maksimum di desktop. */
+  cols?: 2 | 4;
+}
+const { cols = 4 } = Astro.props;
+---
+
+<ul class:list={['sgrid', `sgrid--${cols}`]}>
+  {services.map((s, i) => <li><ServiceCard service={s} index={i + 1} /></li>)}
+  <li class="sgrid__cta" data-reveal style="--d:.08s">
+    <span class="sgrid__icon"><Icon name="chat" size={22} /></span>
+    <h3>Belum yakin butuh yang mana?</h3>
+    <p>Ceritakan bisnis Anda, kami bantu pilihkan jenis website yang paling tepat. Gratis.</p>
+    <a class="btn btn--white" href={whatsappUrl()} target="_blank" rel="noopener">Tanya via WhatsApp <Icon name="arrow-up-right" size={16} /></a>
+  </li>
+</ul>
+
+<style>
+  .sgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  .sgrid--2 { --cols: 2; }
+  .sgrid--4 { --cols: 4; }
+  @media (max-width: 1100px) { .sgrid--4 { --cols: 2; } }
+  @media (max-width: 640px) { .sgrid { --cols: 1 !important; } }
+  .sgrid > li { display: grid; }
+  .sgrid__cta { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 20px; color: #fff;
+    background: radial-gradient(300px 200px at 100% 0%, rgba(1, 229, 231, .3), transparent 70%), var(--grad-dark); }
+  .sgrid__icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 255, 255, .14); display: grid; place-items: center; }
+  .sgrid__cta h3 { color: #fff; font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 6px; }
+  .sgrid__cta p { color: #cfe5ee; font-size: .93rem; flex: 1; }
+  .sgrid__cta .btn { align-self: flex-start; }
+</style>

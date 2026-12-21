@@ -47,7 +47,9 @@ const m = service.h1.match(/^(Jasa \S+ Website)\s+(.+)$/);
 const [titleLead, titleHl] = m ? [m[1], m[2]] : [service.h1, undefined];
 
 const related = projects.filter((p) => detail.portfolioCategories.includes(p.category));
-const examples = (related.length >= 4 ? related : [...related, ...featuredProjects.filter((p) => !related.includes(p))]).slice(0, 8);
+const pool = (related.length >= 4 ? related : [...related, ...featuredProjects.filter((p) => !related.includes(p))]).slice(0, 8);
+// Kelipatan 4 agar baris grid selalu penuh
+const examples = pool.slice(0, pool.length >= 8 ? 8 : 4);
 // FAQ khusus layanan + FAQ umum yang topiknya belum dibahas.
 const common = serviceCommonFaqs(service.renewal?.startsWith('Perpanjangan') ? service.renewal : undefined)
   .filter((c) => !service.faqs.some((f) => c.skipIf.test(f.q)))
@@ -173,7 +175,7 @@ const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
         intro="Beberapa proyek yang telah menjadi bagian dari portofolio WebBisnismu."
         align="left"
       />
-      <div class="grid" style="--min: 240px">
+      <div class="cols-4">
         {examples.map((p) => <PortfolioCard project={p} />)}
       </div>
       <a class="btn btn--ghost more" href="/portofolio/">Lihat Semua Portofolio <Icon name="arrow" size={16} /></a>
@@ -192,7 +194,7 @@ const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
   <section class="section" aria-labelledby="lainnya-title">
     <div class="container">
       <SectionHeading id="lainnya-title" eyebrow="Layanan lainnya" title="Layanan Jasa Website Lainnya" />
-      <div class="grid" style="--min: 260px">
+      <div class="cols-3">
         {others.map((s) => <ServiceCard service={s} />)}
       </div>
     </div>
@@ -235,7 +237,8 @@ const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
   .struct li:last-child { border-right: 0; }
   .struct span { font-size: .72rem; font-weight: 800; color: var(--c-primary); letter-spacing: .08em; }
 
-  .paket { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px 72px; align-items: center; }
+  .paket { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px 72px; align-items: start; }
+  @media (min-width: 901px) { .paket__text { position: sticky; top: 120px; padding-top: 24px; } }
   .paket__text :global(.sh) { margin-bottom: 18px; }
   .paket__card { display: grid; grid-template-columns: minmax(0, 1fr); }
 

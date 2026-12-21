@@ -23,7 +23,7 @@ const { items, min = 260, headingLevel: H = 'h3' } = Astro.props;
 
 <div class="fg" style={`--min: ${min}px`}>
   {items.map((f) => (
-    <div class="fg__card">
+    <div class="fg__card" data-reveal>
       <span class="fg__icon"><Icon name={f.icon} size={20} /></span>
       {f.kicker && <p class="fg__kicker">{f.kicker}</p>}
       <H class="fg__title">{f.title}</H>
@@ -39,8 +39,9 @@ const { items, min = 260, headingLevel: H = 'h3' } = Astro.props;
 
 <style>
   .fg { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min)), 1fr)); }
-  .fg__card { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
-  .fg__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; margin-bottom: 10px; }
+  .fg__card { background: #fff; border: 1px solid var(--c-line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .fg__card:hover { transform: translateY(-4px); border-color: #a9d6e6; box-shadow: 0 30px 50px -30px rgba(2, 100, 156, .45); }
+  .fg__icon { width: 46px; height: 46px; border-radius: 14px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; margin-bottom: 10px; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); }
   .fg__kicker { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
   .fg__title { font-size: 1.05rem; letter-spacing: -0.01em; }
   .fg__text { font-size: .9rem; color: var(--c-muted); line-height: 1.6; flex: 1; }

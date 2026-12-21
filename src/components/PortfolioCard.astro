@@ -1,4 +1,5 @@
 ---
+/** Kartu portofolio gaya v2: screenshot penuh dengan keterangan di atas gradasi gelap. */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Project } from '@/data/portfolio';
@@ -6,36 +7,45 @@ import type { Project } from '@/data/portfolio';
 interface Props {
   project: Project;
   headingLevel?: 'h2' | 'h3';
+  /** Kartu besar (dipakai di grid bento beranda). */
+  big?: boolean;
 }
-const { project, headingLevel: H = 'h3' } = Astro.props;
+const { project, headingLevel: H = 'h3', big = false } = Astro.props;
 ---
 
-<article class="pf">
-  <div class="pf__media">
-    {project.image ? (
-      <Image src={project.image} alt={`Tampilan website ${project.name}`} widths={[400, 640]} sizes="(max-width: 640px) 100vw, 300px" />
-    ) : (
-      <span class="pf__placeholder" aria-hidden="true">{project.name}</span>
-    )}
+<article class:list={['work', { 'work--big': big }]}>
+  {project.image ? (
+    <Image src={project.image} alt={`Tampilan website ${project.name}`} widths={big ? [640, 900] : [400, 640]} sizes={big ? '(max-width: 640px) 100vw, 600px' : '(max-width: 640px) 100vw, 300px'} />
+  ) : (
+    <span class="work__placeholder" aria-hidden="true">{project.name}</span>
+  )}
+  <div class="work__info">
+    <p>{project.category} · {project.industry}</p>
+    <H>
+      {project.url ? <a href={project.url} target="_blank" rel="noopener">{project.name}<span class="sr-only"> (buka website)</span></a> : project.name}
+    </H>
   </div>
-  <div class="pf__body">
-    <p class="pf__meta">{project.category} · {project.industry}</p>
-    <H class="pf__title">{project.name}</H>
-    {project.url && (
-      <a class="link-arrow" href={project.url} target="_blank" rel="noopener">
-        Kunjungi website<span class="sr-only"> {project.name}</span> <Icon name="arrow-up-right" size={15} />
-      </a>
-    )}
-  </div>
+  {project.url && <span class="work__go" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>}
 </article>
 
 <style>
-  .pf { background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-  .pf__media { aspect-ratio: 16 / 10; background: #d6eef5; display: grid; place-items: center; }
-  .pf__media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .pf__placeholder { font-weight: 800; color: #3d5a6c; padding: 16px; text-align: center; }
-  .pf__body { padding: 18px 20px 20px; display: grid; gap: 4px; }
-  .pf__meta { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c-primary); }
-  .pf__title { font-size: 1.05rem; letter-spacing: -0.01em; }
-  .pf .link-arrow { min-height: 36px; font-size: .88rem; }
+  .work { position: relative; overflow: hidden; border-radius: 18px; background: #d6eef5; aspect-ratio: 16 / 11; box-shadow: 0 20px 40px -30px rgba(6, 44, 67, .5); height: 100%; }
+  .work :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .work:hover :global(img) { transform: scale(1.05); }
+  .work__placeholder { display: grid; place-items: center; height: 100%; font-weight: 800; color: #3d5a6c; padding: 16px; text-align: center; }
+  .work__info { position: absolute; inset: auto 0 0 0; padding: 48px 18px 16px; background: linear-gradient(180deg, transparent, rgba(4, 30, 46, .92) 70%); color: #fff; }
+  .work__info p { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7fe9f2; }
+  .work__info :is(h2, h3) { font-size: 1.02rem; letter-spacing: -0.01em; }
+  .work__info a { color: #fff; }
+  .work__info a::after { content: ''; position: absolute; inset: 0; }
+  .work__go { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--c-primary); display: grid; place-items: center; opacity: 0; transform: scale(.8); transition: opacity .25s, transform .25s; }
+  .work:hover .work__go, .work:focus-within .work__go { opacity: 1; transform: none; }
+  .work--big { aspect-ratio: auto; }
+  .work--big .work__info { padding: 80px 26px 24px; }
+  .work--big .work__info :is(h2, h3) { font-size: 1.5rem; }
+  @media (max-width: 560px) {
+    .work--big { aspect-ratio: 16 / 11; }
+    .work--big .work__info { padding: 48px 18px 16px; }
+    .work--big .work__info :is(h2, h3) { font-size: 1.1rem; }
+  }
 </style>

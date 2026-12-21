@@ -5,7 +5,7 @@ import StatsRow from '@/components/StatsRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
 import { whatsappUrl } from '@/data/site';
-import ServiceCard from '@/components/ServiceCard.astro';
+import ServiceGrid from '@/components/ServiceGrid.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
 import { services } from '@/data/services';
@@ -43,9 +43,7 @@ const crumbs = [
   <section class="section" aria-labelledby="daftar-title">
     <div class="container">
       <SectionHeading id="daftar-title" eyebrow="Fokus kami" title="Solusi Digital untuk Kebutuhan yang Berbeda." intro="Pilih layanan untuk melihat detail fitur, struktur website, paket, dan contoh portofolio." />
-      <div class="grid" style="--min: 260px">
-        {services.map((s) => <ServiceCard service={s} />)}
-      </div>
+      <ServiceGrid />
     </div>
   </section>
   <ProcessSection />

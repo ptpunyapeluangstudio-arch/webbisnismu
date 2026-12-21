@@ -80,11 +80,12 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
 >
   <!-- HERO -->
   <section class="ahero">
+    <div class="ahero__bg" aria-hidden="true"></div>
     <div class="container ahero__inner">
       <div class="ahero__text">
         <Breadcrumbs items={crumbs} />
         <p class="badge"><Icon name="pin" size={15} />Melayani {cityFull} &amp; sekitarnya</p>
-        <h1 class="h1">Jasa Pembuatan Website <span class="text-primary">{city}</span> untuk Bisnis &amp; Perusahaan.</h1>
+        <h1 class="h1">Jasa Pembuatan Website <span class="text-grad">{city}</span> untuk Bisnis &amp; Perusahaan.</h1>
         <p class="lead">{area.lead}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={whatsappUrl(waText)} target="_blank" rel="noopener">
@@ -233,7 +234,14 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
 </BaseLayout>
 
 <style>
-  .ahero { padding: clamp(28px, 4vw, 48px) 0 clamp(56px, 7vw, 88px); }
+  .ahero { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 48px) 0 clamp(56px, 7vw, 88px); background: linear-gradient(180deg, #f3fafd 0%, #fff 100%); }
+  .ahero__bg { position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(560px 380px at 88% 0%, rgba(1, 187, 209, .22), transparent 70%),
+      linear-gradient(rgba(2, 100, 156, .055) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(2, 100, 156, .055) 1px, transparent 1px) 0 0 / 48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 95%); mask-image: linear-gradient(180deg, #000 30%, transparent 95%); }
+  .ahero__inner { position: relative; }
   .ahero__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
   .ahero__text { flex: 1 1 480px; min-width: 0; display: grid; gap: 22px; }
   .ahero__text :global(.bc ol) { margin-bottom: 0; }
@@ -245,17 +253,20 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
   .ahero__points li { display: flex; align-items: center; gap: 8px; }
   .ahero__points :global(svg) { color: var(--c-primary); }
 
-  .acard { border-radius: 22px; padding: 32px 32px 60px; background: var(--grad-dark); color: #fff; display: grid; gap: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-  .acard::after { content: ''; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .15); }
+  .acard { border-radius: 24px; padding: 32px 32px 60px; color: #fff; display: grid; gap: 18px; position: relative; overflow: hidden;
+    background: radial-gradient(420px 260px at 100% 0%, rgba(1, 187, 209, .35), transparent 70%), radial-gradient(360px 240px at 0% 100%, rgba(2, 100, 156, .55), transparent 70%), #041e2e;
+    box-shadow: 0 40px 80px -40px rgba(4, 30, 46, .75), 0 0 0 1px rgba(255, 255, 255, .06) inset; }
+  .acard::after { content: ''; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .15); box-shadow: 0 0 0 40px rgba(255, 255, 255, .025); }
+  .acard > * { position: relative; z-index: 1; }
   .acard__kicker { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5fe3ec; }
-  .acard__city { margin: -10px 0 0; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .acard__city { margin: -10px 0 0; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
   .acard__sectors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .acard__sectors li { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); font-size: .8rem; font-weight: 600; }
   .acard__svc { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .16); }
-  .acard__svc span { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #fff; color: var(--c-ink); font-weight: 700; font-size: .9rem; }
-  .acard__svc span :global(svg) { color: var(--c-primary); }
+  .acard__svc span { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); color: #fff; font-weight: 600; font-size: .9rem; }
+  .acard__svc span :global(svg) { color: #5fe3ec; }
   .ahero__float { position: absolute; left: -12px; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #d6e7ee; box-shadow: 0 16px 32px -18px rgba(6, 44, 67, .4); }
-  .ahero__float > span { width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .ahero__float > span { width: 36px; height: 36px; border-radius: 10px; background: var(--grad-brand); color: #fff; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); display: grid; place-items: center; }
   .ahero__float strong { display: block; font-size: .9rem; }
   .ahero__float small { font-size: .78rem; color: var(--c-muted); }
   @media (max-width: 560px) { .ahero__float { left: 8px; } .acard { padding: 26px 22px 60px; } }
@@ -269,7 +280,7 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
   .about__text :global(.sh) { margin-bottom: 4px; }
   .about__list { flex: 1 1 380px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .about__list li { display: flex; gap: 16px; padding: 20px; border-radius: 16px; border: 1px solid var(--c-line); background: #fff; }
-  .about__list li > span { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .about__list li > span { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--grad-brand); color: #fff; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); display: grid; place-items: center; }
   .about__list h3 { font-size: 1.02rem; margin: 2px 0 4px; letter-spacing: 0; }
   .about__list p { margin: 0; font-size: .92rem; }
 
@@ -277,7 +288,7 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
   .fsvc { display: flex; flex-direction: column; gap: 12px; }
   .fsvc h3 { font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 4px; }
   .fsvc .muted { font-size: .94rem; flex: 1; }
-  .fsvc__icon { width: 46px; height: 46px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .fsvc__icon { width: 46px; height: 46px; border-radius: 12px; background: var(--grad-brand); color: #fff; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); display: grid; place-items: center; }
   .fsvc__price { margin: 0; font-size: .9rem; color: var(--c-muted); }
   .fsvc__price strong { color: var(--c-ink); font-size: 1.05rem; }
   .fsvc--main { border-color: #9fd3e3; box-shadow: 0 0 0 1px #9fd3e3; }

@@ -7,13 +7,16 @@ import CtaBanner from '@/components/CtaBanner.astro';
 import Icon from '@/components/Icon.astro';
 import ClientLogos from '@/components/ClientLogos.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import TestimonialSection from '@/components/sections/TestimonialSection.astro';
+import ServiceGrid from '@/components/ServiceGrid.astro';
+import PortfolioCard from '@/components/PortfolioCard.astro';
 import { site, whatsappUrl } from '@/data/site';
-import { services, formatRupiah } from '@/data/services';
+import { services } from '@/data/services';
 import { featuredProjects, projects } from '@/data/portfolio';
 import { clients } from '@/data/clients';
 import { publishedAreas } from '@/data/areas';
-import { reviews, googleReviews } from '@/data/testimonials';
-import { steps, homeFaqs } from '@/data/content';
+import { homeFaqs } from '@/data/content';
 import { websiteSchema, faqSchema } from '@/lib/schema';
 
 // Tiga screenshot portofolio asli untuk visual hero
@@ -38,8 +41,6 @@ const compare = [
   { us: 'Tetap dibantu setelah website online', them: 'Sulit dihubungi setelah proyek selesai' },
 ];
 
-const [topReview, ...otherReviews] = reviews;
-const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
 ---
 
 <BaseLayout
@@ -126,23 +127,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
           <a class="btn btn--ghost" href="/harga/">Lihat Harga</a>
         </div>
       </div>
-      <ul class="svcs">
-        {services.map((s, i) => (
-          <li class="svc" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
-            <span class="svc__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="svc__icon"><Icon name={s.icon} size={22} /></span>
-            <h3><a href={`/layanan/${s.slug}/`}>{s.name.replace('Jasa ', '')}</a></h3>
-            <p>{s.summary}</p>
-            <p class="svc__price">{s.priceFrom ? <>Mulai <strong>{formatRupiah(s.priceFrom)}</strong></> : 'Harga sesuai kebutuhan'}<Icon name="arrow" size={16} /></p>
-          </li>
-        ))}
-        <li class="svc svc--cta" data-reveal style="--d:.08s">
-          <span class="svc__icon"><Icon name="chat" size={22} /></span>
-          <h3>Belum yakin butuh yang mana?</h3>
-          <p>Ceritakan bisnis Anda, kami bantu pilihkan jenis website yang paling tepat. Gratis.</p>
-          <a class="btn btn--white" href={whatsappUrl()} target="_blank" rel="noopener">Tanya via WhatsApp <Icon name="arrow-up-right" size={16} /></a>
-        </li>
-      </ul>
+      <ServiceGrid cols={2} />
     </div>
   </section>
 
@@ -171,20 +156,9 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
       </div>
       <ul class="bento">
         {featuredProjects.map((p, i) => (
-          <li class:list={['work', { 'work--big': i === 0 }]} data-reveal style={`--d:${(i % 4) * 0.06}s`}>
-            {p.image && (
-              <Image src={p.image} alt={`Tampilan website ${p.name}`} widths={i === 0 ? [640, 900] : [400, 640]} sizes={i === 0 ? '(max-width: 640px) 100vw, 600px' : '(max-width: 640px) 100vw, 300px'} />
-            )}
-            <div class="work__info">
-              <p>{p.category} · {p.industry}</p>
-              <h3>
-                {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}<span class="sr-only"> (buka website)</span></a> : p.name}
-              </h3>
-            </div>
-            <span class="work__go" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
-          </li>
+          <li class:list={['bento__item', { 'bento__item--big': i === 0 }]} data-reveal style={`--d:${(i % 4) * 0.06}s`}><PortfolioCard project={p} big={i === 0} /></li>
         ))}
-        <li class="work work--more" data-reveal style="--d:.18s">
+        <li class="more" data-reveal style="--d:.18s">
           <strong>{projects.length}+</strong>
           <p>proyek website dari berbagai industri</p>
           <a class="btn btn--white" href="/portofolio/">Lihat semua <Icon name="arrow" size={16} /></a>
@@ -227,49 +201,8 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
     </div>
   </section>
 
-  <!-- PROSES -->
-  <section class="process" aria-labelledby="proses-title">
-    <div class="process__glow" aria-hidden="true"></div>
-    <div class="container">
-      <SectionHeading id="proses-title" eyebrow="Cara kerja kami" title="Lima Langkah dari Konsultasi hingga Website Online." light />
-      <ol class="timeline">
-        {steps.map((s, i) => (
-          <li data-reveal style={`--d:${i * 0.1}s`}>
-            <span class="timeline__dot">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- TESTIMONI -->
-  {topReview && (
-    <section class="section" id="testimoni" aria-labelledby="testimoni-title">
-      <div class="container quotes">
-        <div class="quotes__aside" data-reveal>
-          <SectionHeading id="testimoni-title" eyebrow="Testimoni klien" title="Kata Mereka yang Sudah Bekerja Sama." intro="Ulasan asli dari profil Google Maps WebBisnismu." align="left" />
-          <figure class="q q--hero">
-            <span class="q__mark" aria-hidden="true">“</span>
-            <span class="stars" role="img" aria-label={`${topReview.rating} dari 5 bintang`}>{Array.from({ length: topReview.rating }, () => <Icon name="star" size={16} />)}</span>
-            <blockquote><p>{topReview.text}</p></blockquote>
-            <figcaption><span class="q__av" aria-hidden="true">{initials(topReview.name)}</span><span><strong>{topReview.name}</strong><small>Ulasan Google</small></span></figcaption>
-          </figure>
-          <a class="link-arrow" href={googleReviews.url} target="_blank" rel="noopener">Lihat semua ulasan di Google Maps <Icon name="arrow-up-right" size={16} /></a>
-        </div>
-        <ul class="quotes__grid" tabindex="0" aria-label="Ulasan klien lainnya">
-          {otherReviews.map((r, i) => (
-            <li class="q" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
-              <span class="stars" role="img" aria-label={`${r.rating} dari 5 bintang`}>{Array.from({ length: r.rating }, () => <Icon name="star" size={15} />)}</span>
-              <blockquote><p>{r.text}</p></blockquote>
-              <p class="q__by"><span class="q__av" aria-hidden="true">{initials(r.name)}</span><span><strong>{r.name}</strong><small>Ulasan Google</small></span></p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
+  <ProcessSection />
+  <TestimonialSection />
 
   <PricingSection />
 
@@ -379,27 +312,6 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
   @media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
 
   /* ---------- LAYANAN ---------- */
-  .svcs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 640px) { .svcs { grid-template-columns: 1fr; } }
-  .svc { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 20px; background: #fff; border: 1px solid var(--c-line); transition: transform .25s, box-shadow .25s, border-color .25s; }
-  .svc:hover { transform: translateY(-4px); border-color: #a9d6e6; box-shadow: 0 30px 50px -30px rgba(2, 100, 156, .45); }
-  .svc__no { position: absolute; right: 22px; top: 16px; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #cfe5ee; }
-  .svc__icon { width: 48px; height: 48px; border-radius: 14px; background: var(--grad-brand); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); }
-  .svc h3 { font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 6px; }
-  .svc h3 a { color: var(--c-ink); }
-  .svc h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-  .svc p { color: var(--c-muted); font-size: .93rem; }
-  .svc > p:not(.svc__price) { flex: 1; }
-  .svc__price { display: flex; align-items: center; gap: 6px; padding-top: 14px; border-top: 1px dashed var(--c-line); color: var(--c-ink-2) !important; }
-  .svc__price strong { color: var(--c-primary); }
-  .svc__price :global(svg) { margin-left: auto; color: var(--c-primary); transition: transform .2s; }
-  .svc:hover .svc__price :global(svg) { transform: translateX(4px); }
-  .svc--cta { background: var(--grad-dark); border-color: transparent; color: #fff; }
-  .svc--cta .svc__icon { background: rgba(255, 255, 255, .14); box-shadow: none; }
-  .svc--cta h3 { color: #fff; }
-  .svc--cta p { color: #cfe5ee; flex: 1; }
-  .svc--cta .btn { align-self: flex-start; }
-
   /* ---------- BAND ANGKA ---------- */
   .band { position: relative; overflow: hidden; background: var(--grad-brand); color: #fff; padding: clamp(40px, 5vw, 60px) 0; }
   .band::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .18) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
@@ -413,31 +325,19 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
   .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 36px; }
   .head-row :global(.sh) { margin-bottom: 0; }
   .bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .work { position: relative; overflow: hidden; border-radius: 18px; background: #d6eef5; aspect-ratio: 16 / 11; box-shadow: 0 20px 40px -30px rgba(6, 44, 67, .5); }
-  .work--big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-  .work :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-  .work:hover :global(img) { transform: scale(1.05); }
-  .work__info { position: absolute; inset: auto 0 0 0; padding: 48px 18px 16px; background: linear-gradient(180deg, transparent, rgba(4, 30, 46, .92) 70%); color: #fff; }
-  .work__info p { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7fe9f2; }
-  .work__info h3 { font-size: 1.02rem; letter-spacing: -0.01em; }
-  .work--big .work__info { padding: 80px 26px 24px; }
-  .work--big .work__info h3 { font-size: 1.5rem; }
-  .work__info a { color: #fff; }
-  .work__info a::after { content: ''; position: absolute; inset: 0; }
-  .work__go { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--c-primary); display: grid; place-items: center; opacity: 0; transform: scale(.8); transition: opacity .25s, transform .25s; }
-  .work:hover .work__go, .work:focus-within .work__go { opacity: 1; transform: none; }
-  .work--more { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 24px; background: var(--grad-dark); color: #fff; }
-  .work--more strong { font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; }
-  .work--more p { color: #cfe5ee; font-size: .92rem; margin-bottom: 8px; }
+  .bento__item { display: grid; aspect-ratio: 16 / 11; }
+  .bento__item--big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .more { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 24px; border-radius: 18px; background: var(--grad-dark); color: #fff; aspect-ratio: 16 / 11; }
+  .more strong { font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; }
+  .more p { color: #cfe5ee; font-size: .92rem; margin-bottom: 8px; }
   @media (max-width: 980px) {
     .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .work--big { grid-row: span 1; aspect-ratio: 16 / 9; }
+    .bento__item--big { grid-row: span 1; aspect-ratio: 16 / 9; }
   }
   @media (max-width: 560px) {
     .bento { grid-template-columns: 1fr; }
-    .work--big { grid-column: auto; aspect-ratio: 16 / 11; }
-    .work--big .work__info h3 { font-size: 1.1rem; }
-    .work--big .work__info { padding: 48px 18px 16px; }
+    .bento__item--big { grid-column: auto; aspect-ratio: 16 / 11; }
+    .more { aspect-ratio: auto; }
   }
 
   /* ---------- PERBANDINGAN ---------- */
@@ -454,51 +354,6 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
   .vs td :global(svg) { color: #0aa56a; }
   .vs .x { width: 20px; height: 20px; border-radius: 50%; background: #fde8e8; color: #d64545; display: grid; place-items: center; font-weight: 800; line-height: 1; }
   @media (max-width: 560px) { .vs td, .vs__head span { padding: 14px; font-size: .86rem; } }
-
-  /* ---------- PROSES ---------- */
-  .process { position: relative; overflow: hidden; padding-block: var(--section-y); background: #041e2e; color: #fff; }
-  .process__glow { position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(600px 300px at 15% 0%, rgba(1, 187, 209, .22), transparent 70%), radial-gradient(700px 360px at 90% 100%, rgba(2, 100, 156, .45), transparent 70%); }
-  .process .container { position: relative; }
-  .timeline { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-  .timeline::before { content: ''; position: absolute; left: 32px; right: 32px; top: 31px; height: 2px; background: linear-gradient(90deg, #01bbd1, #0287b3, rgba(1, 187, 209, .2)); }
-  .timeline li { position: relative; display: grid; gap: 10px; align-content: start; }
-  .timeline__dot { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; color: #fff;
-    background: radial-gradient(circle at 30% 30%, #0aa6c6, #02649c 70%); border: 4px solid #041e2e; box-shadow: 0 0 0 1px rgba(95, 227, 236, .5), 0 0 30px rgba(1, 187, 209, .55); margin-bottom: 8px; }
-  .timeline h3 { font-size: 1.08rem; color: #fff; letter-spacing: 0; }
-  .timeline p { font-size: .9rem; color: #a9c6d6; }
-  @media (max-width: 900px) {
-    .timeline { grid-template-columns: 1fr; gap: 24px; }
-    .timeline::before { left: 31px; right: auto; top: 32px; bottom: 32px; width: 2px; height: auto; background: linear-gradient(180deg, #01bbd1, rgba(1, 187, 209, .2)); }
-    .timeline li { grid-template-columns: 64px 1fr; column-gap: 18px; }
-    .timeline__dot { grid-row: span 2; margin: 0; }
-    .timeline h3 { align-self: end; }
-  }
-
-  /* ---------- TESTIMONI ---------- */
-  .quotes { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
-  @media (max-width: 980px) { .quotes { grid-template-columns: 1fr; } }
-  .quotes__aside { display: grid; gap: 20px; justify-items: start; }
-  .quotes__aside :global(.sh) { margin-bottom: 0; }
-  .quotes__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  /* Mobile: ulasan digeser menyamping agar halaman tidak terlalu panjang */
-  @media (max-width: 640px) {
-    .quotes__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -24px; padding: 4px 24px 12px; scrollbar-width: none; }
-    .quotes__grid::-webkit-scrollbar { display: none; }
-    .quotes__grid .q { flex: 0 0 82%; scroll-snap-align: start; }
-  }
-  .q { position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 24px; border-radius: 20px; background: #fff; border: 1px solid var(--c-line); }
-  .q blockquote { margin: 0; flex: 1; }
-  .q blockquote p { color: var(--c-ink-2); font-size: .95rem; line-height: 1.7; }
-  .q__by, .q figcaption { display: flex; align-items: center; gap: 12px; }
-  .q__by strong, .q figcaption strong { display: block; font-size: .93rem; }
-  .q__by small, .q figcaption small { display: block; font-size: .76rem; color: var(--c-muted); }
-  .q__av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--grad-brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .82rem; }
-  .q--hero { width: 100%; padding: 32px; background: var(--grad-dark); border: 0; color: #fff; box-shadow: 0 40px 60px -36px rgba(2, 78, 122, .9); }
-  .q--hero blockquote p { color: #fff; font-size: 1.1rem; font-weight: 600; }
-  .q--hero figcaption small { color: #b8e3f0; }
-  .q--hero .q__av { background: rgba(255, 255, 255, .18); }
-  .q__mark { position: absolute; right: 24px; top: -6px; font-size: 7rem; line-height: 1; font-family: Georgia, serif; color: rgba(255, 255, 255, .16); }
 
   /* ---------- FAQ ---------- */
   .ask { margin-top: 12px; display: grid; gap: 10px; justify-items: start; padding: 26px; border-radius: 20px; background: var(--c-bg-soft); border: 1px solid var(--c-line); width: 100%; }

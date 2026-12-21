@@ -31,12 +31,13 @@ const ext = (a?: Action) => (a?.external ? { target: '_blank', rel: 'noopener' }
 ---
 
 <section class:list={['phero', { 'phero--aside': hasAside }]}>
+  <div class="phero__bg" aria-hidden="true"></div>
   <div class="container">
     <div class="phero__grid">
       <div class="phero__main">
         <Breadcrumbs items={breadcrumbs} />
         <p class="phero__eyebrow">{eyebrow}</p>
-        <h1 class="phero__title">{title}{highlight && <> <span>{highlight}</span></>}</h1>
+        <h1 class="phero__title">{title}{highlight && <> <span class="text-grad">{highlight}</span></>}</h1>
         {hasAside && intro && <p class="lead phero__intro">{intro}</p>}
         {hasAside && (primary || secondary) && (
           <div class="btn-row">
@@ -69,16 +70,22 @@ const ext = (a?: Action) => (a?.external ? { target: '_blank', rel: 'noopener' }
 </section>
 
 <style>
-  .phero { padding: clamp(36px, 5vw, 56px) 0 clamp(56px, 7vw, 80px); border-bottom: 1px solid var(--c-line); position: relative; overflow: hidden; }
-  .phero--aside { background: linear-gradient(180deg, #fff 0%, var(--c-bg-soft) 100%); }
+  .phero { position: relative; overflow: hidden; padding: clamp(36px, 5vw, 60px) 0 clamp(56px, 7vw, 84px); background: linear-gradient(180deg, #f3fafd 0%, #fff 100%); }
+  .phero__bg { position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(520px 340px at 92% -10%, rgba(1, 187, 209, .20), transparent 70%),
+      linear-gradient(rgba(2, 100, 156, .055) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(2, 100, 156, .055) 1px, transparent 1px) 0 0 / 48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 95%); mask-image: linear-gradient(180deg, #000 30%, transparent 95%); }
+  .phero .container { position: relative; }
   .phero__grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
   .phero--aside .phero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
-  .phero__main { display: grid; gap: 18px; align-content: start; }
+  .phero__main { display: grid; gap: 18px; align-content: start; justify-items: start; }
   .phero__main :global(.bc ol) { margin-bottom: 6px; }
-  .phero__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
-  .phero__eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+  .phero__eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #cfe5ee; box-shadow: 0 4px 12px -8px rgba(6, 44, 67, .3); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
+  .phero__eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--grad-brand); box-shadow: 0 0 0 3px rgba(1, 187, 209, .18); }
   .phero__title { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; }
-  .phero__title span { color: var(--c-primary); display: block; }
+  .phero__title span { display: block; }
   .phero__side { display: grid; gap: 22px; padding-bottom: 6px; }
   .phero__side .phero__intro { color: var(--c-muted); font-size: 1.02rem; line-height: 1.75; }
   .phero__points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .88rem; font-weight: 600; color: var(--c-ink-2); }

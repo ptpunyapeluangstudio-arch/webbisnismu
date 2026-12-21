@@ -5,6 +5,7 @@ import StatBanner from '@/components/StatBanner.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import SplitSection from '@/components/SplitSection.astro';
 import FeatureGrid from '@/components/FeatureGrid.astro';
+import ServiceGrid from '@/components/ServiceGrid.astro';
 import Icon from '@/components/Icon.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
@@ -19,13 +20,6 @@ const crumbs = [
   { name: 'Tentang Kami', href: '/tentang-kami/' },
 ];
 
-const serviceItems = services.map((s) => ({
-  icon: s.icon,
-  title: s.name.replace('Jasa ', ''),
-  text: s.summary,
-  href: `/layanan/${s.slug}/`,
-  linkLabel: 'Pelajari layanan',
-}));
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;
 ---
@@ -91,7 +85,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
         title="Solusi Digital untuk Kebutuhan yang Berbeda."
         intro={`${services.length} layanan utama untuk kebutuhan website informasi, penjualan, hingga aplikasi web perusahaan.`}
       />
-      <FeatureGrid items={serviceItems} min={250} />
+      <ServiceGrid />
     </div>
   </section>
 
@@ -179,7 +173,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   .ids__k { margin-top: 10px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
   .ids .ids__v { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
   .ids p:last-child { font-size: .85rem; color: var(--c-muted); }
-  .ids__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); display: grid; place-items: center; }
+  .ids__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--grad-brand); color: #fff; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); display: grid; place-items: center; }
   .offices { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
   .office { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: var(--c-ink); }
   a.office:hover { border-color: var(--c-primary); color: var(--c-ink); }
