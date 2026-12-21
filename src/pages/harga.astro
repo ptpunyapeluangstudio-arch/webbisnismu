@@ -6,6 +6,8 @@ import { whatsappUrl } from '@/data/site';
 import FaqList from '@/components/FaqList.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import PricingSection from '@/components/sections/PricingSection.astro';
+import CompareSection from '@/components/sections/CompareSection.astro';
+import QuickBrief from '@/components/sections/QuickBrief.astro';
 import AfterSalesSection from '@/components/sections/AfterSalesSection.astro';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 
@@ -49,7 +51,9 @@ const faqs = [
     secondary={{ label: 'Konsultasi Gratis', href: whatsappUrl(), external: true }}
     points={['Mulai Rp500rb', 'Preview di awal', 'DP 50%, lunas sebelum launching']}
   />
-  <PricingSection tone="plain" />
+  <PricingSection tone="plain" title="Pilih Paket yang Sesuai Kebutuhan Bisnis Anda." />
+  <CompareSection />
+  <QuickBrief />
   <AfterSalesSection />
   <SplitSection id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Harga Jasa Bikin Website" intro="Informasi singkat seputar biaya, pembayaran, dan perpanjangan.">
     <FaqList faqs={faqs} />

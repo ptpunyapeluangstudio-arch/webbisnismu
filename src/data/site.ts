@@ -14,7 +14,8 @@ export const site = {
   phoneE164: '+6285877116382',
   whatsapp: '6285877116382',
   whatsappText: 'Halo WebBisnismu, saya ingin konsultasi pembuatan website.',
-  emails: ['hello@webbisnismu.id', 'tripras0707@gmail.com'],
+  // Email yang tampil di website: hanya domain perusahaan agar terlihat profesional.
+  emails: ['hello@webbisnismu.id'],
   address: {
     street: 'Perum. Marison Regency, Kedung Miri, Plosokerep',
     district: 'Kec. Karangmalang',
@@ -28,6 +29,16 @@ export const site = {
   // Isi tautan profil Google Business, Instagram, dll. bila sudah ada.
   sameAs: [] as string[],
   ogImage: '/og-default.png',
+  /**
+   * Analitik. Kosong = tidak ada skrip yang dimuat.
+   * ga4Id: Measurement ID dari Google Analytics 4, contoh 'G-XXXXXXXXXX'.
+   * gscVerification: isi atribut content dari meta tag verifikasi Google Search Console.
+   * Keduanya otomatis nonaktif di build pratinjau (v2.webbisnismu.id).
+   */
+  analytics: {
+    ga4Id: '',
+    gscVerification: '',
+  },
 } as const;
 
 export const whatsappUrl = (text: string = site.whatsappText) =>

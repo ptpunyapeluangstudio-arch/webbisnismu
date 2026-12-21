@@ -1,0 +1,134 @@
+---
+/**
+ * Tabel perbandingan paket website (Landing Page, Company Profile, Custom).
+ * Semua nilai diambil dari src/data/services.ts agar selalu sama dengan kartu harga.
+ */
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { getService, formatRupiah, type Service } from '@/data/services';
+import { whatsappUrl } from '@/data/site';
+
+const plans = ['jasa-website-landing-page', 'jasa-website-company-profile', 'jasa-website-custom']
+  .map((slug) => getService(slug))
+  .filter((s): s is Service => Boolean(s));
+
+const has = (s: Service, f: string) => s.features.includes(f);
+const pick = (s: Service, re: RegExp) => s.features.find((f) => re.test(f)) ?? '–';
+const renewal = (s: Service) => s.renewal?.match(/Rp[\d.]+/)?.[0] ?? '–';
+
+type Cell = string | boolean;
+const rows: { label: string; value: (s: Service) => Cell }[] = [
+  { label: 'Harga mulai', value: (s) => (s.priceFrom ? formatRupiah(s.priceFrom) : '–') },
+  { label: 'Jumlah halaman', value: (s) => pick(s, /halaman$/) },
+  { label: 'Domain', value: (s) => pick(s, /^Domain/).replace(/^Domain /, '') },
+  { label: 'Hosting tahun pertama', value: (s) => has(s, 'Free hosting') },
+  { label: 'Desain modern & profesional', value: (s) => has(s, 'Desain modern & profesional') },
+  { label: 'Mobile friendly', value: (s) => has(s, 'Mobile friendly') },
+  { label: 'Akses login admin', value: (s) => has(s, 'Akses login admin') },
+  { label: 'Setting SEO', value: (s) => has(s, 'Setting SEO') },
+  { label: 'Fitur multi bahasa', value: (s) => has(s, 'Fitur multi bahasa') },
+  { label: 'Integrasi payment gateway', value: (s) => has(s, 'Integrasi payment gateway') },
+  { label: 'Free revisi', value: (s) => has(s, 'Free revisi') },
+  { label: 'Perpanjangan per tahun', value: renewal },
+];
+
+const short = (s: Service) => s.name.replace('Jasa Website ', '');
+const waText = (s: Service) =>
+  `Halo WebBisnismu, saya tertarik paket Website ${short(s)}${s.priceFrom ? ` (mulai ${formatRupiah(s.priceFrom)})` : ''}. Boleh minta info lebih lanjut?`;
+---
+
+<section class="section section--soft cmp" aria-labelledby="banding-title">
+  <div class="container">
+    <SectionHeading
+      id="banding-title"
+      eyebrow="Bandingkan paket"
+      title="Lihat Perbedaan Paket dalam Satu Tabel."
+      intro="Semua paket website sudah termasuk domain dan hosting tahun pertama. Pilih sesuai jumlah halaman dan fitur yang Anda butuhkan."
+    />
+    <div class="cmp__wrap" tabindex="0" role="region" aria-label="Tabel perbandingan paket website" data-reveal>
+      <table class="cmp__table">
+        <caption class="sr-only">Perbandingan paket Website Landing Page, Company Profile, dan Custom</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Fitur</span></th>
+            {plans.map((s) => (
+              <th scope="col" class:list={{ hot: s.plan?.highlight }}>
+                {s.plan?.highlight && <span class="cmp__badge"><Icon name="star" size={12} />{s.plan.badge}</span>}
+                <span class="cmp__name">{short(s)}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {plans.map((s) => {
+                const v = r.value(s);
+                return (
+                  <td class:list={{ hot: s.plan?.highlight }}>
+                    {v === true ? (
+                      <span class="ok"><Icon name="check" size={16} /><span class="sr-only">Termasuk</span></span>
+                    ) : v === false ? (
+                      <span class="no" aria-label="Tidak termasuk">–</span>
+                    ) : (
+                      <span class:list={['txt', { price: r.label === 'Harga mulai' }]}>{v}</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row"><span class="sr-only">Pilih paket</span></th>
+            {plans.map((s) => (
+              <td class:list={{ hot: s.plan?.highlight }}>
+                <a class:list={['btn', s.plan?.highlight ? 'btn--primary' : 'btn--ghost', 'cmp__btn']} href={whatsappUrl(waText(s))} target="_blank" rel="noopener">
+                  Pilih<span class="sr-only"> paket {short(s)}</span>
+                </a>
+              </td>
+            ))}
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="cmp__foot">Butuh sistem atau aplikasi web (absensi, POS, stok, LMS)? Lihat <a href="/layanan/jasa-website-aplikasi/">paket Website Aplikasi</a>.</p>
+  </div>
+</section>
+
+<style>
+  .cmp__wrap { overflow-x: auto; border-radius: 22px; background: #fff; border: 1px solid #e2eef3; box-shadow: 0 24px 50px -40px rgba(6, 44, 67, .45); }
+  .cmp__wrap:focus-visible { outline: 3px solid rgba(2, 100, 156, .35); outline-offset: 3px; }
+  .cmp__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .92rem; }
+  .cmp__table th, .cmp__table td { padding: 14px 18px; text-align: center; border-bottom: 1px solid #edf4f7; }
+  .cmp__table tbody th { text-align: left; font-weight: 600; color: var(--c-ink-2); width: 34%; }
+  .cmp__table thead th { padding-top: 26px; padding-bottom: 18px; vertical-align: bottom; }
+  .cmp__table tfoot td, .cmp__table tfoot th { border-bottom: 0; padding-block: 20px 24px; }
+  .cmp__name { display: block; font-size: 1.05rem; font-weight: 700; color: var(--c-ink); }
+  .cmp__badge { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; padding: 4px 10px; border-radius: 999px; font-size: .7rem; font-weight: 700; color: #fff; background: var(--grad-brand); }
+  .cmp__table .hot { background: #f2f9fc; }
+  .cmp__table thead .hot { border-radius: 0; box-shadow: inset 0 3px 0 #01bbd1; }
+  .ok { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e6f6fa; color: var(--c-primary); }
+  .no { color: #a9bcc6; font-weight: 600; }
+  .txt { font-weight: 600; color: var(--c-ink); }
+  .txt.price { font-size: 1.05rem; font-weight: 700; color: var(--c-primary); }
+  .cmp__btn { min-width: 110px; justify-content: center; padding-block: 10px; }
+  .cmp__foot { margin-top: 24px; text-align: center; color: var(--c-muted); font-size: .95rem; }
+  .cmp__foot a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  /* HP: 3 kolom paket selalu terlihat, nama fitur tampil di atas setiap baris */
+  @media (max-width: 640px) {
+    .cmp__table { min-width: 0; font-size: .84rem; }
+    .cmp__table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cmp__table th, .cmp__table td { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px; border-bottom: 0; }
+    .cmp__table tbody tr { border-bottom: 1px solid #edf4f7; }
+    .cmp__table tbody th { grid-column: 1 / -1; width: auto; align-items: flex-start; padding: 12px 14px 0; font-size: .78rem; color: var(--c-muted); }
+    .cmp__table thead th:first-child, .cmp__table tfoot th { display: none; }
+    .cmp__table thead th { padding: 18px 6px 14px; }
+    .cmp__name { font-size: .9rem; text-align: center; }
+    .cmp__badge { font-size: .62rem; padding: 3px 8px; }
+    .txt.price { font-size: .92rem; }
+    .cmp__btn { min-width: 0; width: 100%; padding: 9px 8px; }
+  }
+</style>

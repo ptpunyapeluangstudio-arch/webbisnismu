@@ -1,0 +1,56 @@
+---
+/**
+ * Google Search Console + Google Analytics 4 + pencatatan klik penting.
+ * - gtag.js dimuat setelah halaman selesai tampil, jadi tidak memperlambat website.
+ * - Event yang dicatat: klik_whatsapp, klik_telepon, klik_email, pilih_paket,
+ *   kirim_brief, kirim_form_kontak (lengkap dengan halaman asal & label tombol).
+ *   Tandai event ini sebagai "Key event" di GA4 untuk menghitung konversi.
+ */
+import { site } from '@/data/site';
+
+const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
+const { ga4Id, gscVerification } = site.analytics;
+const enabled = !isPreview && /^G-[A-Z0-9]+$/.test(ga4Id);
+---
+
+{!isPreview && gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+
+{enabled && (
+  <script is:inline define:vars={{ ga4Id }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', ga4Id);
+    var load = function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+      document.head.appendChild(s);
+    };
+    var later = function () { ('requestIdleCallback' in window) ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500); };
+    document.readyState === 'complete' ? later() : addEventListener('load', later);
+  </script>
+)}
+
+<script is:inline>
+  (function () {
+    var send = function (event, label) {
+      var data = { page_path: location.pathname, label: label || '' };
+      if (typeof window.gtag === 'function') window.gtag('event', event, data);
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (/wa\.me|api\.whatsapp\.com/.test(href)) {
+        send(a.closest('.plan, .cmp') ? 'pilih_paket' : 'klik_whatsapp', label);
+      } else if (href.indexOf('tel:') === 0) send('klik_telepon', label);
+      else if (href.indexOf('mailto:') === 0) send('klik_email', label);
+    }, { passive: true });
+    document.addEventListener('submit', function (e) {
+      if (e.target && e.target.id === 'brief-form') send('kirim_form_kontak', '');
+    });
+    window.addEventListener('wb:track', function (e) { send(e.detail.event, e.detail.label); });
+  })();
+</script>
