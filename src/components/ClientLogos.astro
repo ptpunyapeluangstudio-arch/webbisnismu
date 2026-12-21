@@ -47,8 +47,7 @@ const sizeOf = (w: number, h: number) => {
     display: grid; place-items: center;
   }
   .logos--wall li.dark { background: #020b2c; border-color: #020b2c; }
-  @media (max-width: 1000px) { .logos--wall li { flex-basis: calc((100% - 3 * 14px) / 4); } }
-  @media (max-width: 700px) { .logos--wall li { flex-basis: calc((100% - 2 * 14px) / 3); } }
+  @media (max-width: 1000px) { .logos--wall li { flex-basis: calc((100% - 2 * 14px) / 3); } }
   @media (max-width: 480px) { .logos--wall { gap: 10px; } .logos--wall li { flex-basis: calc((100% - 10px) / 2); min-height: 84px; } }
 
   .logos--strip { justify-content: flex-start; align-items: center; gap: 14px 30px; }

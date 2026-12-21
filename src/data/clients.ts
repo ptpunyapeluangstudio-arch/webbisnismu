@@ -15,6 +15,12 @@ import langgeng from '@/assets/clients/langgeng-berkah-jaya.png';
 import yaci from '@/assets/clients/yaci-foundation.png';
 import worldtrip from '@/assets/clients/sinar-world-trip.png';
 import sulbar from '@/assets/clients/sulbar-satu-property.png';
+import jerindo from '@/assets/clients/jerindo-karya-nusantara.png';
+import baliPrivate from '@/assets/clients/bali-private-tour.png';
+import aspan from '@/assets/clients/aspan-logam-jaya.png';
+import fokusinews from '@/assets/clients/fokusinews.png';
+import ngp from '@/assets/clients/ngp-law-firm.png';
+import kykie from '@/assets/clients/akademi-mediator-kykie.png';
 
 export interface Client {
   name: string;
@@ -34,4 +40,10 @@ export const clients: Client[] = [
   { name: 'YACI Foundation', logo: yaci },
   { name: 'Sinar World Trip', logo: worldtrip },
   { name: 'Sulbar Satu Property', logo: sulbar },
+  { name: 'CV. Jerindo Karya Nusantara', logo: jerindo },
+  { name: 'Bali Private Tour & Transport', logo: baliPrivate },
+  { name: 'Aspan Logam Jaya', logo: aspan },
+  { name: 'Fokusinews', logo: fokusinews },
+  { name: 'NGP Law Firm', logo: ngp },
+  { name: 'Akademi Mediator Kykie', logo: kykie },
 ];
