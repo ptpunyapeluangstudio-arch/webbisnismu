@@ -110,15 +110,17 @@ const mapsUrl = site.mapsUrl;
       <div class="idhead">
         <SectionHeading id="identitas-title" eyebrow="Legalitas & identitas" title="Identitas Badan Usaha yang Ditampilkan dengan Jelas." align="left" />
         <p class="muted">
-          WebBisnismu dijalankan oleh {site.legalName} sebagai badan usaha berbentuk Perseroan Terbatas, agar klien dan
-          mitra dapat bekerja sama dengan lebih tenang.
+          WebBisnismu dijalankan oleh {site.legalName}, badan hukum berbentuk {site.legal.form} yang terdaftar di
+          Kementerian Hukum RI dan Direktorat Jenderal Pajak, agar klien dan mitra dapat bekerja sama dengan lebih tenang.
         </p>
       </div>
-      <!-- TODO: tambahkan nomor NIB / AHU / NPWP badan bila ingin ditampilkan. -->
       <div class="ids">
-        <div><span class="ids__icon"><Icon name="briefcase" size={20} /></span><p class="ids__k">Nama badan usaha</p><p class="ids__v">{site.legalName}</p><p>Perseroan Terbatas</p></div>
+        <div><span class="ids__icon"><Icon name="briefcase" size={20} /></span><p class="ids__k">Nama badan hukum</p><p class="ids__v">{site.legalName}</p><p>{site.legal.form}</p></div>
+        <div><span class="ids__icon"><Icon name="shield" size={20} /></span><p class="ids__k">Pengesahan Kementerian Hukum RI</p><p class="ids__v ids__v--num">{site.legal.ahu}</p><p>Terdaftar sejak {site.legal.ahuDate}</p></div>
+        <div><span class="ids__icon"><Icon name="page" size={20} /></span><p class="ids__k">NPWP Badan</p><p class="ids__v ids__v--num">{site.legal.npwp}</p><p>Terdaftar di DJP sejak {site.legal.npwpDate}</p></div>
         <div><span class="ids__icon"><Icon name="globe" size={20} /></span><p class="ids__k">Merek</p><p class="ids__v">{site.name}</p><p>webbisnismu.id</p></div>
-        <div><span class="ids__icon"><Icon name="pin" size={20} /></span><p class="ids__k">Kantor</p><p class="ids__v">{site.address.city}</p><p>{site.address.region}</p></div>
+        <div><span class="ids__icon"><Icon name="building" size={20} /></span><p class="ids__k">Kedudukan hukum</p><p class="ids__v">Klaten</p><p>{site.legal.seat}</p></div>
+        <div><span class="ids__icon"><Icon name="pin" size={20} /></span><p class="ids__k">Kantor operasional</p><p class="ids__v">Sragen</p><p>{site.address.city}, {site.address.region}</p></div>
       </div>
     </div>
   </section>
@@ -168,10 +170,13 @@ const mapsUrl = site.mapsUrl;
   .approach { margin-top: 8px; color: var(--c-ink-2); font-weight: 600; font-size: .95rem; }
   .idhead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; margin-bottom: 40px; }
   .idhead :global(.sh) { margin-bottom: 0; }
-  .ids { margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .ids { margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .ids { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .ids { grid-template-columns: 1fr; } }
   .ids > div { background: #fff; border: 1px solid var(--c-line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 4px; }
   .ids__k { margin-top: 10px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-primary); }
   .ids .ids__v { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+  .ids .ids__v--num { font-size: 1rem; letter-spacing: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .ids p:last-child { font-size: .85rem; color: var(--c-muted); }
   .ids__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--grad-brand); color: #fff; box-shadow: 0 10px 20px -10px rgba(2, 100, 156, .8); display: grid; place-items: center; }
   .offices { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }

@@ -12,6 +12,8 @@ export const organizationSchema = () => ({
   '@id': abs('/#organization'),
   name: site.name,
   legalName: site.legalName,
+  taxID: site.legal.npwpRaw,
+  identifier: { '@type': 'PropertyValue', propertyID: 'AHU', value: site.legal.ahu },
   url: site.url,
   logo: abs('/logo.png'),
   image: abs(site.ogImage),

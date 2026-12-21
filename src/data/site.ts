@@ -10,6 +10,16 @@ export const site = {
   description:
     'Jasa pembuatan website perusahaan: company profile, toko online, dan aplikasi web. Badan usaha PT, kantor di Sragen. Konsultasi gratis.',
   foundingYear: 2025,
+  /** Legalitas badan hukum (aman ditampilkan publik). */
+  legal: {
+    form: 'Perseroan Perorangan',
+    ahu: 'AHU-010115.AH.01.30.Tahun 2026',
+    ahuDate: '16 Februari 2026',
+    npwp: '1000000008329907',
+    npwpRaw: '1000000008329907',
+    npwpDate: '17 Februari 2026',
+    seat: 'Kabupaten Klaten, Jawa Tengah',
+  },
   phoneDisplay: '(+62) 858-7711-6382',
   phoneE164: '+6285877116382',
   whatsapp: '6285877116382',

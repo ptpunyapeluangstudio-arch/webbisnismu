@@ -17,6 +17,10 @@ const year = new Date().getFullYear();
           Jasa pembuatan website perusahaan dan bisnis di bawah {site.legalName}, berbasis di Sragen, Jawa Tengah.
         </p>
         <p class="footer__legal">{site.legalName.toUpperCase()}</p>
+        <dl class="footer__ids">
+          <div><dt>AHU</dt><dd>{site.legal.ahu}</dd></div>
+          <div><dt>NPWP</dt><dd>{site.legal.npwp}</dd></div>
+        </dl>
         <ul class="footer__social" aria-label="Media sosial WebBisnismu">
           {site.socials.map((x) => (
             <li><a href={x.url} target="_blank" rel="noopener me" aria-label={`${x.name} WebBisnismu`} title={x.name}><Icon name={x.icon as 'instagram'} size={18} /></a></li>
@@ -73,6 +77,10 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .footer__ids { margin: 10px 0 0; display: grid; gap: 4px; font-size: .78rem; color: var(--c-muted); }
+  .footer__ids div { display: flex; gap: 8px; }
+  .footer__ids dt { min-width: 44px; font-weight: 700; color: var(--c-ink-2); }
+  .footer__ids dd { margin: 0; font-variant-numeric: tabular-nums; }
   .footer .footer__social { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: row; gap: 10px; }
   .footer__social a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--c-line); background: #fff; color: var(--c-ink-2); transition: color .2s, border-color .2s, background .2s, transform .2s; }
   .footer__social a:hover { color: #fff; background: var(--grad-brand); border-color: transparent; transform: translateY(-2px); }
