@@ -61,7 +61,7 @@ export const services: Service[] = [
       note: 'Sudah termasuk domain & hosting tahun pertama. Perpanjangan Rp600.000/tahun.',
       highlight: true,
       key: '6 halaman · Domain .com / .id',
-      points: ['Semua fitur dasar', 'Fitur multi bahasa', 'Profil, layanan, portofolio & kontak tersusun rapi', 'Cocok untuk PT, CV, dan instansi'],
+      points: ['Semua fitur dasar', 'Fitur multi bahasa', 'Profil, layanan, portofolio & kontak tersusun rapi', 'Cocok untuk Bisnis, Perusahaan, Startup, dan Instansi'],
     },
     features: [
       '6 halaman',
@@ -281,7 +281,7 @@ export const services: Service[] = [
       badge: 'Untuk sistem',
       tagline: 'Aplikasi web custom untuk operasional internal perusahaan.',
       note: 'Harga awal. Biaya akhir mengikuti lingkup fitur yang dikembangkan.',
-      key: 'Sistem custom · Akses via browser',
+      key: 'Sistem custom · Domain custom',
       points: ['Absensi, POS kasir, stok & keuangan', 'Klinik, LMS sekolah, logistik & booking', 'Dirancang sesuai alur kerja perusahaan'],
     },
     features: [
