@@ -70,7 +70,7 @@ const waText = (s: Service) =>
                     {v === true ? (
                       <span class="ok"><Icon name="check" size={16} /><span class="sr-only">Termasuk</span></span>
                     ) : v === false ? (
-                      <span class="no" aria-label="Tidak termasuk">–</span>
+                      <span class="no"><span aria-hidden="true">–</span><span class="sr-only">Tidak termasuk</span></span>
                     ) : (
                       <span class:list={['txt', { price: r.label === 'Harga mulai' }]}>{v}</span>
                     )}
