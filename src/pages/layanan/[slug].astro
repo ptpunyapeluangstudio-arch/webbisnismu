@@ -10,6 +10,7 @@ import SplitSection from '@/components/SplitSection.astro';
 import FeatureGrid from '@/components/FeatureGrid.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import PricingCard from '@/components/PricingCard.astro';
+import PlanBasics from '@/components/PlanBasics.astro';
 import PortfolioCard from '@/components/PortfolioCard.astro';
 import FaqList from '@/components/FaqList.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
@@ -160,6 +161,7 @@ const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
           align="left"
         />
         <a class="link-arrow" href="/harga/">Bandingkan semua paket <Icon name="arrow" size={16} /></a>
+        {service.plan?.points.includes('Semua fitur dasar') && <PlanBasics align="left" />}
       </div>
       <div class="paket__card"><PricingCard service={service} /></div>
     </div>

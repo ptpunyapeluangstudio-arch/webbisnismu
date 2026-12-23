@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** 'center' = baris di atas grid harga; 'left' = daftar di samping kartu (halaman detail layanan). */
+  align?: 'center' | 'left';
+}
+const { align = 'center' } = Astro.props;
+/** Fitur dasar yang ada di semua paket website: ditulis sekali, tidak diulang di tiap kartu. */
+const basics = [
+  { icon: 'globe', text: 'Domain & hosting tahun pertama' },
+  { icon: 'layout', text: 'Desain modern & mobile friendly' },
+  { icon: 'lock', text: 'Akses login admin' },
+  { icon: 'search', text: 'Setting SEO' },
+  { icon: 'sparkle', text: 'Free revisi' },
+] as const;
+---
+
+<div class:list={['basics', `basics--${align}`]}>
+  <p class="basics__title">Fitur dasar di semua paket website</p>
+  <ul>
+    {basics.map((b) => <li><Icon name={b.icon} size={17} />{b.text}</li>)}
+  </ul>
+</div>
+
+<style>
+  .basics__title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
+  .basics ul { list-style: none; margin: 12px 0 0; padding: 0; }
+  .basics li { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 600; color: var(--c-ink); }
+  .basics :global(svg) { color: var(--c-primary); flex: none; }
+
+  .basics--center { margin: -8px auto 40px; text-align: center; }
+  .basics--center ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+  .basics--center li + li::before {
+    content: ''; width: 4px; height: 4px; border-radius: 50%; background: #c7d6df; margin-right: 14px;
+  }
+  @media (max-width: 1100px) {
+    .basics--center ul { gap: 10px 12px; }
+    .basics--center li { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--c-line); font-size: .88rem; }
+    .basics--center li + li::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    .basics--center ul { gap: 8px; }
+    .basics--center li { font-size: .82rem; padding: 6px 10px; }
+  }
+
+  .basics--left { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--c-line); }
+  .basics--left ul { display: grid; gap: 12px; }
+</style>

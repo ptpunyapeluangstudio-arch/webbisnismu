@@ -1,7 +1,7 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
 import PricingCard from '../PricingCard.astro';
-import Icon from '../Icon.astro';
+import PlanBasics from '../PlanBasics.astro';
 import { services } from '@/data/services';
 
 interface Props {
@@ -11,14 +11,6 @@ interface Props {
   title?: string;
 }
 const { headingAs = 'h2', tone = 'soft', title = 'Harga Jasa Pembuatan Website yang Transparan.' } = Astro.props;
-/** Fitur dasar yang ada di semua paket website: ditulis sekali di sini, tidak diulang di tiap kartu. */
-const basics = [
-  { icon: 'globe', text: 'Domain & hosting tahun pertama' },
-  { icon: 'layout', text: 'Desain modern & mobile friendly' },
-  { icon: 'lock', text: 'Akses login admin' },
-  { icon: 'search', text: 'Setting SEO' },
-  { icon: 'sparkle', text: 'Free revisi' },
-] as const;
 const priced = services.filter((s) => s.priceFrom !== null).sort((a, b) => a.priceFrom! - b.priceFrom!);
 ---
 
@@ -30,12 +22,7 @@ const priced = services.filter((s) => s.priceFrom !== null).sort((a, b) => a.pri
       title={title}
       intro="Harga jelas sejak awal. Pilih paket sesuai kebutuhan, fitur dasar sudah termasuk di setiap paket website."
     />
-    <div class="pricing__basics">
-      <p class="pricing__basics-title">Fitur dasar di semua paket website</p>
-      <ul>
-        {basics.map((b) => <li><Icon name={b.icon} size={17} />{b.text}</li>)}
-      </ul>
-    </div>
+    <PlanBasics />
     <div class="pricing__grid">
       {priced.map((s) => <PricingCard service={s} />)}
     </div>
@@ -47,26 +34,6 @@ const priced = services.filter((s) => s.priceFrom !== null).sort((a, b) => a.pri
 </section>
 
 <style>
-  .pricing__basics { margin: -8px auto 40px; text-align: center; }
-  .pricing__basics-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
-  .pricing__basics ul {
-    list-style: none; margin: 12px 0 0; padding: 0;
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px;
-  }
-  .pricing__basics li { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 600; color: var(--c-ink); }
-  .pricing__basics li + li::before {
-    content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--c-line-strong, #c7d6df); margin-right: 14px;
-  }
-  .pricing__basics :global(svg) { color: var(--c-primary); }
-  @media (max-width: 1100px) {
-    .pricing__basics ul { gap: 10px 12px; }
-    .pricing__basics li { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--c-line); font-size: .88rem; }
-    .pricing__basics li + li::before { display: none; }
-  }
-  @media (max-width: 640px) {
-    .pricing__basics ul { gap: 8px; }
-    .pricing__basics li { font-size: .82rem; padding: 6px 10px; }
-  }
   .pricing__grid { display: grid; column-gap: 20px; row-gap: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pricing__grid > :global(.plan) { margin-bottom: 20px; }
   @media (max-width: 1100px) { .pricing__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
