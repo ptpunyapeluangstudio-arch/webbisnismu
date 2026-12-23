@@ -1,11 +1,12 @@
 ---
 /**
- * Brief singkat: pengunjung cukup memilih 4 jawaban, lalu WhatsApp terbuka
+ * Brief singkat: pengunjung cukup memilih 3 jawaban, lalu WhatsApp terbuka
  * dengan pesan yang sudah tersusun. Tidak ada data yang disimpan.
  * Tanpa JavaScript, tombol tetap membuka WhatsApp dengan pesan standar.
  */
 import Icon from '../Icon.astro';
 import { site, whatsappUrl } from '@/data/site';
+import { services } from '@/data/services';
 
 interface Props {
   /** id unik bila dipakai lebih dari sekali di satu halaman */
@@ -15,10 +16,9 @@ interface Props {
 const { id = 'brief-cepat', tone = 'plain' } = Astro.props;
 
 const questions = [
-  { name: 'jenis', label: 'Website apa yang Anda butuhkan?', options: ['Company Profile', 'Landing Page', 'Toko Online', 'Website Custom', 'Aplikasi Web', 'Belum tahu'] },
-  { name: 'bidang', label: 'Bidang usaha Anda', options: ['Perusahaan / PT / CV', 'UMKM & toko', 'Jasa & profesional', 'Pendidikan & yayasan', 'Lainnya'] },
+  { name: 'jenis', label: 'Website apa yang Anda butuhkan?', options: [...services.map((s) => ({ Custom: 'Website Custom', Aplikasi: 'Aplikasi Web' } as Record<string, string>)[s.name.replace('Jasa Website ', '')] ?? s.name.replace('Jasa Website ', '')), 'Belum tahu'] },
+  { name: 'bidang', label: 'Bidang usaha Anda', options: ['Perusahaan / PT / CV', 'Startup', 'Instansi Pemerintahan', 'UMKM & toko', 'Jasa & profesional', 'Pendidikan & yayasan', 'Lainnya'] },
   { name: 'budget', label: 'Kisaran budget', options: ['Di bawah Rp1 juta', 'Rp1–2,5 juta', 'Rp2,5–5 juta', 'Di atas Rp5 juta', 'Belum tahu'] },
-  { name: 'waktu', label: 'Kapan website dibutuhkan?', options: ['Secepatnya', 'Dalam 1 bulan', '1–3 bulan lagi', 'Masih cari info'] },
 ];
 ---
 
@@ -50,7 +50,7 @@ const questions = [
           </fieldset>
         ))}
         <div class="qb__foot">
-          <button class="btn btn--primary" type="submit"><Icon name="chat" size={18} />Kirim Brief via WhatsApp</button>
+          <button class="btn btn--primary" type="submit"><Icon name="whatsapp" size={18} />Kirim Brief via WhatsApp</button>
           <p>Boleh dikosongkan sebagian, nanti kita lengkapi saat konsultasi.</p>
         </div>
       </div>
@@ -69,7 +69,6 @@ const questions = [
         v('jenis') && `Jenis website: ${v('jenis')}`,
         v('bidang') && `Bidang usaha: ${v('bidang')}`,
         v('budget') && `Kisaran budget: ${v('budget')}`,
-        v('waktu') && `Dibutuhkan: ${v('waktu')}`,
       ].filter(Boolean);
       const text = ['Halo WebBisnismu, saya ingin konsultasi website.', ...(lines.length ? ['', ...lines] : []), '', `(Dikirim dari halaman ${location.pathname})`].join('\n');
       window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');

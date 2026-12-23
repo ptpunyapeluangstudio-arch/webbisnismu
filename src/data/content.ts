@@ -52,7 +52,7 @@ export const homeFaqs = [
   },
   {
     q: 'Berapa lama proses pembuatan website?',
-    a: 'Biasanya 4–7 hari, tergantung jenis website dan fitur yang dibutuhkan. Aplikasi custom mengikuti lingkup yang disepakati.',
+    a: 'Biasanya 3–5 hari, tergantung jenis website dan fitur yang dibutuhkan. Aplikasi custom mengikuti lingkup yang disepakati.',
   },
   {
     q: 'Apakah sudah termasuk domain dan hosting?',
@@ -77,7 +77,7 @@ export const serviceCommonFaqs = (renewal?: string) => [
   {
     skipIf: /berapa lama/i,
     q: 'Berapa lama proses pengerjaannya?',
-    a: 'Website umumnya selesai dalam 4–7 hari kerja setelah materi lengkap dan DP diterima. Aplikasi atau fitur custom mengikuti lingkup yang disepakati.',
+    a: 'Website umumnya selesai dalam 3–5 hari kerja setelah materi lengkap dan DP diterima. Aplikasi atau fitur custom mengikuti lingkup yang disepakati.',
   },
   {
     skipIf: /domain|hosting/i,

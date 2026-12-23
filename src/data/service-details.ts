@@ -157,7 +157,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     heroPoints: ['Desain eksklusif', 'Fitur sesuai kebutuhan', '7–10 halaman'],
     mock: { label: 'Website custom', headline: 'Desain dan fitur mengikuti alur bisnis Anda.', tag: 'Custom · Integrasi · Skalabel' },
     about: {
-      title: 'Ketika template biasa tidak lagi cukup untuk kebutuhan bisnis Anda.',
+      title: 'Bukan sekadar website, tapi solusi digital untuk perusahaan Anda!',
       text: 'Website custom dirancang dari nol berdasarkan tujuan bisnis, alur pengguna, dan fitur yang benar-benar dibutuhkan, sehingga website tetap relevan saat bisnis berkembang.',
       points: [
         { title: 'Desain eksklusif', text: 'Tampilan dibuat khusus untuk identitas brand Anda.' },
@@ -191,10 +191,14 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       ],
     },
     audiences: [
-      { icon: 'building', title: 'Sistem internal perusahaan', text: 'Absensi, keuangan, inventaris, dan alur persetujuan.' },
-      { icon: 'heart', title: 'Klinik & rumah sakit', text: 'Pendaftaran pasien, rekam layanan, dan antrean.' },
-      { icon: 'book', title: 'Sekolah & lembaga pendidikan', text: 'LMS, tryout online, dan administrasi siswa.' },
-      { icon: 'app', title: 'Logistik & perhotelan', text: 'Tracking pengiriman dan sistem booking kamar.' },
+      { icon: 'user', title: 'Aplikasi absensi karyawan', text: 'Kehadiran, jam kerja, dan rekap absensi karyawan.' },
+      { icon: 'cart', title: 'Aplikasi POS kasir', text: 'Transaksi penjualan dan laporan kasir harian.' },
+      { icon: 'layers', title: 'Aplikasi manajemen stok', text: 'Stok masuk, keluar, dan sisa barang.' },
+      { icon: 'chart', title: 'Aplikasi pencatatan keuangan', text: 'Pemasukan, pengeluaran, dan laporan keuangan.' },
+      { icon: 'heart', title: 'Aplikasi klinik & RS', text: 'Pendaftaran pasien, rekam layanan, dan antrean.' },
+      { icon: 'book', title: 'Aplikasi LMS sekolah', text: 'Materi, tugas, ujian online, dan administrasi siswa.' },
+      { icon: 'globe', title: 'Aplikasi tracking logistik', text: 'Status dan riwayat pengiriman barang.' },
+      { icon: 'building', title: 'Aplikasi booking hotel', text: 'Ketersediaan kamar dan pemesanan tamu.' },
     ],
     structureTitle: 'Modul aplikasi disusun dari kebutuhan operasional.',
     structure: ['Analisis proses', 'Rancangan modul', 'Dashboard', 'Manajemen data', 'Hak akses', 'Laporan', 'Pelatihan'],

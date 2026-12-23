@@ -27,6 +27,7 @@ interface Props {
 }
 const { breadcrumbs, eyebrow, title, highlight, intro, primary, secondary, points } = Astro.props;
 const hasAside = Astro.slots.has('aside');
+const isWa = (a: Action) => a.href.includes('wa.me/');
 const ext = (a?: Action) => (a?.external ? { target: '_blank', rel: 'noopener' } : {});
 ---
 
@@ -41,8 +42,8 @@ const ext = (a?: Action) => (a?.external ? { target: '_blank', rel: 'noopener' }
         {hasAside && intro && <p class="lead phero__intro">{intro}</p>}
         {hasAside && (primary || secondary) && (
           <div class="btn-row">
-            {primary && <a class="btn btn--primary" href={primary.href} {...ext(primary)}>{primary.label} <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
-            {secondary && <a class="btn btn--ghost" href={secondary.href} {...ext(secondary)}>{secondary.label} <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
+            {primary && <a class="btn btn--primary" href={primary.href} {...ext(primary)}>{isWa(primary) && <Icon name="whatsapp" size={18} />}{primary.label}{!isWa(primary) && <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} />}</a>}
+            {secondary && <a class="btn btn--ghost" href={secondary.href} {...ext(secondary)}>{isWa(secondary) && <Icon name="whatsapp" size={18} />}{secondary.label}{!isWa(secondary) && <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} />}</a>}
           </div>
         )}
         {hasAside && points && (
@@ -57,8 +58,8 @@ const ext = (a?: Action) => (a?.external ? { target: '_blank', rel: 'noopener' }
           {intro && <p class="phero__intro">{intro}</p>}
           {(primary || secondary) && (
             <div class="btn-row">
-              {primary && <a class="btn btn--primary" href={primary.href} {...ext(primary)}>{primary.label} <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
-              {secondary && <a class="btn btn--ghost" href={secondary.href} {...ext(secondary)}>{secondary.label} <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} /></a>}
+              {primary && <a class="btn btn--primary" href={primary.href} {...ext(primary)}>{isWa(primary) && <Icon name="whatsapp" size={18} />}{primary.label}{!isWa(primary) && <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} />}</a>}
+              {secondary && <a class="btn btn--ghost" href={secondary.href} {...ext(secondary)}>{isWa(secondary) && <Icon name="whatsapp" size={18} />}{secondary.label}{!isWa(secondary) && <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} />}</a>}
             </div>
           )}
           {points && <ul class="phero__points">{points.map((p) => <li><Icon name="check-circle" size={17} />{p}</li>)}</ul>}

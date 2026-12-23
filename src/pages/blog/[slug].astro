@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
@@ -27,6 +28,17 @@ const crumbs = [
   { name: 'Blog', href: '/blog/' },
   { name: post.data.title, href: path },
 ];
+// Sampul artikel juga dipakai sebagai gambar pratinjau saat dibagikan (JPG 1200×630).
+const og = post.data.cover ? await getImage({ src: post.data.cover, width: 1200, height: 630, format: 'jpg', quality: 82 }) : null;
+const pageUrl = new URL(path, site.url).href;
+const shareText = `${post.data.title}`;
+const shares = [
+  { name: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}` },
+  { name: 'Facebook', icon: 'facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}` },
+  { name: 'X', icon: 'x', href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}` },
+  { name: 'LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}` },
+  { name: 'Telegram', icon: 'send', href: `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(shareText)}` },
+] as const;
 // Artikel terkait: kategori sama dulu, lalu artikel terbaru lainnya.
 const others = posts.filter((p) => p.id !== post.id);
 const related = [...others.filter((p) => p.data.category === post.data.category), ...others.filter((p) => p.data.category !== post.data.category)].slice(0, 3);
@@ -36,9 +48,10 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
   title={post.data.seoTitle ?? `${post.data.title} | WebBisnismu`}
   description={post.data.description}
   type="article"
+  image={og?.src}
   schema={[
     breadcrumbSchema(crumbs),
-    articleSchema({ title: post.data.title, description: post.data.description, path, published: post.data.published, updated: post.data.updated }),
+    articleSchema({ title: post.data.title, description: post.data.description, path, published: post.data.published, updated: post.data.updated, image: og?.src }),
   ]}
 >
   <header class="ahead">
@@ -54,20 +67,37 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
       </p>
     </div>
     <div class="container">
-      <div class="abanner" aria-hidden="true">
-        <div>
-          <small>{post.data.category}</small>
-          <strong>Panduan WebBisnismu</strong>
-          <p>Panduan praktis untuk membantu bisnis merencanakan dan mengelola website secara lebih terarah.</p>
+      {post.data.cover ? (
+        <figure class="acover">
+          <Image src={post.data.cover} alt={post.data.coverAlt ?? `Ilustrasi artikel: ${post.data.title}`} widths={[640, 960, 1200]} sizes="(max-width: 1200px) 92vw, 1100px" loading="eager" fetchpriority="high" />
+        </figure>
+      ) : (
+        <div class="abanner" aria-hidden="true">
+          <div>
+            <small>{post.data.category}</small>
+            <strong>Panduan WebBisnismu</strong>
+            <p>Panduan praktis untuk membantu bisnis merencanakan dan mengelola website secara lebih terarah.</p>
+          </div>
+          <span class="abanner__icon"><Icon name={categoryIcon(post.data.category) as 'book'} size={40} /></span>
         </div>
-        <span class="abanner__icon"><Icon name={categoryIcon(post.data.category) as 'book'} size={40} /></span>
-      </div>
+      )}
     </div>
   </header>
 
   <article class="section abody">
     <div class="container prose">
       <Content />
+    </div>
+    <div class="container ashare-wrap">
+      <div class="ashare" role="group" aria-label="Bagikan artikel">
+        <p class="ashare__label">Bagikan artikel ini</p>
+        <ul>
+          {shares.map((x) => (
+            <li><a href={x.href} target="_blank" rel="noopener" data-share={x.name.toLowerCase()} aria-label={`Bagikan ke ${x.name}`}><Icon name={x.icon} size={18} /></a></li>
+          ))}
+          <li><button type="button" class="ashare__copy" data-url={pageUrl} aria-label="Salin link artikel"><Icon name="link" size={18} /><span class="ashare__ok" role="status"></span></button></li>
+        </ul>
+      </div>
     </div>
   </article>
 
@@ -108,4 +138,26 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
   .abody .prose { margin-inline: auto; }
   .more { margin-top: 28px; text-align: center; }
   @media (max-width: 560px) { .abanner__icon { width: 64px; height: 64px; } .abanner__icon :global(svg) { width: 28px; height: 28px; } }
+  .acover { margin: 32px 0 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--c-line); box-shadow: 0 40px 70px -50px rgba(6, 44, 67, .55); aspect-ratio: 1200 / 630; background: #eef6f9; }
+  .acover :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ashare-wrap { max-width: 720px; }
+  .ashare { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .ashare__label { font-weight: 700; color: var(--c-ink); }
+  .ashare ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .ashare a, .ashare button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--c-line); background: #fff; color: var(--c-ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .ashare a:hover, .ashare button:hover { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+  .ashare__ok { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 8px; background: var(--c-ink); color: #fff; font-size: .75rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .ashare__ok:not(:empty) { opacity: 1; }
 </style>
+
+<script>
+  // Salin link artikel ke clipboard.
+  document.querySelectorAll<HTMLButtonElement>('.ashare__copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const ok = btn.querySelector('.ashare__ok')!;
+      try { await navigator.clipboard.writeText(btn.dataset.url ?? location.href); ok.textContent = 'Link disalin'; }
+      catch { ok.textContent = 'Gagal menyalin'; }
+      setTimeout(() => (ok.textContent = ''), 1800);
+    });
+  });
+</script>

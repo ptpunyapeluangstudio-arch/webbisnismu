@@ -3,6 +3,7 @@ title: "Website vs Marketplace: Mana yang Lebih Baik untuk Mengembangkan Bisnis?
 seoTitle: "Website vs Marketplace: Mana Lebih Baik? | WebBisnismu"
 description: "Website vs marketplace, mana yang lebih baik untuk bisnis? Simak perbedaan, kelebihan, kekurangan, dan strategi untuk UMKM."
 category: "Strategi Bisnis"
+cover: "../../assets/blog/website-vs-marketplace.jpg"
 published: 2026-09-06
 ---
 

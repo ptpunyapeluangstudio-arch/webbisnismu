@@ -109,6 +109,7 @@ export const articleSchema = (a: {
   path: string;
   published: Date;
   updated?: Date;
+  image?: string;
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -118,7 +119,7 @@ export const articleSchema = (a: {
   datePublished: a.published.toISOString(),
   // Tanggal diperbarui tidak boleh lebih awal dari tanggal terbit
   dateModified: (a.updated && a.updated > a.published ? a.updated : a.published).toISOString(),
-  image: abs(site.ogImage),
+  image: abs(a.image ?? site.ogImage),
   mainEntityOfPage: abs(a.path),
   inLanguage: 'id-ID',
   author: { '@id': abs('/#organization') },

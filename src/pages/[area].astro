@@ -89,7 +89,7 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
         <p class="lead">{area.lead}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={whatsappUrl(waText)} target="_blank" rel="noopener">
-            Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
+            <Icon name="whatsapp" size={19} />Konsultasi Gratis
           </a>
           <a class="btn btn--ghost" href="#layanan">Layanan untuk {city} <Icon name="arrow" size={18} /></a>
         </div>
@@ -113,7 +113,7 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
             ))}
           </div>
         </div>
-        <div class="ahero__float"><span><Icon name="chat" size={18} /></span><div><strong>Konsultasi gratis</strong><small>WhatsApp, telepon, Zoom</small></div></div>
+        <div class="ahero__float"><span><Icon name="whatsapp" size={18} /></span><div><strong>Konsultasi gratis</strong><small>WhatsApp, telepon, Zoom</small></div></div>
       </div>
     </div>
   </section>

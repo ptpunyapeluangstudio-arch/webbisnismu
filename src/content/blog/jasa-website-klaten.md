@@ -3,6 +3,7 @@ title: "Jasa Website Klaten: Panduan Memilih Jasa Pembuatan Website yang Profesi
 seoTitle: "Jasa Website Klaten: Cara Memilih yang Profesional"
 description: "Cari jasa website Klaten? Simak panduan memilih jasa pembuatan website yang responsive, cepat, SEO friendly, dan sesuai kebutuhan bisnis."
 category: "Memilih Jasa Website"
+cover: "../../assets/blog/jasa-website-klaten.jpg"
 published: 2026-09-05
 ---
 

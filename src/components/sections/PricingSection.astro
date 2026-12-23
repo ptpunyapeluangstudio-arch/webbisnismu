@@ -10,7 +10,7 @@ interface Props {
   tone?: 'soft' | 'plain';
   title?: string;
 }
-const { headingAs = 'h2', tone = 'soft', title = 'Harga Jasa Pembuatan Website yang Transparan.' } = Astro.props;
+const { headingAs = 'h2', tone = 'soft', title = 'Harga Jasa Pembuatan Website\nyang Transparan.' } = Astro.props;
 const priced = services.filter((s) => s.priceFrom !== null).sort((a, b) => a.priceFrom! - b.priceFrom!);
 ---
 

@@ -15,10 +15,10 @@ const { cols = 4 } = Astro.props;
 <ul class:list={['sgrid', `sgrid--${cols}`]}>
   {services.map((s, i) => <li><ServiceCard service={s} index={i + 1} /></li>)}
   <li class="sgrid__cta" data-reveal style="--d:.08s">
-    <span class="sgrid__icon"><Icon name="chat" size={22} /></span>
+    <span class="sgrid__icon"><Icon name="whatsapp" size={22} /></span>
     <h3>Belum yakin butuh yang mana?</h3>
     <p>Ceritakan bisnis Anda, kami bantu pilihkan jenis website yang paling tepat. Gratis.</p>
-    <a class="btn btn--white" href={whatsappUrl()} target="_blank" rel="noopener">Tanya via WhatsApp <Icon name="arrow-up-right" size={16} /></a>
+    <a class="btn btn--white" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} />Tanya via WhatsApp</a>
   </li>
 </ul>
 

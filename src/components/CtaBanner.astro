@@ -17,11 +17,12 @@ interface Props {
 }
 const {
   eyebrow = 'Mulai proyek',
-  title = 'Mari Bicarakan Website yang Tepat untuk Bisnis Anda.',
+  title = 'Mari Bicarakan Website yang Tepat\nuntuk Bisnis Anda.',
   text = 'Ceritakan bisnis dan tujuan Anda. Kami bantu merencanakan website yang sesuai, gratis tanpa biaya konsultasi.',
   primary = { label: 'Konsultasi Gratis', href: whatsappUrl(), external: true },
   secondary = { label: 'Lihat Layanan', href: '/layanan/' },
 } = Astro.props;
+const isWa = (a: Action) => a.href.includes('wa.me/');
 const ext = (a: Action) => (a.external ? { target: '_blank', rel: 'noopener' } : {});
 ---
 
@@ -30,16 +31,16 @@ const ext = (a: Action) => (a.external ? { target: '_blank', rel: 'noopener' } :
     <div class="cta">
       <div class="cta__text">
         <p class="cta__eyebrow">{eyebrow}</p>
-        <h2 id="cta-title" class="cta__title">{title}</h2>
+        <h2 id="cta-title" class="cta__title">{title.split('\n').map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
         <p>{text}</p>
       </div>
       <div class="cta__actions">
         <a class="btn btn--white" href={primary.href} {...ext(primary)}>
-          {primary.label} <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} />
+          {isWa(primary) && <Icon name="whatsapp" size={18} />}{primary.label}{!isWa(primary) && <Icon name={primary.external ? 'arrow-up-right' : 'arrow'} size={17} />}
         </a>
         {secondary && (
           <a class="btn btn--outline-light" href={secondary.href} {...ext(secondary)}>
-            {secondary.label} <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} />
+            {isWa(secondary) && <Icon name="whatsapp" size={18} />}{secondary.label}{!isWa(secondary) && <Icon name={secondary.external ? 'arrow-up-right' : 'arrow'} size={17} />}
           </a>
         )}
       </div>

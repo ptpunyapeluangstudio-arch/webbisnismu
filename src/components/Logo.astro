@@ -11,7 +11,7 @@ interface Props {
 const { class: className, priority = false } = Astro.props;
 ---
 
-<a href="/" class:list={['logo', className]} aria-label="WebBisnismu, ke beranda">
+<a href="/" class:list={['logo', { 'logo--header': priority }, className]} aria-label="WebBisnismu, ke beranda">
   <Image
     src={logo}
     alt="WebBisnismu"
@@ -27,5 +27,7 @@ const { class: className, priority = false } = Astro.props;
 <style>
   .logo { display: inline-flex; align-items: center; min-height: 44px; }
   .logo img { height: 40px; width: auto; }
-  @media (max-width: 480px) { .logo img { height: 32px; } }
+  /* Logo di header sedikit lebih kecil */
+  .logo--header img { height: 34px; }
+  @media (max-width: 480px) { .logo img { height: 32px; } .logo--header img { height: 28px; } }
 </style>

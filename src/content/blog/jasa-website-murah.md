@@ -3,6 +3,7 @@ title: "Cara Memilih Jasa Website Murah yang Tetap Profesional dan SEO Friendly"
 seoTitle: "Jasa Website Murah tapi Profesional & SEO | WebBisnismu"
 description: "Cari jasa website murah? Simak tips memilih jasa pembuatan website yang tetap profesional, responsive, cepat, aman, dan SEO friendly."
 category: "Harga & Biaya"
+cover: "../../assets/blog/jasa-website-murah.jpg"
 published: 2026-09-18
 updated: 2026-09-18
 ---

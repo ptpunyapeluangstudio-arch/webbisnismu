@@ -2,9 +2,18 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { mainNav, whatsappUrl } from '@/data/site';
+import { services } from '@/data/services';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+/** Submenu Layanan: semua halaman layanan, urutan sesuai data. */
+const serviceLinks = services.map((s) => ({
+  href: `/layanan/${s.slug}/`,
+  label: s.name.replace('Jasa ', ''),
+  summary: s.summary,
+  icon: s.icon,
+}));
+const hasSub = (href: string) => href === '/layanan/';
 ---
 
 <header class="header">
@@ -16,7 +25,19 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <summary aria-label="Buka menu"><Icon name="menu" size={24} /></summary>
       <nav aria-label="Menu utama (mobile)">
         <ul>
-          {mainNav.map((item) => (
+          {mainNav.map((item) => hasSub(item.href) ? (
+            <li>
+              <details class="msub">
+                <summary aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}<Icon name="chevron" size={18} /></summary>
+                <ul>
+                  <li><a href={item.href}>Semua Layanan</a></li>
+                  {serviceLinks.map((s) => (
+                    <li><a href={s.href} aria-current={path === s.href ? 'page' : undefined}>{s.label}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
             <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
         </ul>
@@ -25,14 +46,33 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <nav class="nav" aria-label="Menu utama">
       <ul>
-        {mainNav.map((item) => (
+        {mainNav.map((item) => hasSub(item.href) ? (
+          <li class="nav__has-sub">
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}<Icon name="chevron" size={15} class="nav__chev" />
+            </a>
+            <div class="nav__sub">
+              <ul>
+                {serviceLinks.map((s) => (
+                  <li>
+                    <a href={s.href} aria-current={path === s.href ? 'page' : undefined}>
+                      <span class="nav__sub-icon"><Icon name={s.icon} size={18} /></span>
+                      <span><strong>{s.label}</strong><small>{s.summary}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a class="nav__sub-all" href={item.href}>Lihat semua layanan <Icon name="arrow" size={15} /></a>
+            </div>
+          </li>
+        ) : (
           <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <a class="btn btn--primary header__cta" href={whatsappUrl()} target="_blank" rel="noopener">
-      Konsultasi Gratis <Icon name="arrow-up-right" size={16} />
+      <Icon name="whatsapp" size={17} />Konsultasi Gratis
     </a>
   </div>
 </header>
@@ -40,24 +80,54 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <style>
   .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--c-line); backdrop-filter: saturate(1.4) blur(8px); }
   .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-  .header__cta { min-height: 44px; padding: 0 18px; font-size: .95rem; white-space: nowrap; }
+  .header__cta { min-height: 44px; padding: 0 18px; font-size: .95rem; white-space: nowrap; gap: 8px; }
 
   .nav ul, .nav-mobile ul { list-style: none; margin: 0; padding: 0; }
-  .nav ul { display: flex; gap: 26px; }
+  .nav > ul { display: flex; gap: 26px; }
   .nav a, .nav-mobile a { color: var(--c-ink-2); font-weight: 600; font-size: .95rem; }
-  .nav a { white-space: nowrap; }
+  .nav > ul > li > a { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
   .nav a:hover, .nav a[aria-current='page'],
-  .nav-mobile a[aria-current='page'] { color: var(--c-primary); }
+  .nav-mobile a[aria-current='page'], .nav-mobile summary[aria-current='page'] { color: var(--c-primary); }
+
+  /* Dropdown Layanan (desktop): muncul saat hover atau saat fokus keyboard di dalamnya */
+  .nav__has-sub { position: relative; }
+  .nav__has-sub :global(.nav__chev) { transition: transform .2s; }
+  .nav__sub {
+    position: absolute; left: 50%; top: 100%; width: 560px; padding: 14px;
+    background: #fff; border: 1px solid var(--c-line); border-radius: 18px;
+    box-shadow: 0 30px 60px -30px rgba(6, 44, 67, .45);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 8px);
+    transition: opacity .18s, transform .18s, visibility .18s;
+  }
+  .nav__sub::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .nav__has-sub:hover .nav__sub, .nav__has-sub:focus-within .nav__sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .nav__has-sub:hover :global(.nav__chev), .nav__has-sub:focus-within :global(.nav__chev) { transform: rotate(180deg); }
+  .nav__sub ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .nav__sub li a { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 12px; }
+  .nav__sub li a:hover, .nav__sub li a:focus-visible { background: var(--c-primary-soft); }
+  .nav__sub-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); }
+  .nav__sub strong { display: block; font-size: .9rem; color: var(--c-ink); }
+  .nav__sub small { display: block; margin-top: 2px; font-size: .78rem; font-weight: 500; line-height: 1.45; color: var(--c-muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .nav__sub-all { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 12px 10px 4px; border-top: 1px solid var(--c-line); font-size: .88rem; font-weight: 700; color: var(--c-primary) !important; }
 
   .nav-mobile { display: none; }
-  .nav-mobile summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--c-line); color: var(--c-ink); }
+  .nav-mobile > summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--c-line); color: var(--c-ink); }
   .nav-mobile summary::-webkit-details-marker { display: none; }
-  .nav-mobile nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--c-line); box-shadow: 0 20px 30px -20px rgba(6, 44, 67, .3); }
-  .nav-mobile ul { padding: 8px 24px 16px; }
+  .nav-mobile nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 72px); overflow-y: auto; background: #fff; border-bottom: 1px solid var(--c-line); box-shadow: 0 20px 30px -20px rgba(6, 44, 67, .3); }
+  .nav-mobile nav > ul { padding: 8px 24px 16px; }
   .nav-mobile a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--c-line); }
+  .msub > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    min-height: 48px; border-bottom: 1px solid var(--c-line); font-weight: 600; font-size: .95rem; color: var(--c-ink-2);
+  }
+  .msub > summary :global(svg) { transition: transform .2s; }
+  .msub[open] > summary :global(svg) { transform: rotate(180deg); }
+  .msub ul { padding-left: 14px; border-left: 2px solid var(--c-primary-soft); margin: 4px 0 4px 2px; }
+  .msub ul a { min-height: 44px; font-size: .9rem; font-weight: 500; }
 
   @media (max-width: 1180px) {
-    .nav ul { gap: 18px; }
+    .nav > ul { gap: 18px; }
     .nav a { font-size: .9rem; }
     .header__cta { padding: 0 14px; font-size: .9rem; }
   }

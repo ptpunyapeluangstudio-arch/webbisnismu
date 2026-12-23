@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 // Screenshot lanskap khusus hero (lebih ringan daripada versi tinggi di kartu portofolio)
 import heroMainImg from '@/assets/hero/edugama-academy.png';
 import heroBackImg from '@/assets/hero/adindra-office.png';
-import heroSideImg from '@/assets/hero/pt-solo-inter-sinergi.png';
+import heroSideImg from '@/assets/hero/tirta-jaya-jogja.png';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import FaqList from '@/components/FaqList.astro';
@@ -19,7 +19,6 @@ import PortfolioCard from '@/components/PortfolioCard.astro';
 import { site, whatsappUrl } from '@/data/site';
 import { services } from '@/data/services';
 import { featuredProjects, projects } from '@/data/portfolio';
-import { clients } from '@/data/clients';
 import { publishedAreas } from '@/data/areas';
 import { homeFaqs } from '@/data/content';
 import { websiteSchema, faqSchema } from '@/lib/schema';
@@ -29,10 +28,10 @@ const pick = (name: string) => featuredProjects.find((p) => p.name === name)!;
 const heroMain = pick('Edugama Academy');
 
 const stats = [
-  { value: `${clients.length}+`, label: 'Klien & brand dari berbagai industri' },
+  { value: '50+', label: 'Klien & brand dari berbagai industri' },
   { value: `${publishedAreas.length}`, label: 'Kota area layanan di Jawa Tengah & DIY' },
   { value: `${services.length}`, label: 'Jenis layanan website & aplikasi' },
-  { value: '100', label: 'Skor Lighthouse website ini (performa & SEO)' },
+  { value: '5.0', label: 'Rating ulasan asli di Google Maps' },
 ];
 
 const compare = [
@@ -59,11 +58,11 @@ const compare = [
         <p class="badge"><span class="badge__dot"></span>WebBisnismu · {site.legalName}</p>
         <h1 class="hero__title">Jasa Pembuatan Website Profesional untuk <span class="text-grad">Perusahaan</span>.</h1>
         <p class="lead">
-          Website yang membangun kredibilitas perusahaan, mendukung tim penjualan, dan mudah dikelola. Dikerjakan oleh {site.legalName}, Sragen.
+          Website yang membangun kredibilitas perusahaan, mendukung tim penjualan, dan mudah dikelola.
         </p>
         <div class="btn-row">
           <a class="btn btn--primary btn--lg" href={whatsappUrl()} target="_blank" rel="noopener">
-            Konsultasi Gratis <Icon name="arrow-up-right" size={18} />
+            <Icon name="whatsapp" size={19} />Konsultasi Gratis
           </a>
           <a class="btn btn--ghost btn--lg" href="#portofolio">Lihat Hasil Kerja <Icon name="arrow" size={18} /></a>
         </div>
@@ -109,7 +108,7 @@ const compare = [
   <!-- LOGO KLIEN -->
   <section class="logos" aria-labelledby="klien-title">
     <div class="container">
-      <h2 id="klien-title" class="logos__title">Dipercaya <strong>{clients.length}+ bisnis</strong> dari perusahaan, properti, travel, media, hukum, hingga yayasan</h2>
+      <h2 id="klien-title" class="logos__title">Dipercaya <strong>50+ bisnis</strong> dari perusahaan, properti, travel, media, hukum, hingga yayasan</h2>
     </div>
     <ClientLogos />
   </section>
@@ -178,7 +177,7 @@ const compare = [
           id="beda-title"
           eyebrow="Kenapa WebBisnismu"
           title="Bukan Sekadar Website Jadi, tapi Proses yang Jelas."
-          intro={`WebBisnismu adalah layanan website di bawah ${site.legalName}, badan usaha resmi berbasis di Sragen, Jawa Tengah. Ini yang kami jaga di setiap proyek.`}
+          intro="Kami membantu perusahaan, startup, instansi, dan pelaku bisnis membangun website yang kredibel dan siap mendukung pertumbuhan bisnis."
           align="left"
         />
         <a class="link-arrow" href="/tentang-kami/">Kenali WebBisnismu <Icon name="arrow" size={16} /></a>
@@ -194,8 +193,8 @@ const compare = [
           <tbody>
             {compare.map((c) => (
               <tr>
-                <td class="vs__us"><Icon name="check-circle" size={20} />{c.us}</td>
-                <td class="vs__them"><span class="x" aria-hidden="true">×</span>{c.them}</td>
+                <td class="vs__us"><div class="vs__cell"><Icon name="check-circle" size={20} /><span>{c.us}</span></div></td>
+                <td class="vs__them"><div class="vs__cell"><span class="x" aria-hidden="true">×</span><span>{c.them}</span></div></td>
               </tr>
             ))}
           </tbody>
@@ -214,12 +213,12 @@ const compare = [
   <section class="section" aria-labelledby="faq-title">
     <div class="container split">
       <div class="split__aside" data-reveal>
-        <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Jasa Pembuatan Website Perusahaan" align="left" />
+        <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="Frequently Asked Questions" align="left" />
         <div class="ask">
-          <span class="ask__icon"><Icon name="chat" size={22} /></span>
+          <span class="ask__icon"><Icon name="whatsapp" size={22} /></span>
           <h3>Pertanyaan Anda belum terjawab?</h3>
-          <p>Tanyakan langsung, kami balas di jam kerja.</p>
-          <a class="btn btn--primary" href={whatsappUrl()} target="_blank" rel="noopener">Chat WhatsApp <Icon name="arrow-up-right" size={16} /></a>
+          <p>Tanyakan langsung, Admin kami Responsif 24 Jam.</p>
+          <a class="btn btn--primary" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} />Chat WhatsApp</a>
           <a class="ask__phone" href={`tel:${site.phoneE164}`}><Icon name="phone" size={16} />{site.phoneDisplay}</a>
         </div>
       </div>
@@ -354,9 +353,10 @@ const compare = [
   .vs td { padding: 16px 22px; vertical-align: top; font-size: .93rem; line-height: 1.5; border-top: 1px solid var(--c-line); }
   .vs td.vs__us { font-weight: 700; color: var(--c-ink); background: #f5fbfd; }
   .vs td.vs__them { color: var(--c-muted); }
-  .vs td :global(svg), .vs .x { float: left; margin: 0 10px 0 0; }
+  .vs__cell { display: flex; align-items: flex-start; gap: 10px; }
+  .vs__cell > :global(svg), .vs .x { flex: none; margin-top: 1px; }
   .vs td :global(svg) { color: #0aa56a; }
-  .vs .x { width: 20px; height: 20px; border-radius: 50%; background: #fde8e8; color: #d64545; display: grid; place-items: center; font-weight: 800; line-height: 1; }
+  .vs .x { font-size: .9rem; width: 20px; height: 20px; border-radius: 50%; background: #fde8e8; color: #d64545; display: grid; place-items: center; font-weight: 800; line-height: 1; }
   @media (max-width: 560px) { .vs td, .vs__head span { padding: 14px; font-size: .86rem; } }
 
   /* ---------- FAQ ---------- */

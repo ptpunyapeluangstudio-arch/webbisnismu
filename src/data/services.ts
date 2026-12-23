@@ -294,7 +294,7 @@ export const services: Service[] = [
       'Aplikasi tracking logistik',
       'Aplikasi booking hotel',
     ],
-    suitableFor: ['Sistem internal perusahaan', 'Klinik & rumah sakit', 'Sekolah & lembaga pendidikan', 'Logistik & perhotelan'],
+    suitableFor: ['Aplikasi absensi karyawan', 'Aplikasi POS kasir', 'Aplikasi manajemen stok', 'Aplikasi pencatatan keuangan', 'Aplikasi klinik & RS', 'Aplikasi LMS sekolah', 'Aplikasi tracking logistik', 'Aplikasi booking hotel'],
     faqs: [
       {
         q: 'Berapa lama pengembangan aplikasi custom?',

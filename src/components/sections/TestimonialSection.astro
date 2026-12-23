@@ -23,17 +23,27 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
         <SectionHeading id="testimoni-title" eyebrow="Testimoni klien" title="Kata Mereka yang Sudah Bekerja Sama." intro="Ulasan asli dari profil Google Maps WebBisnismu." align="left" />
         <figure class="q q--hero">
           <span class="q__mark" aria-hidden="true">“</span>
-          <span class="stars" role="img" aria-label={`${topReview.rating} dari 5 bintang`}>{Array.from({ length: topReview.rating }, () => <Icon name="star" size={16} />)}</span>
+          <div class="q__top">
+            <span class="stars" role="img" aria-label={`${topReview.rating} dari 5 bintang`}>{Array.from({ length: topReview.rating }, () => <Icon name="star" size={16} />)}</span>
+            <span class="q__g" title="Ulasan Google"><Icon name="google" size={18} /></span>
+          </div>
           <blockquote><p>{topReview.text}</p></blockquote>
           <figcaption><span class="q__av" aria-hidden="true">{initials(topReview.name)}</span><span><strong>{topReview.name}</strong><small>Ulasan Google</small></span></figcaption>
         </figure>
-        <a class="link-arrow" href={googleReviews.url} target="_blank" rel="noopener">Lihat semua ulasan di Google Maps <Icon name="arrow-up-right" size={16} /></a>
+        <a class="gbp" href={googleReviews.url} target="_blank" rel="noopener">
+          <span class="gbp__logo"><Icon name="google" size={22} /></span>
+          <span class="gbp__text"><strong>Google Business Profile</strong><small>Lihat semua ulasan di Google Maps</small></span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
       </div>
       {otherReviews.length > 0 && (
         <ul class="quotes__grid" tabindex="0" aria-label="Ulasan klien lainnya">
           {otherReviews.map((r, i) => (
             <li class="q" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
-              <span class="stars" role="img" aria-label={`${r.rating} dari 5 bintang`}>{Array.from({ length: r.rating }, () => <Icon name="star" size={15} />)}</span>
+              <div class="q__top">
+                <span class="stars" role="img" aria-label={`${r.rating} dari 5 bintang`}>{Array.from({ length: r.rating }, () => <Icon name="star" size={15} />)}</span>
+                <span class="q__g" title="Ulasan Google"><Icon name="google" size={17} /></span>
+              </div>
               <blockquote><p>{r.text}</p></blockquote>
               <p class="q__by"><span class="q__av" aria-hidden="true">{initials(r.name)}</span><span><strong>{r.name}</strong><small>Ulasan Google</small></span></p>
             </li>
@@ -65,6 +75,16 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
   .q__by strong, .q figcaption strong { display: block; font-size: .93rem; }
   .q__by small, .q figcaption small { display: block; font-size: .76rem; color: var(--c-muted); }
   .q__av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--grad-brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .82rem; }
+  .q__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .q__g { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1px solid var(--c-line); flex: none; }
+  .q--hero .q__top { padding-right: 56px; }
+  .q--hero .q__g { border-color: transparent; }
+  .gbp { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 14px; background: #fff; border: 1px solid var(--c-line); color: var(--c-ink); box-shadow: 0 12px 24px -20px rgba(6, 44, 67, .5); }
+  .gbp:hover { border-color: var(--c-primary); color: var(--c-ink); }
+  .gbp__logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #f4f7f9; }
+  .gbp__text strong { display: block; font-size: .9rem; }
+  .gbp__text small { display: block; font-size: .78rem; color: var(--c-muted); font-weight: 500; }
+  .gbp > :global(svg:last-child) { color: var(--c-primary); }
   .q--hero { width: 100%; padding: 32px; background: var(--grad-dark); border: 0; color: #fff; box-shadow: 0 40px 60px -36px rgba(2, 78, 122, .9); }
   .q--hero blockquote p { color: #fff; font-size: 1.1rem; font-weight: 600; }
   .q--hero figcaption small { color: #b8e3f0; }

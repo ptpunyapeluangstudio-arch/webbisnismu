@@ -177,7 +177,7 @@ export const areas: Area[] = [
     faqs: [
       { q: 'Apakah bisa membuat website untuk villa di Tawangmangu?', a: 'Bisa. Website dapat menampilkan tipe kamar, fasilitas, galeri foto, lokasi, dan tombol reservasi lewat WhatsApp.' },
       { q: 'Apakah perusahaan di Karanganyar bisa memesan website dengan invoice resmi?', a: 'Bisa. Pekerjaan dikerjakan oleh PT Punya Peluang Studio dengan kesepakatan kerja dan invoice resmi.' },
-      { q: 'Berapa lama pembuatan website company profile?', a: 'Biasanya 4–7 hari kerja setelah materi lengkap dan detail disepakati.' },
+      { q: 'Berapa lama pembuatan website company profile?', a: 'Biasanya 3–5 hari kerja setelah materi lengkap dan detail disepakati.' },
     ],
     nearby: [slugOf('Sragen'), slugOf('Solo'), slugOf('Wonogiri')],
   },
@@ -364,7 +364,7 @@ export const areas: Area[] = [
     faqs: [
       { q: 'Bisakah dibuat website untuk kos atau properti sewa?', a: 'Bisa. Website dapat menampilkan tipe kamar, fasilitas, harga, foto, dan kontak pemilik.' },
       { q: 'Apakah sekolah di Salatiga bisa membuat website dengan pendaftaran online?', a: 'Bisa, melalui layanan website aplikasi atau website custom, sesuai fitur yang dibutuhkan.' },
-      { q: 'Berapa lama website selesai?', a: 'Website company profile biasanya selesai 4–7 hari kerja setelah materi lengkap. Aplikasi mengikuti lingkup yang disepakati.' },
+      { q: 'Berapa lama website selesai?', a: 'Website company profile biasanya selesai 3–5 hari kerja setelah materi lengkap. Aplikasi mengikuti lingkup yang disepakati.' },
     ],
     nearby: [slugOf('Semarang'), slugOf('Boyolali'), slugOf('Magelang')],
   },
