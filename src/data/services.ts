@@ -28,6 +28,10 @@ export interface Service {
     note: string;
     /** true = kartu disorot (warna gelap). Pakai di satu paket saja. */
     highlight?: boolean;
+    /** Satu baris pembeda utama yang ditonjolkan, mis. "6 halaman · Domain .com / .id". */
+    key: string;
+    /** 3–4 poin yang membedakan paket ini. Fitur dasar yang sama di semua paket tidak diulang. */
+    points: string[];
   };
   features: string[];
   suitableFor: string[];
@@ -56,6 +60,8 @@ export const services: Service[] = [
       tagline: 'Pilihan utama perusahaan untuk tampil kredibel dan profesional di internet.',
       note: 'Sudah termasuk domain & hosting tahun pertama. Perpanjangan Rp600.000/tahun.',
       highlight: true,
+      key: '6 halaman · Domain .com / .id',
+      points: ['Semua fitur dasar', 'Fitur multi bahasa', 'Profil, layanan, portofolio & kontak tersusun rapi', 'Cocok untuk PT, CV, dan instansi'],
     },
     features: [
       '6 halaman',
@@ -100,6 +106,8 @@ export const services: Service[] = [
       badge: 'Paling hemat',
       tagline: 'Satu halaman yang fokus untuk promosi produk, layanan, atau kampanye.',
       note: 'Sudah termasuk domain & hosting tahun pertama. Perpanjangan Rp350.000/tahun.',
+      key: '1 halaman · Domain .my.id / .biz.id',
+      points: ['Semua fitur dasar', 'Fokus pada satu penawaran', 'Cocok untuk iklan Google & Meta'],
     },
     features: [
       '1 halaman',
@@ -231,6 +239,8 @@ export const services: Service[] = [
       badge: 'Fleksibel',
       tagline: 'Desain dan fitur disesuaikan dengan alur dan kebutuhan bisnis Anda.',
       note: 'Sudah termasuk domain & hosting tahun pertama. Perpanjangan Rp1.000.000/tahun.',
+      key: '7–10 halaman · Domain custom',
+      points: ['Semua fitur dasar', 'Fitur multi bahasa', 'Integrasi payment gateway', 'Fitur khusus sesuai kebutuhan'],
     },
     features: [
       '7–10 halaman',
@@ -271,6 +281,8 @@ export const services: Service[] = [
       badge: 'Untuk sistem',
       tagline: 'Aplikasi web custom untuk operasional internal perusahaan.',
       note: 'Harga awal. Biaya akhir mengikuti lingkup fitur yang dikembangkan.',
+      key: 'Sistem custom · Akses via browser',
+      points: ['Absensi, POS kasir, stok & keuangan', 'Klinik, LMS sekolah, logistik & booking', 'Dirancang sesuai alur kerja perusahaan'],
     },
     features: [
       'Aplikasi absensi karyawan',

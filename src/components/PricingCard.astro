@@ -5,11 +5,13 @@ import { whatsappUrl } from '@/data/site';
 
 interface Props {
   service: Service;
-  maxFeatures?: number;
 }
-const { service, maxFeatures = 10 } = Astro.props;
-const features = service.features.slice(0, maxFeatures);
+const { service } = Astro.props;
 const plan = service.plan;
+/** Poin pembeda paket; fitur dasar yang sama di semua paket ditampilkan di atas grid. */
+const points = plan?.points ?? service.features;
+/** Baris pembeda dipecah per " · ", mis. ["6 halaman", "Domain .com / .id"]. */
+const keys = plan?.key ? plan.key.split(' · ') : [];
 const shortName = service.name.replace('Jasa ', '');
 /** Judul kartu dibuat singkat, mis. "Company Profile". */
 const title = shortName.replace(/^Website /, '');
@@ -19,6 +21,7 @@ const waText = `Halo WebBisnismu, saya tertarik paket ${shortName}${service.pric
 
 <article class:list={['plan', { 'plan--hot': plan?.highlight }]}>
   <div class="plan__top">
+    <span class="plan__icon" aria-hidden="true"><Icon name={service.icon} size={22} /></span>
     {plan?.badge && <p class="plan__badge">{plan.highlight && <Icon name="star" size={13} />}{plan.badge}</p>}
   </div>
   <h3 class="plan__name"><span class="plan__kind">Website</span> {title}</h3>
@@ -32,11 +35,18 @@ const waText = `Halo WebBisnismu, saya tertarik paket ${shortName}${service.pric
   <a class:list={['btn', plan?.highlight ? 'btn--cta-hot' : 'btn--ghost', 'plan__cta']} href={whatsappUrl(waText)} target="_blank" rel="noopener">
     Pilih paket<span class="sr-only"> {shortName} via WhatsApp</span>
   </a>
-  <p class="plan__note">{plan?.note ?? service.renewal ?? ''}</p>
+
+  {keys.length ? (
+    <ul class="plan__key">
+      {keys.map((k, i) => <li><Icon name={i === 0 ? 'page' : 'globe'} size={18} />{k}</li>)}
+    </ul>
+  ) : <span></span>}
 
   <ul class="plan__list">
-    {features.map((f) => <li><Icon name="check" size={16} />{f}</li>)}
+    {points.map((f) => <li><Icon name="check-circle" size={18} />{f}</li>)}
   </ul>
+
+  <p class="plan__note">{plan?.note ?? service.renewal ?? ''}</p>
 
   <a class="plan__more" href={`/layanan/${service.slug}/`}>
     Lihat detail paket<span class="sr-only"> {shortName}</span> <Icon name="arrow" size={15} />
@@ -44,55 +54,80 @@ const waText = `Halo WebBisnismu, saya tertarik paket ${shortName}${service.pric
 </article>
 
 <style>
-  /* 8 baris (subgrid) agar judul, harga, tombol, dan fitur sejajar antar kartu. */
+  /* 9 baris (subgrid) agar ikon, judul, harga, tombol, dan poin sejajar antar kartu. */
   .plan {
-    position: relative; overflow: hidden; display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0;
-    padding: 28px 24px; border-radius: 22px; background: #fff;
-    border: 1px solid var(--c-line); box-shadow: 0 20px 40px -32px rgba(6, 44, 67, .35);
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; grid-row: span 9; grid-template-rows: subgrid; row-gap: 0;
+    padding: 26px 24px 22px; border-radius: 22px; background: #fff;
+    border: 1px solid var(--c-line); box-shadow: 0 24px 48px -34px rgba(6, 44, 67, .4);
   }
-  .plan__top { display: flex; justify-content: flex-end; min-height: 26px; margin: -8px -6px 6px 0; }
+  .plan__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  .plan__icon {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+    background: var(--c-primary-soft); color: var(--c-primary);
+  }
   .plan__badge {
-    display: inline-flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700;
     background: var(--c-primary-soft); color: var(--c-primary);
   }
   .plan__name { font-size: 1.3rem; letter-spacing: -0.015em; }
-  .plan__kind { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-primary); margin-bottom: 2px; }
-  .plan--hot .plan__kind { color: #5fe3ec; }
-  .plan__tagline { margin-top: 8px; font-size: .9rem; line-height: 1.55; color: var(--c-muted); }
-  .plan__price { margin-top: 20px; display: grid; }
+  .plan__kind { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-primary); margin-bottom: 2px; }
+  .plan__tagline { margin-top: 6px; font-size: .9rem; line-height: 1.55; color: var(--c-muted); }
+  .plan__price { margin-top: 18px; display: grid; }
   .plan__from { font-size: .8rem; font-weight: 600; color: var(--c-muted); }
   .plan__value { font-size: clamp(1.75rem, 2.3vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--c-ink); }
-  .plan__cta { margin-top: 20px; width: 100%; justify-content: center; }
-  .plan__note { margin-top: 12px; font-size: .78rem; line-height: 1.5; color: var(--c-muted); }
-  .plan__list {
-    list-style: none; margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid var(--c-line);
-    display: grid; gap: 11px; font-size: .9rem; color: var(--c-ink-2); align-content: start;
-  }
-  .plan__list li { display: flex; gap: 10px; align-items: flex-start; }
-  .plan__list :global(svg) { flex: none; margin-top: 3px; color: var(--c-primary); }
-  .plan__more { margin-top: 22px; justify-self: start; align-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 700; min-height: 44px; }
+  .plan__cta { margin-top: 18px; width: 100%; justify-content: center; }
 
-  /* Paket unggulan */
+  /* Pembeda utama paket, ditonjolkan seperti "spesifikasi" */
+  .plan__key {
+    list-style: none; margin: 18px 0 0; padding: 0 0 18px; display: grid; gap: 8px;
+    border-bottom: 1px dashed var(--c-line);
+    font-size: .93rem; font-weight: 700; color: var(--c-ink);
+  }
+  .plan__key li { display: flex; align-items: center; gap: 10px; }
+  .plan__key :global(svg) { flex: none; color: var(--c-primary); }
+
+  .plan__list {
+    list-style: none; margin: 18px 0 0; padding: 0;
+    display: grid; gap: 12px; font-size: .9rem; color: var(--c-ink-2); align-content: start;
+  }
+  .plan__list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+  .plan__list :global(svg) { flex: none; margin-top: 1px; color: var(--c-muted); }
+  .plan__note { margin-top: 18px; font-size: .76rem; line-height: 1.5; color: var(--c-muted); align-self: end; }
+  .plan__more { margin-top: 10px; justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 700; min-height: 44px; }
+
+  /* Paket unggulan: kartu gelap dengan grid halus dan cahaya brand */
   .plan--hot {
-    background: linear-gradient(160deg, #062c43 0%, #0b3b57 55%, #02649c 100%);
-    border-color: transparent; color: #fff; box-shadow: 0 30px 60px -28px rgba(2, 100, 156, .6);
+    background:
+      radial-gradient(120% 70% at 100% 0%, rgba(1, 187, 209, .35), transparent 60%),
+      linear-gradient(165deg, #062c43 0%, #0a3550 60%, #074a72 100%);
+    border-color: transparent; color: #fff; box-shadow: 0 34px 64px -30px rgba(2, 100, 156, .7);
   }
   .plan--hot::before {
-    content: ''; position: absolute; inset: 0 0 auto; height: 5px;
-    background: linear-gradient(90deg, #02649c, #0290b7 55%, #00e5e7);
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
   }
+  .plan--hot .plan__icon { background: var(--grad-brand, linear-gradient(135deg, #02649c, #01bbd1)); color: #fff; }
   .plan--hot .plan__badge { background: #00e5e7; color: #062c43; }
-  .plan--hot .plan__tagline, .plan--hot .plan__from, .plan--hot .plan__note { color: #c3dbe6; }
+  .plan--hot .plan__kind { color: #5fe3ec; }
+  .plan--hot .plan__tagline, .plan--hot .plan__from, .plan--hot .plan__note { color: #b9d3df; }
   .plan--hot .plan__value { color: #fff; }
-  .plan--hot .plan__list { border-color: rgba(255, 255, 255, .16); color: #fff; }
+  .plan--hot .plan__key { color: #fff; border-color: rgba(255, 255, 255, .2); }
+  .plan--hot .plan__key :global(svg) { color: #5fe3ec; }
+  .plan--hot .plan__list { color: #e6f1f6; }
   .plan--hot .plan__list :global(svg) { color: #5fe3ec; }
   .plan--hot .plan__more { color: #5fe3ec; }
   .plan--hot .plan__more:hover { color: #fff; }
 </style>
 <style is:global>
-  .plan .btn--ghost { border-color: var(--c-primary); color: var(--c-primary); }
-  .plan .btn--ghost:hover { background: var(--c-primary); color: #fff; }
+  .plan .btn--ghost { border-color: var(--c-ink); color: var(--c-ink); }
+  .plan .btn--ghost:hover { background: var(--c-ink); color: #fff; }
   .btn--cta-hot { background: linear-gradient(90deg, #0290b7, #01bbd1); color: #062c43; }
   .btn--cta-hot:hover { background: #00e5e7; color: #062c43; }
 </style>
