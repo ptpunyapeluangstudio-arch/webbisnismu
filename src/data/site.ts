@@ -54,7 +54,7 @@ export const site = {
    * Keduanya otomatis nonaktif di build pratinjau (v2.webbisnismu.id).
    */
   analytics: {
-    ga4Id: '',
+    ga4Id: 'G-WZ3N2FN07H',
     gscVerification: '',
   },
 } as const;
