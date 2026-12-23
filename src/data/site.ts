@@ -35,9 +35,9 @@ export const site = {
     country: 'ID',
   },
   // Isi koordinat kantor (dari Google Maps) untuk memperkuat SEO lokal.
-  geo: { lat: -7.4628125, lng: 111.0094375 } as null | { lat: number; lng: number },
+  geo: { lat: -7.4626875, lng: 111.0114375 } as null | { lat: number; lng: number },
   // Link Google Maps resmi kantor (Google Business Profile).
-  mapsUrl: 'https://maps.app.goo.gl/Q7VZGfaBkefezAb89',
+  mapsUrl: 'https://maps.app.goo.gl/namJ9i9PHdHy6EEU9',
   // Akun media sosial resmi: tampil di footer & dipakai schema SEO (sameAs).
   socials: [
     { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/webbisnismu/' },
