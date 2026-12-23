@@ -64,6 +64,7 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
         <span><Icon name="building" size={15} />{site.name}</span>
         <span><time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time></span>
         <span>{readingMinutes(post)} menit baca</span>
+        <span class="ahead__views" data-views={post.id} hidden><Icon name="eye" size={15} /><b>0</b>kali dibaca</span>
       </p>
     </div>
     <div class="container">
@@ -126,6 +127,8 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
   .ahead__desc { max-width: 700px; color: var(--c-muted); font-size: 1.05rem; }
   .ahead__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: .85rem; font-weight: 600; color: var(--c-ink-2); }
   .ahead__meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .ahead__meta span[hidden] { display: none; }
+  .ahead__views b { font-weight: 700; }
   .ahead__meta span + span::before { content: '•'; margin-right: 12px; color: #93adbb; }
   .ahead__meta :global(svg) { color: var(--c-primary); }
   .abanner { margin: 36px 0 -1px; position: relative; overflow: hidden; border-radius: 24px 24px 0 0; border: 1px solid var(--c-line); border-bottom: 0; background: #fff; padding: clamp(28px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -151,6 +154,26 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
 </style>
 
 <script>
+  // Jumlah pembaca: dihitung oleh api/views.php di hosting (1x per browser per hari).
+  // Bila penghitung tidak tersedia (mis. di preview), angka tetap tersembunyi.
+  document.querySelectorAll<HTMLElement>('[data-views]').forEach(async (el) => {
+    const slug = el.dataset.views!;
+    const key = `wb_view_${slug}`;
+    const today = new Date().toISOString().slice(0, 10);
+    let counted = false;
+    try { counted = localStorage.getItem(key) === today; } catch {}
+    try {
+      const res = await fetch(`/api/views.php?slug=${encodeURIComponent(slug)}`, { method: counted || navigator.webdriver ? 'GET' : 'POST', cache: 'no-store' });
+      if (!res.ok || !(res.headers.get('content-type') ?? '').includes('json')) return;
+      const { views } = (await res.json()) as { views?: number };
+      if (!counted) { try { localStorage.setItem(key, today); } catch {} }
+      if (typeof views === 'number' && views > 0) {
+        el.querySelector('b')!.textContent = views.toLocaleString('id-ID');
+        el.hidden = false;
+      }
+    } catch {}
+  });
+
   // Salin link artikel ke clipboard.
   document.querySelectorAll<HTMLButtonElement>('.ashare__copy').forEach((btn) => {
     btn.addEventListener('click', async () => {
