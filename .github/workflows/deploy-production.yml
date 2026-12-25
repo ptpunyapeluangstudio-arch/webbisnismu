@@ -1,0 +1,63 @@
+# Deploy otomatis website produksi https://webbisnismu.id ke hosting cPanel (FTP).
+#
+# Berjalan saat:
+#   - ada perubahan di branch main,
+#   - setiap hari pukul 06.05 WIB (23.05 UTC), untuk menerbitkan artikel terjadwal,
+#   - dijalankan manual dari tab Actions (Run workflow).
+#
+# Butuh 3 secret di GitHub (Settings > Secrets and variables > Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Akun FTP harus berakar di folder public_html.
+name: Deploy webbisnismu.id (FTP)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '5 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+      - name: Cek secret FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::error::Secret FTP_SERVER belum diisi. Tambahkan FTP_SERVER, FTP_USERNAME, FTP_PASSWORD di Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Upload ke hosting
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./
+          # Data jumlah pembaca artikel dan folder bawaan cPanel tidak boleh disentuh
+          exclude: |
+            **/.git*
+            **/.git*/**
+            api/data/views.json
+            .well-known/**
+            cgi-bin/**

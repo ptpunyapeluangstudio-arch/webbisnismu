@@ -3,8 +3,16 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
+/**
+ * Artikel terjadwal: artikel dengan tanggal terbit di masa depan belum ditampilkan
+ * (tidak dibuat halamannya dan tidak masuk sitemap). Tanggal dihitung dalam WIB (UTC+7),
+ * jadi build otomatis tiap pagi (06.05 WIB) langsung menerbitkan artikel bertanggal hari itu.
+ */
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+export const isPublished = (published: Date, now = Date.now()) => published.getTime() <= now + WIB_OFFSET_MS;
+
 export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ data }) => !data.draft && isPublished(data.published));
   return posts.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 }
 
