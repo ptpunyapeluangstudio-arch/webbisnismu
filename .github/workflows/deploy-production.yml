@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: deploy-production
@@ -28,6 +29,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # GitHub menonaktifkan jadwal di repo yang 60 hari tanpa aktivitas.
+      # Mengaktifkan ulang workflow ini setiap kali berjalan menjaga jadwal harian tetap hidup.
+      - name: Jaga jadwal harian tetap aktif
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy-production.yml/enable" || true
+
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
