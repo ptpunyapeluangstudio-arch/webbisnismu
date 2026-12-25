@@ -45,19 +45,25 @@ jobs:
             exit 1
           fi
 
-      - name: Upload ke hosting
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ./
-          # Data jumlah pembaca artikel dan folder bawaan cPanel tidak boleh disentuh
-          exclude: |
-            **/.git*
-            **/.git*/**
-            api/data/views.json
-            .well-known/**
-            cgi-bin/**
+      # lftp dipakai karena server FTP cPanel mewajibkan TLS session reuse
+      # pada koneksi data (FTP-Deploy-Action terputus dengan ECONNRESET).
+      - name: Upload ke hosting (FTPS)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:timeout 30
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          set cmd:fail-exit true
+          # Aset lama (_astro) yang sudah tidak dipakai ikut dibersihkan.
+          mirror -R --delete --parallel=4 --no-perms dist/_astro _astro
+          # File lain hanya ditimpa/ditambah. Data pembaca & folder cPanel tidak disentuh.
+          mirror -R --parallel=4 --no-perms --exclude-glob _astro/ --exclude-glob api/data/views.json --exclude-glob .well-known/ --exclude-glob cgi-bin/ dist .
+          bye
+          LFTP
