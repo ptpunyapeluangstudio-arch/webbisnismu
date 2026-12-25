@@ -54,6 +54,10 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
+          # Info sertifikat FTP (bukan rahasia): FTP_SERVER harus sama dengan salah satu nama ini.
+          echo "Nama yang tercantum di sertifikat FTP hosting:"
+          timeout 20 openssl s_client -starttls ftp -connect "$FTP_SERVER:21" </dev/null 2>/dev/null \
+            | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null | sed 's/^/  /' || true
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'LFTP'
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
