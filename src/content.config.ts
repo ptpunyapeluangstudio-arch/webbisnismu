@@ -21,6 +21,8 @@ const blog = defineCollection({
     /** Gambar sampul 1200×630 (dipakai di kartu, halaman artikel, dan pratinjau saat dibagikan). */
     cover: image().optional(),
     coverAlt: z.string().optional(),
+    /** Pertanyaan umum di akhir artikel (tampil di halaman + data terstruktur FAQPage). */
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }),
 });
 

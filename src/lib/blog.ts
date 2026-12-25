@@ -27,12 +27,18 @@ export const categoryIcon = (category: string) =>
     'Harga & Biaya': 'chart',
     'Memilih Jasa Website': 'search',
     'Strategi Bisnis': 'target',
+    'Panduan Website': 'book',
+    'SEO & Pemasaran': 'chart',
+    'Aplikasi Bisnis': 'app',
   })[category] ?? 'book';
 
 export const categoryText: Record<string, string> = {
   'Harga & Biaya': 'Gambaran biaya pembuatan website dan faktor yang memengaruhi harganya.',
   'Memilih Jasa Website': 'Hal yang perlu diperhatikan sebelum memilih jasa pembuatan website.',
   'Strategi Bisnis': 'Peran website dalam membangun kepercayaan dan pertumbuhan bisnis.',
+  'Panduan Website': 'Panduan teknis dan praktis untuk merencanakan, membuat, dan mengelola website.',
+  'SEO & Pemasaran': 'Cara membuat website mudah ditemukan di Google dan menghasilkan calon pelanggan.',
+  'Aplikasi Bisnis': 'Aplikasi web untuk merapikan operasional perusahaan.',
 };
 
 export const formatDate = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });

@@ -9,7 +9,7 @@ import CtaBanner from '@/components/CtaBanner.astro';
 import Icon from '@/components/Icon.astro';
 import { site } from '@/data/site';
 import { getPosts, readingMinutes, categoryIcon, formatDate, type Post } from '@/lib/blog';
-import { articleSchema, breadcrumbSchema } from '@/lib/schema';
+import { articleSchema, breadcrumbSchema, faqSchema } from '@/lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -21,7 +21,10 @@ interface Props {
   posts: Post[];
 }
 const { post, posts } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+// Daftar isi dari subjudul H2 (tampil bila artikel punya minimal 3 subjudul).
+const toc = headings.filter((h) => h.depth === 2);
+const faq = post.data.faq ?? [];
 const path = `/blog/${post.id}/`;
 const crumbs = [
   { name: 'Beranda', href: '/' },
@@ -52,6 +55,7 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
   schema={[
     breadcrumbSchema(crumbs),
     articleSchema({ title: post.data.title, description: post.data.description, path, published: post.data.published, updated: post.data.updated, image: og?.src }),
+    ...(faq.length ? [faqSchema(faq)] : []),
   ]}
 >
   <header class="ahead">
@@ -87,7 +91,26 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
 
   <article class="section abody">
     <div class="container prose">
+      {toc.length >= 3 && (
+        <nav class="atoc" aria-labelledby="atoc-title">
+          <p id="atoc-title" class="atoc__title">Daftar isi</p>
+          <ul>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ul>
+        </nav>
+      )}
       <Content />
+      {faq.length > 0 && (
+        <section class="afaq" aria-labelledby="afaq-title">
+          <h2 id="afaq-title">Pertanyaan yang Sering Diajukan</h2>
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      )}
     </div>
     <div class="container ashare-wrap">
       <div class="ashare" role="group" aria-label="Bagikan artikel">
@@ -144,6 +167,18 @@ const related = [...others.filter((p) => p.data.category === post.data.category)
   .acover { margin: 32px 0 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--c-line); box-shadow: 0 40px 70px -50px rgba(6, 44, 67, .55); aspect-ratio: 1200 / 630; background: #eef6f9; }
   .acover :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ashare-wrap { max-width: 720px; }
+  .atoc { margin: 0 0 2em; padding: 20px 24px; border: 1px solid var(--c-line); border-radius: 16px; background: var(--c-bg-soft); }
+  .atoc__title { margin: 0 0 .5em; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+  .atoc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .1em; }
+  .atoc li { margin: 0; padding: .22em 0 .22em 14px; border-left: 2px solid var(--c-line); }
+  .atoc li:hover { border-left-color: var(--c-primary); }
+  .atoc a { color: var(--c-ink); text-decoration: none; font-weight: 600; }
+  .atoc a:hover { color: var(--c-primary); text-decoration: underline; }
+  .afaq details { border: 1px solid var(--c-line); border-radius: 14px; padding: 0 20px; margin-top: 12px; background: #fff; }
+  .afaq summary { cursor: pointer; padding: 16px 0; font-weight: 700; color: var(--c-ink); list-style-position: outside; }
+  .afaq details[open] summary { border-bottom: 1px solid var(--c-line); }
+  .afaq details p { margin: 14px 0 16px; }
+  .prose :global(h2[id]), .afaq h2 { scroll-margin-top: 96px; }
   .ashare { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
   .ashare__label { font-weight: 700; color: var(--c-ink); }
   .ashare ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
