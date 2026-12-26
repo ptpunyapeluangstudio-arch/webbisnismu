@@ -78,6 +78,6 @@ Beberapa hal yang sebaiknya diperhatikan sebelum menggunakan jasa website antara
 
 Website yang baik bukan hanya tentang tampilan yang menarik. Website harus mampu menyampaikan informasi dengan jelas, memberikan pengalaman yang nyaman bagi pengunjung, dan membantu bisnis mendapatkan calon pelanggan.
 
-Jika Anda sedang mencari **[jasa website](/)** untuk membangun kehadiran bisnis secara online, pilih layanan yang sesuai dengan kebutuhan dan tujuan bisnis Anda.
+Jika Anda sedang mencari **[jasa website](/layanan/)** untuk membangun kehadiran bisnis secara online, pilih layanan yang sesuai dengan kebutuhan dan tujuan bisnis Anda.
 
 WebBisnismu membantu bisnis, UMKM, dan profesional membangun website yang modern, responsif, dan dapat digunakan sebagai bagian dari strategi pemasaran digital.

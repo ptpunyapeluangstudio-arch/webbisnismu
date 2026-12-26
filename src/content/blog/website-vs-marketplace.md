@@ -145,7 +145,7 @@ Hal ini berbeda dengan marketplace yang sepenuhnya bergantung pada platform piha
 
 Salah satu kelebihan website adalah dapat dioptimalkan menggunakan SEO.
 
-Misalnya, bisnis jasa website dapat membuat artikel tentang “[jasa website Klaten](/)“, sementara toko online dapat membuat konten yang menjawab kebutuhan calon pelanggan.
+Misalnya, bisnis jasa website dapat membuat artikel tentang “jasa website Klaten“, sementara toko online dapat membuat konten yang menjawab kebutuhan calon pelanggan.
 
 Dengan strategi SEO yang konsisten, website dapat memperoleh traffic organik dari mesin pencari.
 
@@ -259,7 +259,7 @@ Sementara website digunakan untuk:
 - menyediakan informasi kontak
 - mengarahkan pelanggan ke marketplace atau checkout langsung
 
-Untuk kebutuhan tersebut, Anda dapat menggunakan [jasa website toko online](/) yang dirancang khusus untuk bisnis yang menjual produk secara online.
+Untuk kebutuhan tersebut, Anda dapat menggunakan [jasa website toko online](/layanan/jasa-website-toko-online/) yang dirancang khusus untuk bisnis yang menjual produk secara online.
 
 ## Website Juga Penting untuk Bisnis Jasa
 

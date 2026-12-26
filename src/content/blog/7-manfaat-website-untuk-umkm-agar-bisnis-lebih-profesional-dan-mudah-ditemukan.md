@@ -245,7 +245,7 @@ Anda dapat melihat **Jasa Website Landing Page WebBisnismu** untuk kebutuhan ter
 
 Cocok untuk UMKM yang ingin menampilkan profil bisnis, layanan, pengalaman, portofolio, dan informasi kontak secara profesional.
 
-Pelajari **[Jasa Website Company Profile](/)** untuk kebutuhan company profile bisnis.
+Pelajari **[Jasa Website Company Profile](/layanan/jasa-website-company-profile/)** untuk kebutuhan company profile bisnis.
 
 ### Toko Online
 
@@ -257,7 +257,7 @@ WebBisnismu menyediakan **[Jasa Website Toko Online](/tentang-kami/)** yang dapa
 
 Untuk UMKM yang membutuhkan fitur khusus, website dapat dikembangkan sesuai alur bisnis.
 
-Layanan **[Jasa Website Custom WebBisnismu](/)** dapat digunakan untuk kebutuhan tersebut.
+Layanan **[Jasa Website Custom WebBisnismu](/layanan/jasa-website-custom/)** dapat digunakan untuk kebutuhan tersebut.
 
 ## Berapa Biaya Membuat Website untuk UMKM?
 
