@@ -145,8 +145,31 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
     </div>
   </section>
 
+  {area.guide && (
+    <section class="section section--soft" aria-labelledby="panduan-title">
+      <div class="container">
+        <SectionHeading id="panduan-title" eyebrow={`Panduan ${city}`} title={`Kebutuhan Website Usaha di ${city}.`} intro={area.guide.intro} />
+        <ul class="guide">
+          {area.guide.items.map((g) => (
+            <li class="card guide__item">
+              <span class="fsvc__icon"><Icon name={g.icon} size={22} /></span>
+              <h3>{g.title}</h3>
+              <p class="muted">{g.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="tips">
+          <h3>Tips agar usaha di {city} mudah ditemukan di Google</h3>
+          <ul>
+            {area.guide.tips.map((t) => <li><Icon name="check-circle" size={18} />{t}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- LAYANAN UNGGULAN -->
-  <section class="section section--soft" id="layanan" aria-labelledby="layanan-title">
+  <section class:list={['section', { 'section--soft': !area.guide }]} id="layanan" aria-labelledby="layanan-title">
     <div class="container">
       <SectionHeading
         id="layanan-title"
@@ -176,7 +199,7 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
   </section>
 
   <!-- PORTOFOLIO -->
-  <section class="section" aria-labelledby="portofolio-title">
+  <section class:list={['section', { 'section--soft': area.guide }]} aria-labelledby="portofolio-title">
     <div class="container">
       <SectionHeading
         id="portofolio-title"
@@ -191,7 +214,7 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
     </div>
   </section>
 
-  <PricingSection title={`Harga Jasa Website ${city} yang Transparan.`} />
+  <PricingSection title={`Harga Jasa Website ${city} yang Transparan.`} tone={area.guide ? 'plain' : 'soft'} />
   <ProcessSection />
 
   <!-- FAQ -->
@@ -295,6 +318,16 @@ const posts = (await getPosts()).filter((p) => keys.some((k) => p.id.includes(k)
   .others a, .links__chips a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--c-line); font-size: .88rem; font-weight: 600; color: var(--c-ink-2); }
   .others a:hover, .links__chips a:hover { border-color: var(--c-primary); color: var(--c-primary); }
   .others a :global(svg), .links__chips a :global(svg) { color: var(--c-primary); }
+
+  .guide { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .guide__item { display: flex; flex-direction: column; gap: 12px; }
+  .guide__item h3 { font-size: 1.08rem; letter-spacing: -0.01em; margin-top: 4px; }
+  .guide__item p { margin: 0; font-size: .94rem; }
+  .tips { margin-top: 28px; padding: 26px 28px; border-radius: 18px; background: #fff; border: 1px solid var(--c-line); }
+  .tips h3 { font-size: 1.1rem; margin-bottom: 14px; }
+  .tips ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .tips li { display: flex; gap: 10px; align-items: flex-start; color: var(--c-ink-2); }
+  .tips li :global(svg) { flex: none; margin-top: 3px; color: var(--c-primary); }
 
   .pgrid { display: grid; gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

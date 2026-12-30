@@ -161,6 +161,6 @@ Artinya, website tidak harus berhenti sebagai company profile. Website dapat ter
 
 **Website merupakan salah satu aset digital penting bagi bisnis di era modern.** Selain menjadi identitas digital perusahaan, website dapat membantu meningkatkan kepercayaan pelanggan, memperkuat branding, mendukung SEO, mendatangkan pengunjung dari Google, dan menjadi pusat berbagai aktivitas digital marketing.
 
-Bagi UMKM maupun perusahaan, memiliki **[website bisnis profesional](/tentang-kami/)** dapat menjadi investasi jangka panjang untuk membangun kehadiran online yang lebih kuat dan tidak sepenuhnya bergantung pada media sosial atau marketplace.
+Bagi UMKM maupun perusahaan, memiliki **[website bisnis profesional](/jasa-pembuatan-website-umkm/)** dapat menjadi investasi jangka panjang untuk membangun kehadiran online yang lebih kuat dan tidak sepenuhnya bergantung pada media sosial atau marketplace.
 
 Jika bisnis Anda belum memiliki website, sekarang merupakan waktu yang tepat untuk mulai membangun **identitas digital yang profesional** dan memberikan pelanggan tempat resmi untuk mengenal bisnis Anda.

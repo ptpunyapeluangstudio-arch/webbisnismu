@@ -85,4 +85,4 @@ Bagi Anda yang berada di Klaten, Solo, maupun daerah sekitarnya, WebBisnismu dap
 
 Tidak perlu menunggu bisnis menjadi besar untuk memiliki website. Justru website dapat menjadi salah satu bagian dari proses bisnis berkembang dan menjangkau pelanggan baru.
 
-Jika Anda membutuhkan website untuk bisnis, lihat layanan kami untuk wilayah [Klaten](/jasa-pembuatan-website-klaten/) dan [Solo](/jasa-pembuatan-website-solo/), lalu mulailah dengan menentukan kebutuhan website dan tujuan yang ingin dicapai.
+Jika Anda membutuhkan website untuk bisnis, lihat layanan kami untuk wilayah [Klaten](/jasa-pembuatan-website-klaten/) dan [Solo](/jasa-pembuatan-website-solo/), atau paket khusus di halaman [jasa pembuatan website UMKM](/jasa-pembuatan-website-umkm/), lalu mulailah dengan menentukan kebutuhan website dan tujuan yang ingin dicapai.

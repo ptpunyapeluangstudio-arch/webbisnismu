@@ -261,7 +261,7 @@ Layanan **[Jasa Website Custom WebBisnismu](/layanan/jasa-website-custom/)** dap
 
 ## Berapa Biaya Membuat Website untuk UMKM?
 
-Biaya website UMKM sangat bergantung pada kebutuhan.
+Biaya website UMKM sangat bergantung pada kebutuhan. Sebagai gambaran, paket di halaman [jasa pembuatan website UMKM](/jasa-pembuatan-website-umkm/) kami mulai Rp500.000 untuk landing page dan Rp1.000.000 untuk company profile, sudah termasuk domain dan hosting tahun pertama.
 
 Website satu halaman tentu berbeda dengan website toko online atau website custom.
 
@@ -327,7 +327,7 @@ Misalnya, UMKM di Klaten dapat membuat artikel yang menjawab pertanyaan pelangga
 
 ## Mengapa Memilih WebBisnismu untuk Website UMKM?
 
-WebBisnismu merupakan **jasa pembuatan website profesional di Klaten** yang membantu UMKM dan berbagai jenis bisnis membangun kehadiran digital.
+WebBisnismu merupakan jasa pembuatan website profesional dari Sragen yang membantu UMKM dan berbagai jenis bisnis membangun kehadiran digital.
 
 Kami memahami bahwa kebutuhan UMKM berbeda\-beda.
 

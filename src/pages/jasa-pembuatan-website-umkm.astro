@@ -1,0 +1,260 @@
+---
+/**
+ * Halaman khusus UMKM: /jasa-pembuatan-website-umkm/
+ * Menargetkan pencarian "jasa pembuatan website umkm", "bikin website umkm",
+ * "jasa website ukm", dan "website builder umkm" (terlihat di Search Console).
+ * Harga diambil dari src/data/services.ts agar selalu sama dengan halaman Harga.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FeatureGrid from '@/components/FeatureGrid.astro';
+import PortfolioCard from '@/components/PortfolioCard.astro';
+import ClientLogos from '@/components/ClientLogos.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import { getService, formatRupiah, type Service } from '@/data/services';
+import { sharedProjects } from '@/data/portfolio';
+import { publishedAreas } from '@/data/areas';
+import { whatsappUrl } from '@/data/site';
+import { getPosts } from '@/lib/blog';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
+
+const path = '/jasa-pembuatan-website-umkm/';
+const title = 'Jasa Pembuatan Website UMKM Mulai Rp500rb | WebBisnismu';
+const description =
+  'Jasa pembuatan website UMKM: landing page mulai Rp500rb dan company profile mulai Rp1jt, sudah termasuk domain dan hosting. Selesai 3–5 hari kerja.';
+const crumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Layanan', href: '/layanan/' },
+  { name: 'Website UMKM', href: path },
+];
+const waText = 'Halo WebBisnismu, saya pelaku UMKM dan ingin konsultasi pembuatan website.';
+
+const lp = getService('jasa-website-landing-page') as Service;
+const cp = getService('jasa-website-company-profile') as Service;
+const renewal = (s: Service) => s.renewal?.match(/Rp[\d.]+/)?.[0];
+
+const benefits = [
+  { icon: 'search' as const, title: 'Mudah Ditemukan di Google', text: 'Calon pembeli yang mencari produk atau jasa Anda bisa menemukan website, bukan hanya akun media sosial.' },
+  { icon: 'shield' as const, title: 'Terlihat Lebih Terpercaya', text: 'Alamat website dan email dengan nama usaha sendiri membuat pembeli dan mitra lebih yakin.' },
+  { icon: 'layout' as const, title: 'Katalog Selalu Siap', text: 'Foto, harga, varian, dan cara pesan tersusun rapi, tidak perlu menjawab pertanyaan yang sama berulang kali.' },
+  { icon: 'whatsapp' as const, title: 'Pesanan Langsung ke WhatsApp', text: 'Tombol pesan membawa calon pembeli langsung ke WhatsApp Anda dengan pesan yang sudah terisi.' },
+  { icon: 'globe' as const, title: 'Jangkau Pembeli Luar Kota', text: 'Website bisa dibuka siapa saja, kapan saja, sehingga pasar tidak terbatas pada pelanggan sekitar.' },
+  { icon: 'lock' as const, title: 'Aset Milik Sendiri', text: 'Berbeda dengan marketplace, aturan dan tampilan website sepenuhnya Anda yang menentukan.' },
+];
+
+const packages = [
+  {
+    icon: 'page' as const,
+    kicker: `Mulai ${formatRupiah(lp.priceFrom!)}`,
+    title: 'Landing Page',
+    text: `Satu halaman promosi untuk satu produk atau layanan utama, lengkap dengan tombol WhatsApp. Cocok untuk UMKM yang baru mulai.${renewal(lp) ? ` Perpanjangan ${renewal(lp)}/tahun.` : ''}`,
+    href: `/layanan/${lp.slug}/`,
+    linkLabel: 'Detail landing page',
+  },
+  {
+    icon: 'building' as const,
+    kicker: `Mulai ${formatRupiah(cp.priceFrom!)}`,
+    title: 'Company Profile',
+    text: `Beberapa halaman untuk profil usaha, daftar produk atau layanan, galeri, dan kontak. Cocok untuk UMKM yang ingin tampil lebih lengkap.${renewal(cp) ? ` Perpanjangan ${renewal(cp)}/tahun.` : ''}`,
+    href: `/layanan/${cp.slug}/`,
+    linkLabel: 'Detail company profile',
+  },
+  {
+    icon: 'cart' as const,
+    kicker: 'Konsultasikan',
+    title: 'Toko Online',
+    text: 'Katalog banyak produk dengan kategori, varian, dan alur pemesanan. Harga mengikuti jumlah produk dan fitur yang dibutuhkan.',
+    href: '/layanan/jasa-website-toko-online/',
+    linkLabel: 'Detail toko online',
+  },
+];
+
+const compare: { label: string; builder: string; jasa: string }[] = [
+  { label: 'Siapa yang mengerjakan', builder: 'Anda sendiri', jasa: 'Tim kami, Anda cukup menyiapkan materi' },
+  { label: 'Waktu yang dibutuhkan', builder: 'Tergantung waktu luang dan kemampuan Anda', jasa: '3–5 hari kerja setelah materi lengkap' },
+  { label: 'Desain', builder: 'Template yang sama dipakai banyak orang', jasa: 'Disesuaikan dengan usaha dan target pembeli' },
+  { label: 'Domain', builder: 'Sering memakai subdomain kecuali membayar paket lebih tinggi', jasa: 'Domain sendiri sudah termasuk tahun pertama' },
+  { label: 'Setting SEO dasar', builder: 'Diatur sendiri', jasa: 'Sudah disiapkan' },
+  { label: 'Bila ada kendala', builder: 'Mencari panduan sendiri', jasa: 'Tanya langsung lewat WhatsApp' },
+];
+
+const picked = ['Coating Headlamp', 'Aki Lancar Jaya', 'Tirta Jaya Jogja', 'Langgeng Berkah Jaya']
+  .map((n) => sharedProjects.find((p) => p.name === n))
+  .filter((p): p is NonNullable<typeof p> => !!p);
+
+const faqs = [
+  { q: 'Berapa biaya membuat website untuk UMKM?', a: `Di WebBisnismu, landing page mulai ${formatRupiah(lp.priceFrom!)} dan company profile mulai ${formatRupiah(cp.priceFrom!)}, sudah termasuk domain dan hosting tahun pertama. Toko online mengikuti jumlah produk dan fitur.` },
+  { q: 'Saya belum punya logo dan foto produk, apakah tetap bisa dibuat?', a: 'Bisa. Kami bantu menyusun teks dan tata letak dari materi yang ada. Foto produk sebaiknya foto asli, dan bisa diambil dengan kamera HP asalkan terang dan rapi.' },
+  { q: 'Apakah saya bisa mengubah isi website sendiri?', a: 'Paket company profile dan website custom dilengkapi akses login admin. Untuk perubahan kecil di paket lain, cukup kirim lewat WhatsApp.' },
+  { q: 'Berapa lama website UMKM selesai dibuat?', a: 'Landing page dan company profile umumnya selesai 3–5 hari kerja setelah materi lengkap dan DP 50% diterima.' },
+  { q: 'Lebih baik website builder atau jasa pembuatan website?', a: 'Website builder cocok bila Anda punya waktu dan ingin mencoba sendiri. Jasa pembuatan website cocok bila Anda ingin hasil yang rapi, domain sendiri, dan setting SEO dasar tanpa harus mempelajarinya.' },
+  { q: 'Apakah WebBisnismu melayani UMKM di luar Solo Raya?', a: 'Ya. Seluruh proses bisa dilakukan online lewat WhatsApp, telepon, atau Zoom, sehingga UMKM dari kota mana pun bisa kami layani.' },
+];
+
+const posts = (await getPosts()).filter((p) => /umkm|murah|marketplace|toko-online/.test(p.id)).slice(0, 4);
+const areaLinks = publishedAreas.slice(0, 8);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schema={[
+    breadcrumbSchema(crumbs),
+    serviceSchema({ name: 'Jasa Pembuatan Website UMKM', description, path, priceFrom: lp.priceFrom }),
+    faqSchema(faqs),
+  ]}
+>
+  <PageHero
+    breadcrumbs={crumbs}
+    eyebrow="Website untuk UMKM"
+    title="Jasa Pembuatan Website UMKM,"
+    highlight="Terjangkau dan Siap Jualan."
+    intro={`Website untuk usaha kecil dan menengah yang ingin tampil profesional, mudah ditemukan di Google, dan menerima pesanan lewat WhatsApp. Mulai ${formatRupiah(lp.priceFrom!)}, sudah termasuk domain dan hosting tahun pertama.`}
+    primary={{ label: 'Konsultasi Gratis', href: whatsappUrl(waText), external: true }}
+    secondary={{ label: 'Lihat Paket UMKM', href: '#paket' }}
+    points={['Mulai Rp500rb', 'Free domain & hosting', 'Selesai 3–5 hari kerja']}
+  />
+
+  <section class="clients-strip" aria-label="Sebagian klien kami">
+    <div class="container clients-strip__inner">
+      <p>Dipercaya oleh</p>
+      <ClientLogos variant="strip" limit={6} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="manfaat-title">
+    <div class="container">
+      <SectionHeading
+        id="manfaat-title"
+        eyebrow="Manfaat"
+        title="Kenapa UMKM Perlu Website Sendiri?"
+        intro="Media sosial dan marketplace tetap penting. Website melengkapinya sebagai alamat resmi usaha yang Anda kendalikan sepenuhnya."
+      />
+      <FeatureGrid items={benefits} min={280} />
+    </div>
+  </section>
+
+  <section class="section section--soft" id="paket" aria-labelledby="paket-title">
+    <div class="container">
+      <SectionHeading
+        id="paket-title"
+        eyebrow="Paket UMKM"
+        title="Pilih Paket Sesuai Tahap Usaha Anda."
+        intro="Mulai dari yang sederhana, lalu kembangkan saat usaha bertumbuh. Semua paket sudah responsif di HP dan memiliki setting SEO dasar."
+      />
+      <FeatureGrid items={packages} min={280} />
+      <p class="center-cta"><a class="btn btn--ghost" href="/harga/">Bandingkan semua paket <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="builder-title">
+    <div class="container">
+      <SectionHeading
+        id="builder-title"
+        eyebrow="Perbandingan"
+        title="Website Builder atau Jasa Pembuatan Website?"
+        intro="Keduanya bisa menjadi pilihan. Bedanya ada pada siapa yang mengerjakan, waktu, dan hasil akhirnya."
+      />
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption class="sr-only">Perbandingan website builder dan jasa pembuatan website</caption>
+          <thead>
+            <tr><th scope="col">Aspek</th><th scope="col">Website builder</th><th scope="col">Jasa WebBisnismu</th></tr>
+          </thead>
+          <tbody>
+            {compare.map((r) => (
+              <tr><th scope="row">{r.label}</th><td>{r.builder}</td><td>{r.jasa}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="portofolio-title">
+    <div class="container">
+      <SectionHeading
+        id="portofolio-title"
+        eyebrow="Portofolio"
+        title="Contoh Website Usaha yang Sudah Kami Kerjakan."
+      />
+      <div class="pgrid">
+        {picked.map((p) => <PortfolioCard project={p} />)}
+      </div>
+      <p class="center-cta"><a class="btn btn--ghost" href="/portofolio/">Lihat semua portofolio <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  <ProcessSection />
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <SectionHeading id="faq-title" eyebrow="Pertanyaan umum" title="FAQ Jasa Pembuatan Website UMKM" />
+      <FaqList faqs={faqs} />
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="terkait-title">
+    <div class="container links">
+      <div>
+        <h2 id="terkait-title" class="links__title">Website UMKM di kota Anda</h2>
+        <ul class="links__chips">
+          {areaLinks.map((a) => <li><a href={`/${a.slug}/`}><Icon name="pin" size={15} />{a.city}</a></li>)}
+          <li><a href="/area-layanan/">Semua area layanan <Icon name="arrow" size={15} /></a></li>
+        </ul>
+      </div>
+      {posts.length > 0 && (
+        <div>
+          <h2 class="links__title">Artikel untuk UMKM</h2>
+          <ul class="links__posts">
+            {posts.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CtaBanner
+    eyebrow="Website UMKM"
+    title="Siap Membawa Usaha Anda ke Google?"
+    text="Ceritakan produk dan target pembeli Anda. Konsultasi gratis, tanpa kewajiban memesan."
+    primary={{ label: 'Konsultasi Gratis', href: whatsappUrl(waText), external: true }}
+    secondary={{ label: 'Lihat Harga', href: '/harga/' }}
+  />
+</BaseLayout>
+
+<style>
+  .clients-strip { border-block: 1px solid var(--c-line); background: var(--c-bg-soft); padding: 22px 0; }
+  .clients-strip__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .clients-strip p { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+
+  .center-cta { margin-top: 32px; text-align: center; }
+
+  .cmp-wrap { overflow-x: auto; border: 1px solid var(--c-line); border-radius: 18px; background: #fff; }
+  .cmp { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .95rem; }
+  .cmp th, .cmp td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--c-line); }
+  .cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+  .cmp thead th { background: var(--c-bg-soft); font-size: .85rem; letter-spacing: .02em; }
+  .cmp thead th:last-child { color: var(--c-primary); }
+  .cmp tbody th { font-weight: 700; color: var(--c-ink-2); width: 26%; }
+  .cmp td { color: var(--c-ink-2); }
+  .cmp td:last-child { font-weight: 600; }
+
+  .pgrid { display: grid; gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pgrid { grid-template-columns: 1fr; } }
+
+  .links { display: grid; gap: 36px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .links__title { font-size: 1.2rem; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .links__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links__chips a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--c-line); font-size: .88rem; font-weight: 600; color: var(--c-ink-2); }
+  .links__chips a:hover { border-color: var(--c-primary); color: var(--c-primary); }
+  .links__chips a :global(svg) { color: var(--c-primary); }
+  .links__posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .links__posts a { display: block; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--c-line); font-weight: 600; color: var(--c-ink-2); }
+  .links__posts a:hover { border-color: var(--c-primary); color: var(--c-primary); }
+</style>

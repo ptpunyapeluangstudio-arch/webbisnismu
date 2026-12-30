@@ -45,6 +45,12 @@ export interface Area {
   faqs: { q: string; a: string }[];
   /** Slug kota sekitar untuk tautan internal. */
   nearby: string[];
+  /** Panduan opsional: kebutuhan website per sektor khas kota + tips SEO lokal. */
+  guide?: {
+    intro: string;
+    items: { icon: IconName; title: string; text: string }[];
+    tips: string[];
+  };
 }
 
 const slugOf = (name: string) => `jasa-pembuatan-website-${name.toLowerCase().replace(/\s+/g, '-')}`;
@@ -124,9 +130,9 @@ export const areas: Area[] = [
     city: 'Klaten',
     region: 'Solo Raya',
     published: true,
-    seoTitle: 'Jasa Pembuatan Website Klaten untuk Bisnis | WebBisnismu',
+    seoTitle: 'Jasa Pembuatan Website Klaten Mulai Rp500rb | WebBisnismu',
     seoDescription:
-      'Jasa website Klaten untuk produsen, toko, dan perusahaan. Katalog produk, company profile, toko online, hingga aplikasi web. Konsultasi gratis via WhatsApp.',
+      'Jasa pembuatan website Klaten untuk UMKM, produsen, dan perusahaan: katalog produk, company profile, toko online. Mulai Rp500rb, free domain & hosting.',
     lead: 'Klaten punya banyak sentra produksi, dari kerajinan, tenun, hingga olahan pangan. Website membantu produsen dan perusahaan di Klaten menjangkau pembeli di luar daerah.',
     sectors: ['Kerajinan & gerabah', 'Tenun & konveksi', 'Olahan pangan', 'Pertanian', 'Wisata umbul & desa'],
     intro: [
@@ -146,9 +152,28 @@ export const areas: Area[] = [
     faqs: [
       { q: 'Apakah ada jasa pembuatan website untuk UMKM di Klaten?', a: 'Ada. Untuk UMKM, paket landing page mulai Rp500.000 dan company profile mulai Rp1.000.000, sudah termasuk domain dan hosting tahun pertama.' },
       { q: 'Apakah website bisa menampilkan katalog produk tanpa fitur keranjang?', a: 'Bisa. Katalog dapat dibuat dengan tombol pesan langsung ke WhatsApp, cocok untuk produk yang harganya perlu dikonfirmasi.' },
+      { q: 'Berapa lama pembuatan website untuk usaha di Klaten?', a: 'Landing page dan company profile umumnya selesai 3–5 hari kerja setelah materi lengkap dan DP 50% diterima. Website custom dan toko online mengikuti jumlah halaman dan fitur.' },
+      { q: 'Apakah website bisa muncul saat orang mencari produk atau jasa di Klaten?', a: 'Setiap website kami siapkan dengan setting SEO dasar: judul dan deskripsi halaman, struktur heading, sitemap, kecepatan, dan tampilan mobile, termasuk penyebutan lokasi usaha. Peringkat di Google tetap bergantung pada persaingan kata kunci dan konten, sehingga tidak ada yang bisa menjamin posisi tertentu.' },
       { q: 'Bagaimana proses konsultasi untuk bisnis di Klaten?', a: 'Hubungi kami lewat WhatsApp untuk konsultasi online. Bila ingin bertemu, kantor kami di Sragen bisa dikunjungi dengan janji temu.' },
     ],
     nearby: [slugOf('Solo'), slugOf('Boyolali'), slugOf('Jogja')],
+    guide: {
+      intro: 'Setiap jenis usaha di Klaten membutuhkan isi website yang berbeda. Berikut gambaran kebutuhan yang paling sering muncul untuk sektor-sektor khas Klaten.',
+      items: [
+        { icon: 'layers', title: 'Gerabah & kerajinan (Bayat dan sekitarnya)', text: 'Katalog foto produk dari beberapa sudut, ukuran, bahan, minimal pemesanan, dan informasi untuk reseller atau pembeli partai dari luar kota.' },
+        { icon: 'layout', title: 'Tenun lurik & konveksi', text: 'Galeri motif dan warna, harga satuan dan partai, serta tombol pesan custom ke WhatsApp untuk seragam, souvenir, atau kain meteran.' },
+        { icon: 'building', title: 'Pengecoran logam & industri (Ceper dan sekitarnya)', text: 'Company profile dengan daftar produk, kapasitas produksi, legalitas, dan contoh pekerjaan, yang dibutuhkan saat menawarkan kerja sama B2B atau mengikuti pengadaan.' },
+        { icon: 'pin', title: 'Wisata air & desa wisata', text: 'Landing page berisi fasilitas, jam buka, peta lokasi, galeri, dan tombol reservasi rombongan, cocok untuk umbul, desa wisata, dan homestay.' },
+        { icon: 'cart', title: 'Olahan pangan, beras & kuliner', text: 'Katalog produk dengan izin edar atau sertifikasi yang dimiliki, varian kemasan, dan cara pemesanan, untuk menjangkau toko, kantor, dan pembeli oleh-oleh.' },
+      ],
+      tips: [
+        'Tulis alamat lengkap sampai kecamatan dan desa, sama persis dengan yang ada di Google Business Profile.',
+        'Sebutkan produk atau jasa utama bersama kata "Klaten" di judul halaman, misalnya "Gerabah Bayat Klaten" atau "Konveksi Seragam Klaten".',
+        'Gunakan foto asli produk, tempat usaha, dan proses produksi, bukan foto stok.',
+        'Tautkan website ke Google Business Profile, Instagram, dan marketplace agar semuanya saling menguatkan.',
+        'Minta pelanggan menulis ulasan di Google, lalu tampilkan sebagian di website.',
+      ],
+    },
   },
   {
     slug: slugOf('Karanganyar'),
