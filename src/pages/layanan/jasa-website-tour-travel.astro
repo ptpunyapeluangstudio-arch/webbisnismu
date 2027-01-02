@@ -13,7 +13,7 @@ import { site, whatsappUrl } from '@/data/site';
 import { reviews } from '@/data/testimonials';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 import sinar from '@/assets/portfolio/sinar-world-trip.png';
-import eit from '@/assets/portfolio/east-indonesia-tours-hp.png';
+import eit from '@/assets/portfolio/east-indonesia-tours.png';
 // Foto destinasi: Unsplash (lisensi bebas pakai komersial)
 import rajaAmpat from '@/assets/travel/raja-ampat.jpg';
 import bromo from '@/assets/travel/bromo.jpg';
@@ -182,8 +182,8 @@ const scenes = [
     <div class="container">
       <div class="hd"><h2>Website travel yang sudah kami kerjakan</h2></div>
       <div class="pf">
-        <figure><a href="https://sinarworldtrip.com/" target="_blank" rel="noopener"><span class="br" aria-hidden="true"><i></i><i></i><i></i><em>sinarworldtrip.com</em></span><Image src={sinar} alt="Tampilan website Sinar World Trip" widths={[400, 640, 900]} sizes="(max-width: 900px) 100vw, 720px" /><b>Sinar World Trip</b></a><span>Paket tour, hotel, dan MICE</span></figure>
-        <figure class="m"><a href="https://eastindonesiatours.com/" target="_blank" rel="noopener"><Image src={eit} alt="Tampilan HP website East Indonesia Tours" widths={[290, 580]} sizes="290px" /><b>East Indonesia Tours</b></a><span>Ekspedisi Indonesia Timur</span></figure>
+        <figure><a href="https://sinarworldtrip.com/" target="_blank" rel="noopener"><span class="br" aria-hidden="true"><i></i><i></i><i></i><em>sinarworldtrip.com</em></span><Image src={sinar} alt="Tampilan website Sinar World Trip" widths={[400, 640, 900]} sizes="(max-width: 900px) 100vw, 560px" /><b>Sinar World Trip</b></a><span>Paket tour, hotel, dan MICE</span></figure>
+        <figure><a href="https://eastindonesiatours.com/" target="_blank" rel="noopener"><span class="br" aria-hidden="true"><i></i><i></i><i></i><em>eastindonesiatours.com</em></span><Image src={eit} alt="Tampilan website East Indonesia Tours" widths={[400, 640, 900]} sizes="(max-width: 900px) 100vw, 560px" /><b>East Indonesia Tours</b></a><span>Ekspedisi Indonesia Timur</span></figure>
       </div>
       <a class="btn btn--ghost all" href="/portofolio/">Lihat Semua Portofolio <Icon name="arrow" size={16} /></a>
     </div>
@@ -344,8 +344,6 @@ const scenes = [
   .steps{grid-template-columns:minmax(0,1fr);gap:24px}
   .steps li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}
   .steps li:before{grid-row:1/3}
-  .pf{grid-template-columns:minmax(0,1fr)}
-  .pf .m{max-width:270px;margin:auto}
   .q{grid-template-columns:minmax(0,1fr)}
   .pr{grid-template-columns:minmax(0,1fr)}
   .pr .hi{order:-1}
@@ -433,7 +431,7 @@ const scenes = [
   .la span{background:var(--ink);color:#fff;font-weight:700;border-radius:12px;padding:13px 20px}
   .la span+span{background:#fff;color:var(--ink);margin-left:44px}
 
-  .pf{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:44px;align-items:end}
+  .pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
   .pf figure{margin:0}
   .pf figure>span{color:var(--m);font-size:15px}
   .pf b{display:block;margin-top:16px;font-size:18px}
@@ -441,7 +439,6 @@ const scenes = [
   .br{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--l);border-radius:18px 18px 0 0;padding:12px 18px}
   .br i{width:10px;height:10px;border-radius:50%;background:#c3dbe6}
   .br em{font-style:normal;font-size:13.5px;color:var(--m);margin-left:10px}
-  .pf .m img{aspect-ratio:9/17;border:8px solid #07151d;border-radius:38px;box-shadow:0 40px 60px -34px #062c43b3}
 
   .steps{position:relative}
   .steps::before{content:"";position:absolute;left:22px;right:22%;top:21px;border-top:3px dotted #6f9db3}
@@ -462,7 +459,6 @@ const scenes = [
     .vs,.pf{grid-template-columns:minmax(0,1fr)}
     .tl,.big,.gal{grid-column:1/-1;min-height:0}
     .big{min-height:480px}
-    .pf .m{width:min(270px,80vw);margin:0 auto}
     .steps::before{left:21px;right:auto;top:22px;bottom:60px;border-top:0;border-left:3px dotted #6f9db3}
     .ping{left:-6px;top:10.5%;max-width:236px}
   }
