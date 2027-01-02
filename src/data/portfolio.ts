@@ -27,6 +27,8 @@ import biogasNusantara from '@/assets/portfolio/biogas-nusantara.png';
 import baliPrivateTour from '@/assets/portfolio/bali-private-tour.png';
 import makotoAsuransi from '@/assets/portfolio/makoto-mitra-asuransi.png';
 import samuderaSteel from '@/assets/portfolio/samudera-steel.png';
+import eastIndonesiaTours from '@/assets/portfolio/east-indonesia-tours-tinggi.png';
+import revelationJourney from '@/assets/portfolio/revelation-journey-tinggi.png';
 
 export interface Project {
   name: string;
@@ -53,6 +55,8 @@ export const projects: Project[] = [
   { name: 'Sulbar Satu Property', category: 'Website Properti', industry: 'Properti', url: 'https://jualrumahsulbar.com/', image: sulbarSatuProperty },
   { name: 'Biogas Nusantara', category: 'Company Profile', industry: 'Energi Terbarukan', url: 'https://biogasnusantara.com/', image: biogasNusantara, portfolioOnly: true },
   { name: 'Bali Private Tour & Transport', category: 'Tour & Travel', industry: 'Travel', url: 'https://baliprivatetourandtransport.com/', image: baliPrivateTour, portfolioOnly: true },
+  { name: 'East Indonesia Tours', category: 'Tour & Travel', industry: 'Travel', url: 'https://eastindonesiatours.com/', image: eastIndonesiaTours, portfolioOnly: true },
+  { name: 'Revelation Journey', category: 'Tour & Travel', industry: 'Travel', url: 'https://revelation-journey.com/', image: revelationJourney, portfolioOnly: true },
   { name: 'Makoto Mitra Asuransi', category: 'Company Profile', industry: 'Asuransi', url: 'https://makoto-asuransi.co.id/', image: makotoAsuransi, portfolioOnly: true },
   { name: 'Samudera Steel', category: 'Company Profile', industry: 'Pengecoran Logam', url: 'https://samuderasteel.id/', image: samuderaSteel, portfolioOnly: true },
 ];
