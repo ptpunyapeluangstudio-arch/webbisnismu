@@ -26,7 +26,8 @@ import { whatsappUrl } from '@/data/site';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 
 export function getStaticPaths() {
-  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+  // Tour & Travel punya halaman sendiri: jasa-website-tour-travel.astro
+  return services.filter((s) => s.slug !== 'jasa-website-tour-travel').map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 
 interface Props {

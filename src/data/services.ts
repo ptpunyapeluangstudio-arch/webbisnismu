@@ -163,7 +163,7 @@ export const services: Service[] = [
     name: 'Jasa Website Tour & Travel',
     seoTitle: 'Jasa Pembuatan Website Tour & Travel | WebBisnismu',
     seoDescription:
-      'Jasa website tour & travel untuk promosi paket wisata, umrah, dan layanan perjalanan. Tampilan menarik, informatif, dan mudah dipesan.',
+      'Jasa pembuatan website tour & travel, umrah, dan rental. Lihat preview website travel Anda dulu, gratis. Kalau cocok, baru DP. Mulai Rp500 ribu.',
     h1: 'Jasa Pembuatan Website Tour & Travel',
     summary:
       'Promosikan paket wisata dan layanan perjalanan dengan tampilan yang menarik dan informatif.',
