@@ -14,6 +14,8 @@ import { reviews } from '@/data/testimonials';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 import sinar from '@/assets/portfolio/sinar-world-trip.png';
 import eit from '@/assets/portfolio/east-indonesia-tours.png';
+import baliPrivate from '@/assets/portfolio/bali-private-tour-desktop.png';
+import revelation from '@/assets/portfolio/revelation-journey.png';
 // Foto destinasi: Unsplash (lisensi bebas pakai komersial)
 import rajaAmpat from '@/assets/travel/raja-ampat.jpg';
 import bromo from '@/assets/travel/bromo.jpg';
@@ -54,6 +56,14 @@ const faqs = [
   { q: 'Apakah melayani rental kendaraan atau luar kota?', a: 'Ya. Kami juga membuat website rental kendaraan, dan seluruh prosesnya bisa dilakukan online.' },
 ];
 const quotes = ['Teresia ardiza Bhernice', 'johannes sitompul'].map((n) => reviews.find((r) => r.name === n)!);
+
+/** Website travel klien. Gambar: tampilan komputer, rasio 3:2 dari atas. */
+const works = [
+  { name: 'Sinar World Trip', url: 'https://sinarworldtrip.com/', image: sinar, note: 'Paket tour, hotel, dan MICE' },
+  { name: 'East Indonesia Tours', url: 'https://eastindonesiatours.com/', image: eit, note: 'Ekspedisi Indonesia Timur' },
+  { name: 'Bali Private Tour & Transport', url: 'https://baliprivatetourandtransport.com/', image: baliPrivate, note: 'Tour privat dan transportasi di Bali' },
+  { name: 'Revelation Journey', url: 'https://revelation-journey.com/', image: revelation, note: 'Tour rohani Holyland, Turkiye, dan Eropa' },
+];
 
 /** Foto latar + contoh tampilan pada HP. Ilustrasi, bukan paket sungguhan. */
 const scenes = [
@@ -182,8 +192,12 @@ const scenes = [
     <div class="container">
       <div class="hd"><h2>Website travel yang sudah kami kerjakan</h2></div>
       <div class="pf">
-        <figure><a href="https://sinarworldtrip.com/" target="_blank" rel="noopener"><span class="br" aria-hidden="true"><i></i><i></i><i></i><em>sinarworldtrip.com</em></span><Image src={sinar} alt="Tampilan website Sinar World Trip" widths={[400, 640, 900]} sizes="(max-width: 900px) 100vw, 560px" /><b>Sinar World Trip</b></a><span>Paket tour, hotel, dan MICE</span></figure>
-        <figure><a href="https://eastindonesiatours.com/" target="_blank" rel="noopener"><span class="br" aria-hidden="true"><i></i><i></i><i></i><em>eastindonesiatours.com</em></span><Image src={eit} alt="Tampilan website East Indonesia Tours" widths={[400, 640, 900]} sizes="(max-width: 900px) 100vw, 560px" /><b>East Indonesia Tours</b></a><span>Ekspedisi Indonesia Timur</span></figure>
+        {works.map((w) => {
+          const host = new URL(w.url).hostname;
+          return (
+            <figure><a href={w.url} target="_blank" rel="noopener"><span class="br" aria-hidden="true"><i></i><i></i><i></i><em>{host}</em></span><Image src={w.image} alt={`Tampilan website ${w.name}`} widths={[400, 640, 900]} sizes="(max-width: 900px) 100vw, 560px" /><b>{w.name}</b></a><span>{w.note}</span></figure>
+          );
+        })}
       </div>
       <a class="btn btn--ghost all" href="/portofolio/">Lihat Semua Portofolio <Icon name="arrow" size={16} /></a>
     </div>
@@ -431,7 +445,7 @@ const scenes = [
   .la span{background:var(--ink);color:#fff;font-weight:700;border-radius:12px;padding:13px 20px}
   .la span+span{background:#fff;color:var(--ink);margin-left:44px}
 
-  .pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+  .pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
   .pf figure{margin:0}
   .pf figure>span{color:var(--m);font-size:15px}
   .pf b{display:block;margin-top:16px;font-size:18px}
